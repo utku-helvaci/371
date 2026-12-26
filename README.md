@@ -45,7 +45,7 @@ Inside a topic folder:
 | Green | taken, tree edge, answer |
 | Red | not possible, rejected |
 
-In a graph, a white vertex is not found yet, a gray one is found but still open, a black one is finished.
+In a graph, a white vertex is not found yet, a gray one is found but still open, a black one is finished. Topic 5 has its own colours: the first box of Problem 5.1 explains them.
 
 ## Trial exam questions: where are they solved?
 
@@ -119,7 +119,7 @@ Everything is in `_notes_source/`:
 
 - `NN_topic.tex`: the text of one topic. `cmpe371.sty`: the look.
 - `data.py`: the numbers and graphs of every problem. `algos.py` runs the algorithms, and the `gen_*.py` files draw each step from the result.
-- `check_answers.py`: solves every problem a second way and compares the answers (249 checks).
+- `check_answers.py`: checks the answers with a second method (try everything, or the networkx library) and against the answer on the board or slide, where there is one (249 checks).
 - `make_site.py`: makes `index.html` and `notes/` from the PDFs.
 
-`./build.sh` does all of it (about 6 minutes); `./build.sh 14_dfs` rebuilds one topic, the all-topics PDF and the website. It needs TeX Live and Python with networkx, PyMuPDF and Pillow. After a rebuild, commit `index.html` and `notes/` together with the PDFs.
+`./build.sh` does all of it (about 6 minutes); `./build.sh 14_dfs` rebuilds one topic, the all-topics PDF and the website. It needs TeX Live, poppler (`pdfinfo`) and Python with networkx, PyMuPDF and Pillow. After a rebuild, commit `index.html` and `notes/` together with the PDFs.
