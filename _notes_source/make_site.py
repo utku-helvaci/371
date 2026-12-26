@@ -382,7 +382,7 @@ def home_html(pages, pics, known):
   <div class="wrap">
     <p class="course">{e(COURSE)}</p>
     <h1>Study notes: final topics</h1>
-    <p>Few words, many pictures. Every example is solved step by step, and every step is drawn.
+    <p>Few words, many pictures. Every method is shown step by step, then used in solved problems.
        Tap a topic to read it here.</p>
     <span class="tag">Unofficial student notes, not an official course page</span>
   </div>
