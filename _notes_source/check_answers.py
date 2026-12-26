@@ -125,6 +125,10 @@ for (s, v, C), best, items in [(da.KS_A, 25, [1, 2]), (da.KS_B, 100, [2, 3, 6]),
     ok(sum(v[i - 1] for i in r["items"]) == r["best"] and sum(s[i - 1] for i in r["items"]) <= C, f"knapsack items {s}")
     if best is not None:
         ok(r["best"] == best and r["items"] == items, f"knapsack key {s}: {r['best']} {r['items']}")
+NOTEBOOK = ["0 0 0 0 0 0", "0 40 40 40 40 40", "0 40 40 80 80 80", "0 40 40 120 120 120", "0 40 60 120 120 130", "0 40 60 120 120 170",
+            "0 40 60 140 140 170", "0 40 60 140 150 170"]                       # exam question in the notebook, 14 Dec
+x = al.knapsack(*da.KS_C)["KS"]
+ok([[x[c, j] for j in range(6)] for c in range(0, 71, 10)] == [[int(q) for q in line.split()] for line in NOTEBOOK], "exam table of the notebook, room 70")
 x = al.knapsack(*da.KS_X)["KS"]
 ok([x[35, 4], x[35, 5], x[35, 6], x[40, 4], x[40, 5], x[40, 6]] == [50, 55, 55, 60, 60, 60], "exam table a..f")
 
@@ -302,6 +306,9 @@ c, x = da.POLY
 ok(sum(q * x ** i for i, q in enumerate(c)) == 35, "polynomial")
 t = al.tours(da.TSP_4, 4)
 ok(len(t) == 6 and sorted({q["length"] for q in t}) == [18, 21, 29], "TSP with 4 cities")
+
+q = da.TSP_4                                              # 3 cities: the tours of 2 cities are 4, 12, 18, the tour of 3 is 17
+ok([2 * q[1, 2], 2 * q[2, 3], 2 * q[1, 3]] == [4, 12, 18] and q[1, 2] + q[2, 3] + q[1, 3] == 17, "TSP with 3 cities")
 
 # facts quoted in the notes
 ok(f"{math.factorial(100):.2e}".startswith("9.33e+157"), "100!")

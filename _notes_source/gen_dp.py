@@ -106,6 +106,7 @@ OUT["07_choice"] = choice_pic()
 
 
 def coin_steps(coins, cols=2, cw=.665):
+    gap = "\\quad" if cols < 3 else "\\\\"                    # narrow panels: the caption gets two lines
     r, n, items = al.coin_row(coins), len(coins), []
     for st in r["steps"]:
         k = st["k"]
@@ -128,7 +129,7 @@ def coin_steps(coins, cols=2, cw=.665):
             G.raw(f"\\draw[-{{Stealth[length=1.8mm]}},{g if take else m},line width={1.4 if take else .9}pt] {G.xy(yF - .5, k - 2)} to[bend left=38] {G.xy(yF - .5, k, dx=-.05)};\n")
         G.raw(f"\\draw[-{{Stealth[length=1.8mm]}},{m if take else g},line width={.9 if take else 1.4}pt] {G.xy(yF - .5, k - 1)} to[bend left=30] {G.xy(yF - .5, k, dx=-.2)};\n")
         lv, tk = f"leave: \\rd{{{st['leave']}}}", f"take: {st['coin']}+\\rd{{{st['before']}}}={st['take']}"
-        cap = f"{lv}\\quad {tk}\\quad$\\rightarrow$ " + (f"\\good{{take}}, $F[{k}]={r['F'][k]}$" if take else f"\\good{{leave}}, $F[{k}]={r['F'][k]}$")
+        cap = f"{lv}\\quad {tk}{gap}$\\rightarrow$ " + (f"\\good{{take}}, $F[{k}]={r['F'][k]}$" if take else f"\\good{{leave}}, $F[{k}]={r['F'][k]}$")
         items.append((f"$k={k}$: coin {st['coin']}", G.tex() + f"\\capt{{{cap}}}"))
     return steps(cols, items)
 
@@ -159,8 +160,8 @@ def coin_table(coins, cw=None, calc=True):
     return G.tex()
 
 
-for tag, coins in [("b1", da.COIN_1), ("b2", da.COIN_2), ("s1", da.COIN_S1), ("s2", da.COIN_S2), ("bk", da.COIN_B)]:
-    OUT[f"07_{tag}_steps"] = coin_steps(coins)
+for tag, coins, cols, cw in [("b1", da.COIN_1, 2, .665), ("b2", da.COIN_2, 2, .64), ("s1", da.COIN_S1, 3, .665), ("s2", da.COIN_S2, 3, .665), ("bk", da.COIN_B, 3, .59)]:
+    OUT[f"07_{tag}_steps"] = coin_steps(coins, cols, cw)
     OUT[f"07_{tag}_table"] = coin_table(coins)
 
 
@@ -327,6 +328,7 @@ OUT["08_as_steps"] = chain_steps(da.MC_A, 3, .68, .42)
 OUT["08_t_steps"] = chain_steps(da.MC_T, 4, .63, .42, "\\scriptsize")
 OUT["08_s1_steps"] = chain_steps(da.MC_S1, 3, .79, .42, "\\scriptsize")
 OUT["08_s2_steps"] = chain_steps(da.MC_S2, 3, .79, .42, "\\scriptsize")
+OUT["08_x_steps"] = chain_steps(da.MC_X, 3, .6, .38, "\\scriptsize")
 
 # exam question: some cells are hidden behind letters
 mx = al.matrix_chain(da.MC_X)
@@ -340,63 +342,71 @@ OUT["08_x_B"] = cand_lines(mx, (1, 8))
 AR = {"d": "\\nwarrow", "u": "\\uparrow", "l": "\\leftarrow"}
 
 
-def lcs_grid(X, Y, r, now=None, path=False, cw=.42, ch=.38, font="\\footnotesize", arrows=False, head=True):
-    n, m = len(X), len(Y)
+def lcs_table(X, Y, r, cw=.95, ch=.58, font="\\footnotesize"):
+    """The finished table with all arrows.  Green = a letter of the LCS, yellow = the way back without a letter."""
     G = fg.Grid(cw, ch, font)
-    order_ = lambda i, j: (i - 1) * m + j
-    lim = order_(*now) if now else 10 ** 9
-    pc = set(r["path"]) if path else set()
-    pk = set(r["picks"]) if path else set()
-    read = {}
-    if now:
-        i, j = now
-        if r["a"][i][j] == "d":
-            read[i - 1, j - 1] = "d"
-        else:
-            read[i - 1, j] = "u"
-            read[i, j - 1] = "l"
-    for j in range(m + 1):
-        c = "c-now" if now and j == now[1] else ("c-good" if any(b == j for _, b in pk) else "c-head")
-        G.text(-1, j, "$\\varnothing$" if j == 0 else Y[j - 1], c, True)
-    for i in range(n + 1):
-        c = "c-now" if now and i == now[0] else ("c-good" if any(a == i for a, _ in pk) else "c-head")
-        G.text(i, -1, "$\\varnothing$" if i == 0 else X[i - 1], c, True)
-        for j in range(m + 1):
-            v, fill, bold, col = "", None, False, None
-            if i == 0 or j == 0:
-                v, fill = "0", "c-soft"
-            elif order_(i, j) <= lim:
-                v = str(r["c"][i][j])
-                if arrows:
-                    v = f"$\\scriptstyle{AR[r['a'][i][j]]}$\\,{v}"
-            if (i, j) in read:                     # dark blue = the box the number comes from
-                fill, bold = "c-readbg", True
-                if read[i, j] == r["a"][now[0]][now[1]]:
-                    fill, col = "c-read", "white"
-            if now == (i, j):
-                fill, bold, col = "c-nowbg", True, "c-now!75!black"
-            if (i, j) in pc and i and j:
-                fill, bold = ("c-goodbg", True) if (i, j) in pk else ("k5", True)
-            G.cell(i, j, v, fill, col, bold)
-    if now:
-        G.frame(*now)
+    path, picks = set(r["path"]), set(r["picks"])
+    for j in range(len(Y) + 1):
+        G.text(-1, j, "$\\varnothing$" if j == 0 else Y[j - 1], "c-good" if any(b == j for _, b in picks) else "c-head", True)
+    for i in range(len(X) + 1):
+        G.text(i, -1, "$\\varnothing$" if i == 0 else X[i - 1], "c-good" if any(a == i for a, _ in picks) else "c-head", True)
+        for j in range(len(Y) + 1):
+            v, fill, bold = "0", "c-soft", False
+            if i and j:
+                v, fill = f"$\\scriptstyle{AR[r['a'][i][j]]}$\\,{r['c'][i][j]}", None
+                if (i, j) in path:
+                    fill, bold = "c-goodbg" if (i, j) in picks else "k5", True
+            G.cell(i, j, v, fill, None, bold)
     return G.tex()
 
 
-def lcs_steps(X, Y, cols=5):
+def lcs_panel(X, Y, r, now, cw, ch, font):
+    """The table at the moment when box `now` gets its number.  There are hundreds of these pictures, so they are
+    drawn with few commands: long lines for the grid, and one line of text (made of \\hc boxes) for each row."""
+    n, m, (i0, j0) = len(X), len(Y), now
+    box = lambda i, j, i2=None, j2=None: f"({(j - .5) * cw:.3f},{-(i - .5) * ch:.3f}) rectangle ({((j if j2 is None else j2) + .5) * cw:.3f},{-((i if i2 is None else i2) + .5) * ch:.3f})"
+    win = {"d": (i0 - 1, j0 - 1), "u": (i0 - 1, j0), "l": (i0, j0 - 1)}[r["a"][i0][j0]]       # the number comes from here
+    look = {win} if r["a"][i0][j0] == "d" else {(i0 - 1, j0), (i0, j0 - 1)}
+    b = [f"\\fill[c-soft] {box(0, 0, 0, m)} {box(1, 0, n, 0)};\n"]
+    b += [f"\\fill[{'c-read' if q == win else 'c-readbg'}] {box(*q)};" for q in sorted(look)]
+    b.append(f"\\fill[c-nowbg] {box(i0, j0)};\n\\draw[c-line,line width=.5pt]")
+    b += [f"({-.5 * cw:.3f},{-(i - .5) * ch:.3f})--({(m + .5) * cw:.3f},{-(i - .5) * ch:.3f})" for i in range(n + 2)]
+    b += [f"({(j - .5) * cw:.3f},{.5 * ch:.3f})--({(j - .5) * cw:.3f},{-(n + .5) * ch:.3f})" for j in range(m + 2)]
+    b.append(f";\n\\draw[c-now,line width=1.6pt,rounded corners=.3mm] {box(i0, j0)};\n")
+    lab = lambda t, on, wide="": f"\\hc{wide}{{\\bfseries\\color{{{'c-now' if on else 'c-head'}}}{t}}}"
+    rows = [(-1, "\\hc[.95]{}" + lab("$\\varnothing$", False) + "".join(lab(y, j == j0) for j, y in enumerate(Y, 1)))]
+    for i in range(n + 1):
+        t = lab(X[i - 1] if i else "$\\varnothing$", i == i0, "[.95]")
+        for j in range(m + 1):
+            if i > i0 and j or i == i0 and j > j0:
+                break                                                                         # still empty
+            v = r["c"][i][j] if i and j else 0
+            sty = "\\bfseries\\color{c-now!75!black}" if (i, j) == now else ("\\bfseries\\color{white}" if (i, j) == win else ("\\bfseries " if (i, j) in look else ""))
+            t += f"\\hc{{{sty}{v}}}"
+        rows.append((i, t))
+    b += [f"\\pgftext[left,x={-1.45 * cw:.3f}cm,y={-i * ch:.3f}cm]{{{font}\\hcw={cw}cm\\vphantom{{0}}\\smash{{{t}}}}}\n" for i, t in rows]
+    b.append(f"\\path (0,{1.45 * ch:.3f});\n")                                  # room for the letters
+    return pic("".join(b))
+
+
+def lcs_steps(X, Y, cols=5, cw=.42, ch=.38, font="\\footnotesize", heads=True, gap=" "):
+    """One panel per box.  heads = a small heading before each row of the table."""
     r = al.lcs(X, Y)
-    items = []
+    out, items = [], []
     for i in range(1, len(X) + 1):
         for j in range(1, len(Y) + 1):
             a, v = r["a"][i][j], r["c"][i][j]
             x, y = X[i - 1], Y[j - 1]
             if a == "d":
-                cap = f"{x} = {y}: $\\nwarrow$ $+1$ $\\rightarrow$ \\now{{{v}}}"
+                cap = f"{x} = {y}:{gap}$\\nwarrow$ $+1$ $\\rightarrow$ \\now{{{v}}}"
             else:
                 u, l = r["c"][i - 1][j], r["c"][i][j - 1]
-                cap = f"{x} $\\neq$ {y}: " + (f"$\\uparrow${u}, $\\leftarrow${l} $\\rightarrow$ \\now{{{v}}}")
-            items.append((f"$c[{i},{j}]$", lcs_grid(X, Y, r, (i, j)) + f"\\capt{{{cap}}}"))
-    return steps(cols, items)
+                cap = f"{x} $\\neq$ {y}:{gap}" + (f"$\\uparrow${u}, $\\leftarrow${l} $\\rightarrow$ \\now{{{v}}}")
+            items.append((f"$c[{i},{j}]$", lcs_panel(X, Y, r, (i, j), cw, ch, font) + f"\\capt{{{cap}}}"))
+        if heads:
+            out.append(f"\\steprow{{Row {i}: letter \\textbf{{{X[i - 1]}}} of $X$}}\n" + steps(cols, items))
+            items = []
+    return "".join(out) if heads else steps(cols, items)
 
 
 def match_lines(X, Y, picks, dx=.62, dy=1.05):
@@ -416,10 +426,15 @@ def match_lines(X, Y, picks, dx=.62, dy=1.05):
     return pic("".join(b))
 
 
-OUT["09_steps"] = lcs_steps(*da.LCS_S)
+OUT["09_steps"] = lcs_steps(*da.LCS_S, heads=False)
+OUT["09_c_steps"] = lcs_steps(*da.LCS_C, 4, .297, .34, "\\scriptsize")
+OUT["09_x2_steps"] = lcs_steps(*da.LCS_X2, 4, .42, .32)
+OUT["09_x1_steps"] = lcs_steps(*da.LCS_X1, 4, .42, .37)
+OUT["09_t_steps"] = lcs_steps(*da.LCS_T, 5, .271, .34, "\\scriptsize")
+OUT["09_w_steps"] = lcs_steps(*da.LCS_W, 6, .296, .34, "\\scriptsize", gap="\\\\")
 for tag, (X, Y), cw, ch in [("s", da.LCS_S, .82, .56), ("c", da.LCS_C, .95, .58), ("x1", da.LCS_X1, .95, .58), ("x2", da.LCS_X2, 1.0, .56), ("t", da.LCS_T, .95, .58), ("w", da.LCS_W, .95, .58)]:
     r = al.lcs(X, Y)
-    OUT[f"09_{tag}_table"] = lcs_grid(X, Y, r, None, True, cw, ch, "\\footnotesize", True)
+    OUT[f"09_{tag}_table"] = lcs_table(X, Y, r, cw, ch)
     OUT[f"09_{tag}_lines"] = match_lines(X, Y, r["picks"])
     OUT[f"09_{tag}_best"] = f"length \\textbf{{{r['best']}}},\\quad LCS = \\textbf{{{r['seq']}}}"
 
@@ -567,7 +582,7 @@ for tag, (s, v, C), cw, ch in [("a", da.KS_A, .95, .5), ("b", da.KS_B, .95, .52)
     r = al.knapsack(s, v, C)
     OUT[f"10_{tag}_items"] = items_pic(s, v, C)
     OUT[f"10_{tag}_table"] = ks_grid(s, v, C, cw=cw, ch=ch, path=True)
-    OUT[f"10_{tag}_steps"] = ks_steps(s, v, C)
+    OUT[f"10_{tag}_steps"] = ks_steps(s, v, C, cw=.56 if tag == "x2" else .62)
     OUT[f"10_{tag}_bag"] = bag_pic(s, v, C, r["items"])
     OUT[f"10_{tag}_best"] = f"value \\textbf{{{r['best']}}} with items {', '.join(map(str, r['items']))}"
     OUT[f"10_{tag}_check"] = f"values ${'+'.join(str(v[i - 1]) for i in r['items'])}={sum(v[i - 1] for i in r['items'])}$;\\quad sizes ${'+'.join(str(s[i - 1]) for i in r['items'])}={sum(s[i - 1] for i in r['items'])}\\le{C}$"
@@ -659,7 +674,7 @@ def ruler(P, u=.62):
 
 for tag, P, L in [("a", da.ROD_1, 5), ("b", da.ROD_2, 10), ("x", da.ROD_X, 6), ("t", da.ROD_T, 6)]:
     r = al.rod(P, L)
-    OUT[f"11_{tag}_steps"] = rod_steps(P, L, *((3, .47) if L <= 6 else (2, .5)))
+    OUT[f"11_{tag}_steps"] = rod_steps(P, L, *{"a": (3, .47), "b": (2, .5), "x": (3, .43), "t": (3, .37)}[tag])
     OUT[f"11_{tag}_table"] = rod_table(P, L, 1.72 if L <= 6 else 1.02, focus=(4, 6) if tag == "x" else ())
     OUT[f"11_{tag}_vec"] = rod_vectors(P, L, path=True, cw=1.0 if L <= 6 else .95)
     OUT[f"11_{tag}_cut"] = rod_cut(P, L, 1.1 if L <= 6 else 1.0)
@@ -688,3 +703,47 @@ OUT["11_first"] = pic(W +
     "\\draw[draw=c-read,fill=c-readbg,line width=1pt] (3.3,-.28) rectangle (8.0,.28);\\node[w] at (5.65,0){rest, length $j-i$};\n"
     "\\node[w,text=c-now,anchor=north] at (1.6,-.32){$P_i$};\\node[w,text=c-read,anchor=north] at (5.65,-.32){$RC(j-i)$};\n"
     "\\draw[decorate,decoration={brace,amplitude=1.6mm},c-mute] (0,.36)--(8.0,.36) node[midway,above=1.6mm,w]{rod of length $j$};\n")
+
+
+# ---------------------------------------------------------------------- when does DP work? (notebook, 7 December)
+def dp_lines(w=1.0, h=.5, gap=.86):
+    """The five DP problems: what stands in the line, what is solved, what comes now."""
+    rows = [("Coin row", [["C_1", "C_2", "\\cdots", "C_{k-1}", "C_k", "\\cdots", "C_n"]], "the first $k$ coins"),
+            ("Matrix chain", [["A_1", "A_2", "\\cdots", "A_{k-1}", "A_k", "\\cdots", "A_n"]], "a short chain, then a longer one"),
+            ("LCS", [["x_1", "x_2", "\\cdots", "x_{i-1}", "x_i", "\\cdots", "x_m"], ["y_1", "y_2", "\\cdots", "y_{j-1}", "y_j", "\\cdots", "y_n"]], "the first letters of both words"),
+            ("0/1 knapsack", [["0", "1", "\\cdots", "c-1", "c", "\\cdots", "C"]], "a bag with less room, fewer items"),
+            ("Rod cutting", [["1", "2", "\\cdots", "j-1", "j", "\\cdots", "L"]], "a shorter rod")]
+    b, y = [], 0.0
+    x0 = 7 * w + .35
+    b.append(f"\\node[anchor=west,font=\\footnotesize\\bfseries,text=c-head] at ({x0:.2f},.62){{the small problem}};\n")
+    for title, lines, small in rows:
+        mid = y - (len(lines) - 1) * h / 2
+        b.append(f"\\node[anchor=east,font=\\footnotesize\\bfseries] at (-.2,{mid:.2f}){{{title}}};\n")
+        for line in lines:
+            for i, t in enumerate(line):
+                f, d, lw = ("c-readbg", "c-read", .6) if i < 4 else (("c-nowbg", "c-now", 1.2) if i == 4 else ("white", "c-line", .5))
+                b.append(f"\\node[draw={d},fill={f},line width={lw}pt,minimum width={w - .06:.2f}cm,minimum height={h - .06:.2f}cm,inner sep=0pt,font=\\footnotesize] at ({(i + .5) * w:.2f},{y:.2f}){{${t}$}};\n")
+            y -= h
+        b.append(f"\\node[anchor=west,font=\\footnotesize] at ({x0:.2f},{mid:.2f}){{{small}}};\n")
+        y -= gap - h
+    b.append(f"\\draw[decorate,decoration={{brace,amplitude=1.4mm}},c-read] (.05,.33)--({4 * w - .05:.2f},.33) node[midway,above=1.3mm,font=\\footnotesize,text=c-read]{{solved before}};\n")
+    b.append(f"\\node[font=\\footnotesize\\bfseries,text=c-now] at ({4.5 * w:.2f},.62){{now}};\n")
+    return pic("".join(b))
+
+
+def tsp_three():
+    d = da.TSP_4
+    P = {1: (0, 0), 2: (1.3, 1.35), 3: (2.9, .2)}
+    node = lambda v, s: f"\\node[{s}](n{v}) at {P[v]}{{{v}}};"
+    way = lambda a, b, s, o="": f"\\draw[{s}] (n{a}) to[bend left=14] node[gw{o}]{{{d[min(a, b), max(a, b)]}}} (n{b});"
+    room = "\\path (-.35,-.35) rectangle (3.25,1.7);"
+    items = [("1 city", pic(room + node(1, "gT")) + "\\capt{No way at all: length 0.}"),
+             ("2 cities", pic(room + node(1, "gT") + node(2, "gT") + way(1, 2, "gdtree") + way(2, 1, "gdtree"))
+              + f"\\capt{{$d_{{12}}+d_{{21}}=2+2=4$}}"),
+             ("3 cities", pic(room + node(1, "gT") + node(2, "gT") + node(3, "gN") + way(1, 2, "gdtree") + way(2, 1, "gbad,-{Stealth[length=2mm]}", ",text=c-bad") + way(2, 3, "gdnow") + way(3, 1, "gdnow"))
+              + f"\\capt{{$d_{{12}}+d_{{23}}+d_{{31}}=2+6+9=17$\\\\\\bad{{The way back 2--1 is gone:}} the old 4 does not help.}}")]
+    assert (d[1, 2], d[2, 3], d[1, 3]) == (2, 6, 9)
+    return steps(3, items)
+
+
+OUT["11_lines"], OUT["11_tsp"] = dp_lines(), tsp_three()

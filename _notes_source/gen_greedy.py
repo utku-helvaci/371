@@ -68,19 +68,30 @@ def gantt(acts, order, state, last=None, unit=.33, h=.27, T=None, font="\\tiny",
     return pic("".join(b))
 
 
-def act_steps(acts, cols=3, unit=.335, h=.27):
+def act_steps(acts, cols=3, unit=.335, h=.27, q=0):
+    """Round q + 1, one panel per activity.  Only the activities that are left are drawn."""
     r, items = al.activities(acts), []
+    left, T = [st["act"] for st in r["steps"][q]], max(f for _, f in acts.values())
     state = {}
-    for st in r["steps"][0]:
+    for st in r["steps"][q]:
         a = st["act"]
         now = dict(state)
         now[a] = "now"
         first = st["last"] == float("-inf")
         cap = f"First one: \\good{{take}}. $F={st['f']}$." if first else (
             f"${st['s']}\\ge{st['last']}$: \\good{{take}}. $F={st['f']}$." if st["ok"] else f"${st['s']}<{st['last']}$: overlaps, \\bad{{no}}.")
-        items.append((f"$a_{{{a}}}$: start {st['s']}, finish {st['f']}", gantt(acts, r["order"], now, None if first else st["last"], unit, h) + f"\\capt{{{cap}}}"))
+        items.append((f"$a_{{{a}}}$: start {st['s']}, finish {st['f']}", gantt(acts, left, now, None if first else st["last"], unit, h, T) + f"\\capt{{{cap}}}"))
         state[a] = "taken" if st["ok"] else "no"
     return steps(cols, items)
+
+
+def act_rounds(acts, unit):
+    """Round 2, 3, ... with a small heading each."""
+    out = []
+    for q, steps_ in enumerate(al.activities(acts)["steps"][1:], 1):
+        n = len(steps_)
+        out.append(f"\\steprow{{Round {q + 1}: {n} {'activity is' if n == 1 else 'activities are'} left}}\n" + act_steps(acts, 3, unit, .27, q))
+    return "".join(out)
 
 
 def act_table(acts):
@@ -90,10 +101,10 @@ def act_table(acts):
     rows = ["start $s$ & " + " & ".join(str(acts[a][0]) for a in r["order"]) + "\\\\\n", "finish $f$ & " + " & ".join(f"\\textbf{{{acts[a][1]}}}" for a in r["order"]) + "\\\\\n"]
     for q, sch in enumerate(r["schedules"]):
         rows.append(f"round {q + 1}: $S_{q + 1}$ & " + " & ".join("\\cellcolor{c-goodbg}\\good{\\checkmark}" if a in sch else ("" if any(a in x for x in r["schedules"][:q]) else "\\textcolor{c-bad}{--}") for a in r["order"]) + "\\\\\n")
-    return "{\\footnotesize\\setlength{\\tabcolsep}{4pt}\\begin{tabular}{@{}l" + "c" * len(acts) + "@{}}\\toprule\n" + head + "".join(rows) + "\\bottomrule\\end{tabular}}"
+    return "{\\footnotesize\\setlength{\\tabcolsep}{4pt}\\renewcommand{\\arraystretch}{1.08}\\begin{tabular}{@{}l" + "c" * len(acts) + "@{}}\\toprule\n" + head + "".join(rows) + "\\bottomrule\\end{tabular}}"
 
 
-def lanes(acts, unit=.82, h=.62):
+def lanes(acts, unit=.82, h=.56):
     """One lane per schedule; idle time between two activities is hatched."""
     r = al.activities(acts)
     T = max(f for _, f in acts.values())
@@ -119,6 +130,7 @@ for tag, acts in (("1", da.ACT_1), ("2", da.ACT_2), ("s", da.ACT_S), ("t", da.AC
     r = al.activities(acts)
     T = max(f for _, f in acts.values())
     OUT[f"12_act{tag}_steps"] = act_steps(acts, 3, 4.75 / T, .27)
+    OUT[f"12_act{tag}_rounds"] = act_rounds(acts, 4.75 / T)
     OUT[f"12_act{tag}_table"] = act_table(acts)
     OUT[f"12_act{tag}_lanes"] = lanes(acts, min(.95, 12.5 / T))
     OUT[f"12_act{tag}_best"] = ",\\quad ".join(f"$S_{q + 1}=\\{{{', '.join(f'a_{{{a}}}' for a in s)}\\}}$" for q, s in enumerate(r["schedules"]))
@@ -139,7 +151,8 @@ def bars(rows, unit=.62, h=.42, T=None):
     return pic("".join(b))
 
 
-OUT["12_touch"] = bars([("", [(0, 3, "g", "1--4"), (3, 6, "g", "4--7")]), ("", [(0, 3, "g", "1--4"), (2, 5, "r", "3--6")])], .8, .5)
+for i, (x, y, st, t) in enumerate([(3, 6, "g", "4--7"), (3.8, 6.8, "g", "5--8"), (1.7, 4.7, "r", "3--6")]):      # compatible or not
+    OUT[f"12_comp{i + 1}"] = bars([("", [(0, 3, "g", "1--4")]), ("", [(x, y, st, t)])], .7, .5)
 OUT["12_rule_short"] = bars([("", [(0, 3.3, "n", "a"), (3.5, 6.8, "n", "c")]), ("", [(2.6, 4.2, "r", "b")])], .62)
 OUT["12_rule_start"] = bars([("", [(0, 6.8, "r", "a")]), ("", [(.5, 2.2, "n", "b"), (2.5, 4.2, "n", "c"), (4.6, 6.4, "n", "d")])], .62)
 OUT["12_rule_finish"] = bars([("", [(0, 6.8, "n", "a")]), ("", [(.5, 2.2, "g", "b"), (2.5, 4.2, "g", "c"), (4.6, 6.4, "g", "d")])], .62)

@@ -111,6 +111,10 @@
 \newcommand{\step}[3][]{\begin{tcolorbox}[enhanced,colback=white,colframe=c-line,arc=1.1mm,boxrule=.5pt,left=.8mm,right=.8mm,top=1mm,bottom=1mm,
   colbacktitle=c-soft,coltitle=c-head,fonttitle=\bfseries\boldmath\footnotesize,toptitle=.2mm,bottomtitle=.2mm,titlerule=.4pt,
   halign=center,fontupper=\footnotesize,title={\strut #2},#1]#3\end{tcolorbox}}
+% one box of a table that is written as a line of text (see lcs_panel in gen_dp.py): \hc[width in boxes]{text}
+\newdimen\hcw\newcommand{\hc}[2][1]{\hbox to#1\hcw{\hss#2\hss}}
+% small heading before the panels that belong together
+\newcommand{\steprow}[1]{\Needspace{6cm}\par\vspace{1.5mm}{\small\bfseries\color{c-head}#1\par}\nopagebreak\vspace{-.5mm}}
 \newcommand{\capt}[1]{\par\vspace{.8mm}{\footnotesize\hyphenpenalty=10000\exhyphenpenalty=10000 #1\par}}
 
 % ---------- graph drawing ----------

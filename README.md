@@ -2,12 +2,12 @@
 
 **Website:** https://utku-helvaci.github.io/371/: read the notes in the browser, on a phone too. No GitHub account is needed, so this is the link to share with classmates.
 
-**All topics in one PDF (104 pages):** [CMPE371_All_Topics_Lecture_Notes.pdf](00_Course_Info/CMPE371_All_Topics_Lecture_Notes.pdf)
+**All topics in one PDF (140 pages):** [CMPE371_All_Topics_Lecture_Notes.pdf](00_Course_Info/CMPE371_All_Topics_Lecture_Notes.pdf)
 
 The notes cover the final exam topics: the master method and everything after it. Few words, many pictures, 70 solved problems.
 
+- Tables (coin row, matrix chain, LCS, knapsack, rod cutting): filled step by step in every problem. Then the finished table and how to read the answer from it.
 - Greedy, BFS, DFS, Kruskal, Prim: the picture is drawn again at every step, in every problem.
-- Tables (coin row, matrix chain, LCS, knapsack, rod cutting): at least one problem per topic is filled step by step. The others show the finished table and how to read the answer from it.
 
 ## Folders
 
@@ -20,12 +20,12 @@ The notes cover the final exam topics: the master method and everything after it
 | `04_Recurrences` | Midterm topic: slides, exercises, Tutorial 4 | | | |
 | `05_Master_Method` | The three cases, extra lg n, square root inside | 10 | 9 | 1 (9 Nov) |
 | `06_Brute_Force` | Selection sort, word search, polynomial, travelling salesman | 6 | 6 | 4 (9 Nov, notebook) |
-| `07_Coin_Row` | What dynamic programming is; the coin-row problem | 5 | 5 | 10 (9 Nov, 8 Dec, notebook) |
-| `08_Matrix_Chain` | Tables M and S, where to put the brackets | 13 | 7 | 21 (10 Nov, notebook) |
-| `09_LCS` | Longest common subsequence | 6 | 6 | 6 (notebook) |
-| `10_Knapsack_01` | 0/1 knapsack | 9 | 8 | 8 (8 Dec, notebook) |
-| `11_Rod_Cutting` | Where to cut a rod | 5 | 4 | 12 (7 Dec, notebook) |
-| `12_Greedy` | Activity selection, fractional knapsack | 11 | 7 | 15 (7 and 8 Dec, notebook) |
+| `07_Coin_Row` | What dynamic programming is; the coin-row problem | 8 | 5 | 10 (9 Nov, 8 Dec, notebook) |
+| `08_Matrix_Chain` | Tables M and S, where to put the brackets | 16 | 7 | 21 (10 Nov, notebook) |
+| `09_LCS` | Longest common subsequence | 27 | 6 | 6 (notebook) |
+| `10_Knapsack_01` | 0/1 knapsack | 13 | 8 | 9 (8 Dec, notebook) |
+| `11_Rod_Cutting` | Where to cut a rod; when dynamic programming works | 7 | 4 | 12 (7 Dec, notebook) |
+| `12_Greedy` | Activity selection, fractional knapsack | 14 | 7 | 18 (7 and 8 Dec, notebook) |
 | `13_Graphs_and_BFS` | Graph words, how to store a graph, breadth-first search | 11 | 6 | 6 (15 Dec, notebook) |
 | `14_DFS` | Depth-first search, start and finish times, edge types | 15 | 6 | 8 (15 Dec, notebook) |
 | `15_Minimum_Spanning_Trees` | Kruskal and Prim | 11 | 6 | 12 (21 Dec, notebook) |
@@ -105,7 +105,7 @@ The whole file is in the first topic. The other topics have a small PDF with the
 | Lecture 7 Part I (`13_Graphs_and_BFS`) | `14_DFS` |
 | Lecture 7 Part III (`13_Graphs_and_BFS`) | `04_Recurrences`, `12_Greedy`, `14_DFS` |
 
-Three photos show more than one topic, so they are in each of those folders: board `1.jpg` (5 and 6), board `IMG_20261208_114204.jpg` (7, 10 and 12), notebook `IMG_20261208_114246.jpg` (10 and 12).
+Four photos show more than one topic, so they are in each of those folders: board `1.jpg` (5 and 6), board `IMG_20261208_114204.jpg` (7, 10 and 12), notebook `IMG_20261208_114246.jpg` (10 and 12), notebook `WhatsApp Image 2026-12-14 at 11.21.49-2.jpeg` (10 and 12).
 
 ## Not in the notes
 
@@ -119,7 +119,7 @@ Everything is in `_notes_source/`:
 
 - `NN_topic.tex`: the text of one topic. `cmpe371.sty`: the look.
 - `data.py`: the numbers and graphs of every problem. `algos.py` runs the algorithms, and the `gen_*.py` files draw each step from the result.
-- `check_answers.py`: checks the answers with a second method (try everything, or the networkx library) and against the answer on the board or slide, where there is one (249 checks).
+- `check_answers.py`: checks the answers with a second method (try everything, or the networkx library) and against the answer on the board or slide, where there is one (251 checks).
 - `make_site.py`: makes `index.html` and `notes/` from the PDFs.
 
 `./build.sh` does all of it (about 6 minutes); `./build.sh 14_dfs` rebuilds one topic, the all-topics PDF and the website. It needs TeX Live, poppler (`pdfinfo`) and Python with networkx, PyMuPDF and Pillow. After a rebuild, commit `index.html` and `notes/` together with the PDFs.

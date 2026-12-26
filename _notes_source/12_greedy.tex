@@ -2,7 +2,7 @@
 \usepackage{cmpe371}
 \begin{document}
 \maketopic{12}{Greedy Algorithms}{Take what looks best now. Never look back.}
-  {board photos of 7 December, notebook of 7, 8 and 26 December, Lecture 6, Lecture 7 Part III (slides 2--3), Trial Exam 5}
+  {board photos of 7 December, notebook of 7, 8, 14 and 26 December, Lecture 6, Lecture 7 Part III (slides 2--3), Trial Exam 5}
 
 \section{The idea, and the danger}
 Go from S to the goal. At every point a greedy algorithm takes the \textbf{cheapest next edge}.
@@ -14,20 +14,25 @@ Go from S to the goal. At every point a greedy algorithm takes the \textbf{cheap
 The cheap start (1 instead of 100) leads into a trap. Greedy does not look ahead.
 
 \begin{keybox}
-\textbf{Good:} simple and fast.\quad \textbf{Bad:} no guarantee that the answer is the best one (\textbf{optimal}).\\
+\textbf{When?} Divide and conquer and dynamic programming do not work, or they are too slow.\\
+\textbf{Good:} simple and fast.\quad \textbf{Bad:} no guarantee that the answer is the best one (\textbf{optimal}). Fast methods without this guarantee are called \textbf{approximation algorithms}.\\
 The rule we use to choose is called a \textbf{heuristic}. If somebody \textbf{proves} that it always gives the best answer, it is an \textbf{optimal heuristic}.\\
 For the next two problems a proven rule exists: \textbf{activity selection} and the \textbf{fractional knapsack}.
 \end{keybox}
 
 \section{Activity selection}
-One room (or one machine). Many activities, each with a start $s$ and a finish $f$. Do as many as possible. Two activities must not overlap.
+One room (or one machine). Many activities, each with a start $s$ and a finish $f$. Do as many as possible. They must be \textbf{compatible}: no overlap.
 
-\noindent\side{.48}{\good{Fine:} one ends at 4, the next starts at 4}{\fig{12_touch}}\hfill
-\begin{minipage}[t]{.5\linewidth}\vspace{4mm}
-Rule for ``no overlap'':\quad {\large $\squig[.4cm][-3mm][2.6cm]{s}{start of the new one}\;\ge\;\squig[.4cm][8mm][3.6cm]{F}{finish of the last one we took}$}
-\end{minipage}
+\noindent\side{.32}{\good{Compatible:} they only touch}{\fig{12_comp1}}\hfill
+\side{.32}{\good{Compatible:} with a gap}{\fig{12_comp2}}\hfill
+\side{.32}{\bad{Not compatible:} they overlap}{\fig{12_comp3}}
 
-\vspace{4mm}
+\vspace{3.5mm}
+{\centering The rule:\quad {\large $\squig[.4cm][-14mm][3.4cm]{s}{start of the new one}\;\ge\;\squig[.4cm][14mm][4.4cm]{F}{finish of the last one we took}$}\par}
+\vspace{5mm}
+\src{The notebook writes $[s,f)$: the start belongs to the activity, the finish does not. It also asks for little idle time. Be careful: greedy guarantees only the largest \textbf{number} of activities.}
+
+\Needspace{4cm}
 \textbf{Which activity first?} Not the shortest. Not the one that starts first. The one that \textbf{finishes first}.
 
 \noindent\side{.32}{\bad{Shortest first:} 1 instead of 2}{\fig{12_rule_short}}\hfill
@@ -55,40 +60,43 @@ Rule for ``no overlap'':\quad {\large $\squig[.4cm][-3mm][2.6cm]{s}{start of the
 \textbf{Time:} sorting $\Theta(n\lg n)$, then one walk through the list $\Theta(n)$. Together $\Theta(n\lg n)$.
 \end{keybox}
 
-\textbf{Why is this optimal?} Take any best plan OPT. Its first activity is $a_k$. Our choice $a_i$ finishes earlier (or at the same time). So we can \textbf{exchange} them:
+\textbf{Why is this optimal?} Take any best plan OPT. Its first activity is $a_k$. Our choice $a_i$ finishes earlier (or at the same time). So we can \textbf{exchange} them. The rest is the same problem again, only smaller.
 \cfig{12_exchange}
 \src{Slide 26 writes $end(a_i)\ge end(a_k)$. It must be $\le$, because $a_i$ finishes first.}
 
-\problem[10cm]{Ten activities, every step}{board, 7 December}
+\problem[8cm]{Ten activities, every step}{board, 7 December}
 Sorted by finish time. Green line = $F$. Everything that starts in the green area is possible.
 
 \fig{12_act1_steps}
 
-\textbf{Round 1 gives $S_1$.} The other activities go into round 2, 3, \ldots\ in the same way:
+\textbf{Round 1 gives $S_1$.} Now do the same with the activities that are left, until nothing is left:
+
+\fig{12_act1_rounds}
+
+\textbf{All rounds in one table:}
 \cfig{12_act1_table}
-\result{\fig{12_act1_lanes}}{\fig{12_act1_first}}
-Red lines = \textbf{idle time}: nobody uses the room. All schedules together: \mbox{\fig{12_act1_idle}.}
+\result{\fig{12_act1_lanes}\par\vspace{1mm}Red lines = \textbf{idle time}: nobody uses the room. All schedules together: \mbox{\fig{12_act1_idle}.}}{\fig{12_act1_first}}
 
 \problem[9cm]{Seven activities}{board, 7 December}
 \fig{12_act2_steps}
+\fig{12_act2_rounds}
 
 \cfig{12_act2_table}
-\result{\fig{12_act2_lanes}}{\fig{12_act2_first}}
-Idle time: \fig{12_act2_idle}.
+\result{\fig{12_act2_lanes}\par\vspace{1mm}Idle time: \fig{12_act2_idle}.}{\fig{12_act2_first}}
 
 \problem[9cm]{Eleven activities}{Lecture 6, slides 15--20 and 27}
 \fig{12_acts_steps}
+\fig{12_acts_rounds}
 
 \cfig{12_acts_table}
-\result{\fig{12_acts_lanes}}{\fig{12_acts_first}}
-Idle time: \fig{12_acts_idle}.
+\result{\fig{12_acts_lanes}\par\vspace{1mm}Idle time: \fig{12_acts_idle}.}{\fig{12_acts_first}}
 
 \problem[9cm]{Trial Exam 5, Question 1}{}
 \fig{12_actt_steps}
+\fig{12_actt_rounds}
 
 \cfig{12_actt_table}
-\result{\fig{12_actt_lanes}}{\fig{12_actt_first}}
-Idle time: \fig{12_actt_idle}.
+\result{\fig{12_actt_lanes}\par\vspace{1mm}Idle time: \fig{12_actt_idle}.}{\fig{12_actt_first}}
 
 \section{Fractional knapsack}
 A bag with room $C$. Here we may \textbf{cut} an item and take only a part (flour, not a phone).
@@ -107,7 +115,7 @@ A bag with room $C$. Here we may \textbf{cut} an item and take only a part (flou
 \end{enumerate}
 \end{methodbox}
 
-\problem[12cm]{Three items}{notebook, 7 December}
+\problem[12cm]{Three items}{notebook, 7 and 14 December}
 Room 50.
 \cfig{12_fr1_table}
 \fig{12_fr1_steps}
@@ -116,12 +124,14 @@ Room 50.
 \result{\fig{12_fr1_density}}{\fig{12_fr1_best}}
 \checked{\fig{12_fr1_sum}}
 
-\problem[12cm]{Five items}{board and notebook, 7 and 8 December}
-Room 70. \src{The notebook has 1.5 for the VPUS of item 4. It is $70/50=1.4$.}
+\problem[12cm]{Exam question: five items}{board and notebook, 7, 8 and 14 December}
+Room 70. \src{The notebook of 8 December has 1.5 for the VPUS of item 4. It is $70/50=1.4$.}
 \cfig{12_fr2_table}
 \fig{12_fr2_steps}
 \result{\fig{12_fr2_density}}{\fig{12_fr2_best}}
 \checked{\fig{12_fr2_sum}}
+
+The question also asks for the 0/1 bag of the same items. That is Problem 10.3: value 170, because we may not cut.
 
 \problem[12cm]{Trial Exam 5, Question 2}{}
 Room 15, seven items.
