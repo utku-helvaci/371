@@ -1,0 +1,30 @@
+\begin{tikzpicture}[]
+\node[font=\bfseries\small,text=c-head] at (-.35,0.00){$X$};
+\node[font=\bfseries\small,text=c-head] at (-.35,-1.05){$Y$};
+\node[draw=c-good,fill=c-goodbg,font=\bfseries\footnotesize,minimum size=4.8mm,inner sep=0pt](x1) at (1.24,0){A};
+\node[draw=c-good,fill=c-goodbg,font=\bfseries\footnotesize,minimum size=4.8mm,inner sep=0pt](x2) at (1.86,0){B};
+\node[draw=c-line,fill=white,font=\bfseries\footnotesize,minimum size=4.8mm,inner sep=0pt](x3) at (2.48,0){C};
+\node[draw=c-good,fill=c-goodbg,font=\bfseries\footnotesize,minimum size=4.8mm,inner sep=0pt](x4) at (3.10,0){A};
+\node[draw=c-line,fill=white,font=\bfseries\footnotesize,minimum size=4.8mm,inner sep=0pt](x5) at (3.72,0){C};
+\node[draw=c-line,fill=white,font=\bfseries\footnotesize,minimum size=4.8mm,inner sep=0pt](x6) at (4.34,0){D};
+\node[draw=c-good,fill=c-goodbg,font=\bfseries\footnotesize,minimum size=4.8mm,inner sep=0pt](x7) at (4.96,0){A};
+\node[draw=c-good,fill=c-goodbg,font=\bfseries\footnotesize,minimum size=4.8mm,inner sep=0pt](x8) at (5.58,0){A};
+\node[draw=c-good,fill=c-goodbg,font=\bfseries\footnotesize,minimum size=4.8mm,inner sep=0pt](x9) at (6.20,0){B};
+\node[draw=c-line,fill=white,font=\bfseries\footnotesize,minimum size=4.8mm,inner sep=0pt](y1) at (0.62,-1.05){B};
+\node[draw=c-good,fill=c-goodbg,font=\bfseries\footnotesize,minimum size=4.8mm,inner sep=0pt](y2) at (1.24,-1.05){A};
+\node[draw=c-line,fill=white,font=\bfseries\footnotesize,minimum size=4.8mm,inner sep=0pt](y3) at (1.86,-1.05){C};
+\node[draw=c-line,fill=white,font=\bfseries\footnotesize,minimum size=4.8mm,inner sep=0pt](y4) at (2.48,-1.05){C};
+\node[draw=c-line,fill=white,font=\bfseries\footnotesize,minimum size=4.8mm,inner sep=0pt](y5) at (3.10,-1.05){B};
+\node[draw=c-good,fill=c-goodbg,font=\bfseries\footnotesize,minimum size=4.8mm,inner sep=0pt](y6) at (3.72,-1.05){B};
+\node[draw=c-good,fill=c-goodbg,font=\bfseries\footnotesize,minimum size=4.8mm,inner sep=0pt](y7) at (4.34,-1.05){A};
+\node[draw=c-line,fill=white,font=\bfseries\footnotesize,minimum size=4.8mm,inner sep=0pt](y8) at (4.96,-1.05){B};
+\node[draw=c-good,fill=c-goodbg,font=\bfseries\footnotesize,minimum size=4.8mm,inner sep=0pt](y9) at (5.58,-1.05){A};
+\node[draw=c-good,fill=c-goodbg,font=\bfseries\footnotesize,minimum size=4.8mm,inner sep=0pt](y10) at (6.20,-1.05){A};
+\node[draw=c-good,fill=c-goodbg,font=\bfseries\footnotesize,minimum size=4.8mm,inner sep=0pt](y11) at (6.82,-1.05){B};
+\draw[c-good,line width=1.6pt](x1.south)--(y2.north);
+\draw[c-good,line width=1.6pt](x2.south)--(y6.north);
+\draw[c-good,line width=1.6pt](x4.south)--(y7.north);
+\draw[c-good,line width=1.6pt](x7.south)--(y9.north);
+\draw[c-good,line width=1.6pt](x8.south)--(y10.north);
+\draw[c-good,line width=1.6pt](x9.south)--(y11.north);
+\end{tikzpicture}%

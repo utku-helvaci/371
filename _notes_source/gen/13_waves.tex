@@ -1,0 +1,28 @@
+\begin{tikzpicture}[]
+\node[gv,fill=c-now!55,minimum size=6.4mm](nr) at (0.000,1.680){r};
+\node[gv,fill=c-now,text=white,minimum size=6.4mm](ns) at (2.100,1.680){s};
+\node[gv,fill=c-now!28,minimum size=6.4mm](nt) at (4.200,1.680){t};
+\node[gv,fill=c-now!10,minimum size=6.4mm](nu) at (6.300,1.680){u};
+\node[gv,fill=c-now!28,minimum size=6.4mm](nv) at (0.000,0.000){v};
+\node[gv,fill=c-now!55,minimum size=6.4mm](nw) at (2.100,0.000){w};
+\node[gv,fill=c-now!28,minimum size=6.4mm](nx) at (4.200,0.000){x};
+\node[gv,fill=c-now!10,minimum size=6.4mm](ny) at (6.300,0.000){y};
+\path (-0.33,-0.68) (6.63,2.36);
+\draw[ge] (nr) --  (ns);
+\draw[ge] (nr) --  (nv);
+\draw[ge] (ns) --  (nw);
+\draw[ge] (nw) --  (nt);
+\draw[ge] (nw) --  (nx);
+\draw[ge] (nt) --  (nx);
+\draw[ge] (nt) --  (nu);
+\draw[ge] (nu) --  (ny);
+\draw[ge] (nx) --  (ny);
+\node[gl,above=1.15mm of nr]{$d=1$};
+\node[gl,above=1.15mm of ns]{$d=0$};
+\node[gl,above=1.15mm of nt]{$d=2$};
+\node[gl,above=1.15mm of nu]{$d=3$};
+\node[gl,below=1.15mm of nv]{$d=2$};
+\node[gl,below=1.15mm of nw]{$d=1$};
+\node[gl,below=1.15mm of nx]{$d=2$};
+\node[gl,below=1.15mm of ny]{$d=3$};
+\end{tikzpicture}%

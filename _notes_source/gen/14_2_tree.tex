@@ -1,0 +1,20 @@
+\begin{tikzpicture}[]
+\node[gT](nA) at (0.000,-1.062){A};
+\node[gT](nB) at (1.150,-1.062){B};
+\node[gT](nC) at (2.300,-0.425){C};
+\node[gT](nG) at (3.450,-0.000){G};
+\node[gT](nH) at (3.450,-0.850){H};
+\node[gT](nF) at (2.300,-1.700){F};
+\node[gT](nD) at (0.000,-2.848){D};
+\node[gT](nE) at (1.150,-2.848){E};
+\node[gT](nI) at (2.300,-2.848){I};
+\node[gT](nJ) at (3.450,-2.848){J};
+\draw[gdtree] (nA)--(nB);
+\draw[gdtree] (nB)--(nC);
+\draw[gdtree] (nC)--(nG);
+\draw[gdtree] (nC)--(nH);
+\draw[gdtree] (nB)--(nF);
+\draw[gdtree] (nD)--(nE);
+\draw[gdtree] (nE)--(nI);
+\draw[gdtree] (nI)--(nJ);
+\end{tikzpicture}%

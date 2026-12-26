@@ -1,0 +1,195 @@
+\documentclass[11pt]{article}
+\usepackage{cmpe371}
+\begin{document}
+\maketopic{14}{Depth-First Search (DFS)}{Go as deep as you can. Stuck? Go one step back.}
+  {board photos of 15 December, notebook of 26 December, Lecture 7 Part I (slides 22--36), Lecture 7 Part III, Trial Exam 5}
+
+\section{The idea}
+Both searches visit every vertex once. Only the \textbf{order} is different. The orange number is the visiting order.
+
+\noindent\side{.49}{BFS: level by level}{\fig{14_idea_bfs}}\hfill
+\side{.49}{DFS: one path down to the bottom, then the next one}{\fig{14_idea_dfs}}
+
+\vspace{2mm}
+The waiting list explains it. Black = the vertex we take out. Orange = its children, which we just put in.
+
+\noindent\side{.49}{BFS: children go to the \now{back}}{\fig{14_idea_bfs_q}}\hfill
+\side{.49}{DFS: children go to the \now{front}}{\fig{14_idea_dfs_q}}
+
+\begin{keybox}
+\textbf{FIFO} = first in, first out (a queue: BFS).\quad \textbf{LIFO} = last in, first out (a stack: DFS).
+\end{keybox}
+
+\section{Words and symbols}
+\cfig{14_words}
+
+\section{The method}
+\begin{methodbox}[DFS in four lines]
+\begin{enumerate}[label=\textcolor{c-good}{\textbf{\arabic*.}}]
+\item Start at the first white vertex. Make it \textbf{gray} and write its \textbf{start} time.
+\item Is there a \textbf{white} neighbour? Go in: do the same there.
+\item No white neighbour? Make the vertex \textbf{black}, write its \textbf{finish} time, go \textbf{back} to its parent.
+\item Back at the root and finished? If a white vertex is left, start a new tree there.
+\end{enumerate}
+The clock goes up by 1 at every start and at every finish. So $|V|$ vertices use $2|V|$ time stamps.
+\end{methodbox}
+
+\begin{code}
+\cl{0}{\kw{DFS}$(V,E)$}{}
+\cl{1}{\kw{for} each vertex $v$:\enspace color$(v)$ = White,\enspace $\pi(v)$ = null}{nothing visited yet}
+\cl{1}{time = 0}{the slides start with 1}
+\cl{1}{\kw{for} each vertex $v$:\enspace \kw{if} color$(v)$ = White:\enspace \kw{DFS\_VISIT}$(v)$}{every call here is the root of a new tree}
+\cl{0}{\kw{DFS\_VISIT}$(v)$}{}
+\cl{1}{color$(v)$ = Gray;\enspace start$(v)$ = time;\enspace time = time + 1}{we go in}
+\cl{1}{\kw{for} each $u$ in Adj$(v)$:}{the neighbours of $v$}
+\cl{2}{\kw{if} color$(u)$ = White:\enspace $\pi(u)=v$;\enspace \kw{DFS\_VISIT}$(u)$}{first finish $u$, then look at the next neighbour}
+\cl{1}{color$(v)$ = Black;\enspace finish$(v)$ = time;\enspace time = time + 1}{we go back}
+\end{code}
+
+\begin{keybox}
+\textbf{Which neighbour first?} The order of the adjacency list. If the question gives no order, use the alphabet.
+Another order can give other times and another tree. Both are correct.
+\end{keybox}
+
+\problem{Eight vertices, no arrows}{board, 15 December}
+Run DFS from A. The board looks at E before B, so the list of A is E, B. All other lists are alphabetical.
+
+\noindent\side{.56}{The graph}{\fig{14_1_graph}}\hfill
+\side{.40}{Neighbours, in visiting order}{\fig{14_1_adj}}
+
+\vspace{1mm}
+\fig{14_1_steps}
+
+\textbf{Result.} Green = tree edges. The small numbers are start/finish.
+
+\noindent\side{.5}{The finished graph}{\fig{14_1_result}}\hfill
+\side{.48}{The DFS tree}{\fig{14_1_tree}}
+
+\vspace{2mm}
+\textbf{Draw the times as bars.} A child's bar always lies completely under the bar of its parent.
+\cfig{14_1_timeline}
+
+\begin{keybox}
+\textbf{What if A looks at B first?} (alphabetical order) Then E is found later, from F, and it is a dead end:
+\par\vspace{1mm}{\centering\fig{14_1b_result}\par}
+\end{keybox}
+
+\problem{Ten vertices with arrows: two trees}{board, 15 December}
+With arrows we may go only \textbf{along} the arrow. Start at A, use the alphabet.
+
+\noindent\side{.62}{The graph}{\fig{14_2_graph}}\hfill
+\side{.34}{Neighbours}{\fig{14_2_adj}}
+
+\vspace{1mm}
+\fig{14_2_steps}
+
+\textbf{Result.} From A we cannot reach D, E, I, J. So D starts a second tree. Many trees = a \textbf{forest}.
+
+\noindent\side{.60}{The finished graph}{\fig{14_2_result}}\hfill
+\side{.38}{The DFS forest}{\fig{14_2_tree}}
+
+\vspace{1mm}
+\cfig{14_2_timeline}
+
+\problem{The graph of Lecture 7 Part III}{slides 7--8}
+Start at A, use the alphabet.
+
+\noindent\side{.62}{The graph}{\fig{14_3_graph}}\hfill
+\side{.34}{Neighbours}{\fig{14_3_adj}}
+
+\vspace{1mm}
+\fig{14_3_steps}
+
+\noindent\side{.60}{The finished graph}{\fig{14_3_result}}\hfill
+\side{.38}{The DFS forest}{\fig{14_3_tree}}
+
+\vspace{1mm}
+\cfig{14_3_timeline}
+\begin{trapbox}[Slide 7 has a mistake]
+The table on slide 7 says the parent of E is D. The run shows it is \textbf{C}: D goes to C first, and C goes to E.
+\end{trapbox}
+
+\problem{Trial Exam 5, Question 4}{DFS from A, alphabetical}
+\noindent\side{.62}{The graph}{\fig{14_4_graph}}\hfill
+\side{.34}{Neighbours}{\fig{14_4_adj}}
+
+\vspace{1mm}
+\fig{14_4_steps}
+
+\noindent\side{.60}{The finished graph}{\fig{14_4_result}}\hfill
+\side{.38}{The DFS tree}{\fig{14_4_tree}}
+
+\vspace{1mm}
+\Needspace{5cm}
+The exam asks for the tree \textbf{on the time line}. That is this picture:
+\cfig{14_4_timeline}
+
+\problem{Slide example with a loop, clock starts at 1}{Lecture 7 Part I, slides 25--28}
+The slides write $d$ (discovered) for start and $f$ for finish, and the first time is \textbf{1}. The arrow $z\rightarrow z$ is a loop: when we look at it, z is already gray, so nothing happens.
+
+\noindent\side{.56}{The graph}{\fig{14_5_graph}}\hfill
+\side{.40}{Neighbours}{\fig{14_5_adj}}
+
+\vspace{1mm}
+\fig{14_5_steps}
+
+\noindent\side{.56}{The finished graph}{\fig{14_5_result}}\hfill
+\side{.40}{The DFS forest}{\fig{14_5_tree}}
+
+\vspace{1mm}
+\cfig{14_5_timeline}
+
+\problem{Exercise of the slides}{Lecture 7 Part I, slides 35--36}
+Clock starts at 1. Roots in the order x, y, z. The slide looks at w before v when it stands at s.
+
+\noindent\side{.62}{The graph}{\fig{14_6_graph}}\hfill
+\side{.34}{Neighbours}{\fig{14_6_adj}}
+
+\vspace{1mm}
+\fig{14_6_steps}
+
+\noindent\side{.60}{The finished graph}{\fig{14_6_result}}\hfill
+\side{.38}{The DFS forest}{\fig{14_6_tree}}
+
+\vspace{1mm}
+\cfig{14_6_timeline}
+
+\section{What does DFS cost?}
+\noindent\side{.49}{BFS keeps a whole \textbf{level} in memory}{\fig{13_mem_bfs}\par\vspace{1mm}$O(b^{d})$}\hfill
+\side{.49}{DFS keeps only one \textbf{path} and its side children}{\fig{13_mem_dfs}\par\vspace{1mm}$O(b\cdot d)$}
+
+\vspace{2mm}
+$b$ = number of children of one vertex (here 3), $d$ = depth of the tree (here 2). Orange = vertices in memory.
+
+\begin{keybox}
+\textbf{Time: }$\Theta(|V|+|E|)$. Every vertex is visited once ($|V|$) and every adjacency list is read once ($|E|$). BFS has the same time.
+\end{keybox}
+
+\begin{trapbox}[Weak points of DFS]
+\begin{itemize}
+\item \textbf{Cycles.} Without colours DFS walks around a cycle for ever. The colours stop this.
+\item \textbf{Very long paths.} If a path never ends, DFS never comes back.
+\item \textbf{Not the closest.} DFS may find a far goal first. BFS always finds the closest one.
+\end{itemize}
+\end{trapbox}
+
+\begin{trapbox}[Typical mistakes in the exam]
+\begin{itemize}
+\item The clock also ticks when a vertex \textbf{finishes}, not only when it starts.
+\item After a dead end go back \textbf{one} step (to the parent), not to the root.
+\item With arrows, check the direction before you go.
+\item White vertices left at the end? Start again there. The clock goes on, it does \textbf{not} start from 0 again.
+\end{itemize}
+\end{trapbox}
+
+\begin{sumbox}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\textbf{Rule} & white neighbour $\rightarrow$ go in;\quad none $\rightarrow$ finish and go back\\
+\textbf{Helper} & stack (LIFO)\\
+\textbf{Write down} & start/finish for each vertex, parent $\pi$\\
+\textbf{Last time stamp} & $2|V|-1$ if the clock starts at 0;\quad $2|V|$ if it starts at 1\\
+\textbf{Check} & bars are nested: start(parent) $<$ start(child) $<$ finish(child) $<$ finish(parent)\\
+\textbf{Time, memory} & $\Theta(|V|+|E|)$,\quad $O(b\cdot d)$\\
+\end{tabularx}
+\end{sumbox}
+\end{document}

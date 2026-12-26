@@ -1,0 +1,13 @@
+\begin{tikzpicture}[]
+\node[gT](nA) at (0.000,0.720){A};
+\node[gT](nB) at (1.080,1.440){B};
+\node[gT](nC) at (1.224,0.648){C};
+\node[gT](nD) at (2.448,1.152){D};
+\node[gT](nE) at (0.864,-0.216){E};
+\node[gT](nF) at (2.448,0.000){F};
+\draw[gtree] (nA) --  (nB);
+\draw[gtree] (nA) --  (nE);
+\draw[gtree] (nB) --  (nD);
+\draw[gtree] (nC) --  (nE);
+\draw[gtree] (nD) --  (nF);
+\end{tikzpicture}%

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>15 · Minimum spanning trees – CMPE371 notes</title>
+<meta name="description" content="CMPE371 Analysis of Algorithms study notes. Minimum spanning trees: Kruskal and Prim, one edge at a time.">
+<meta property="og:title" content="15 · Minimum spanning trees – CMPE371 notes">
+<meta property="og:description" content="CMPE371 Analysis of Algorithms study notes. Minimum spanning trees: Kruskal and Prim, one edge at a time.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314365d'/%3E%3Cg stroke='%23ffffff' stroke-width='4'%3E%3Cpath d='M32 17 17 45M32 17 47 45' stroke='%237ddc9a'/%3E%3C/g%3E%3Ccircle cx='32' cy='17' r='8' fill='%23f59a2f'/%3E%3Ccircle cx='17' cy='46' r='8' fill='white'/%3E%3Ccircle cx='47' cy='46' r='8' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="back" href="../index.html">‹ All topics</a>
+  <span class="title">15 · Minimum spanning trees</span>
+  <a class="btn" href="#contents">Contents</a>
+  <a class="btn" href="../15_Minimum_Spanning_Trees/15_Minimum_Spanning_Trees_Lecture_Notes.pdf" download>PDF</a>
+</div></header>
+<div class="intro">
+  <h1>15 · Minimum spanning trees</h1>
+  <p>11 pages. On a phone, turn it sideways or pinch to zoom.</p>
+</div>
+<nav class="toc" id="contents" aria-label="Contents">
+  <h2>Contents</h2>
+  <ul>
+    <li class="sec"><a href="#part-1"><span class="n">The idea</span><span class="p">1</span></a></li>
+    <li class="sec"><a href="#part-2"><span class="n">Words</span><span class="p">1</span></a></li>
+    <li class="sec"><a href="#part-3"><span class="n">Kruskal: take the cheapest edge of the whole graph</span><span class="p">2</span></a></li>
+    <li class="prob"><a href="#problem-15-1"><span class="n">15.1 Kruskal with ten vertices</span><span class="p">2</span></a></li>
+    <li class="prob"><a href="#problem-15-2"><span class="n">15.2 Kruskal with nine vertices</span><span class="p">3</span></a></li>
+    <li class="prob"><a href="#problem-15-3"><span class="n">15.3 Kruskal with seven vertices</span><span class="p">5</span></a></li>
+    <li class="sec"><a href="#part-4"><span class="n">Prim: let one tree grow</span><span class="p">6</span></a></li>
+    <li class="prob"><a href="#problem-15-4"><span class="n">15.4 Prim from H</span><span class="p">6</span></a></li>
+    <li class="prob"><a href="#problem-15-5"><span class="n">15.5 Prim from D</span><span class="p">8</span></a></li>
+    <li class="prob"><a href="#problem-15-6"><span class="n">15.6 Prim on the graph of Problem 15.2</span><span class="p">10</span></a></li>
+    <li class="sec"><a href="#part-5"><span class="n">Kruskal or Prim?</span><span class="p">10</span></a></li>
+  </ul>
+  <ul class="legend">
+    <li><span class="sw now"></span>now</li>
+    <li><span class="sw old"></span>older value we read</li>
+    <li><span class="sw good"></span>taken, answer</li>
+    <li><span class="sw bad"></span>rejected</li>
+  </ul>
+</nav>
+<main class="pages">
+  <div class="pg" id="p1"><div class="im"><img src="img/15-minimum-spanning-trees/p01.webp" width="1401" height="1610" alt="Page 1 of 11: The idea; Words" decoding="async"><span class="t" id="part-1" style="top:17.26%"></span><span class="t" id="part-2" style="top:53.53%"></span></div><span class="no" aria-hidden="true">1</span></div>
+  <div class="pg" id="p2"><div class="im"><img src="img/15-minimum-spanning-trees/p02.webp" width="1401" height="1683" alt="Page 2 of 11: Kruskal: take the cheapest edge of the whole graph; 15.1 Kruskal with ten vertices" loading="lazy" decoding="async"><span class="t" id="part-3" style="top:0.65%"></span><span class="t" id="problem-15-1" style="top:19.53%"></span></div><span class="no" aria-hidden="true">2</span></div>
+  <div class="pg" id="p3"><div class="im"><img src="img/15-minimum-spanning-trees/p03.webp" width="1401" height="1583" alt="Page 3 of 11: 15.2 Kruskal with nine vertices" loading="lazy" decoding="async"><span class="t" id="problem-15-2" style="top:71.51%"></span></div><span class="no" aria-hidden="true">3</span></div>
+  <div class="pg" id="p4"><div class="im"><img src="img/15-minimum-spanning-trees/p04.webp" width="1401" height="1542" alt="Page 4 of 11" loading="lazy" decoding="async"></div><span class="no" aria-hidden="true">4</span></div>
+  <div class="pg" id="p5"><div class="im"><img src="img/15-minimum-spanning-trees/p05.webp" width="1401" height="1577" alt="Page 5 of 11: 15.3 Kruskal with seven vertices" loading="lazy" decoding="async"><span class="t" id="problem-15-3" style="top:0.70%"></span></div><span class="no" aria-hidden="true">5</span></div>
+  <div class="pg" id="p6"><div class="im"><img src="img/15-minimum-spanning-trees/p06.webp" width="1401" height="1737" alt="Page 6 of 11: Prim: let one tree grow; 15.4 Prim from H" loading="lazy" decoding="async"><span class="t" id="part-4" style="top:23.04%"></span><span class="t" id="problem-15-4" style="top:64.85%"></span></div><span class="no" aria-hidden="true">6</span></div>
+  <div class="pg" id="p7"><div class="im"><img src="img/15-minimum-spanning-trees/p07.webp" width="1401" height="1526" alt="Page 7 of 11" loading="lazy" decoding="async"></div><span class="no" aria-hidden="true">7</span></div>
+  <div class="pg" id="p8"><div class="im"><img src="img/15-minimum-spanning-trees/p08.webp" width="1401" height="1534" alt="Page 8 of 11: 15.5 Prim from D" loading="lazy" decoding="async"><span class="t" id="problem-15-5" style="top:66.78%"></span></div><span class="no" aria-hidden="true">8</span></div>
+  <div class="pg" id="p9"><div class="im"><img src="img/15-minimum-spanning-trees/p09.webp" width="1401" height="1463" alt="Page 9 of 11" loading="lazy" decoding="async"></div><span class="no" aria-hidden="true">9</span></div>
+  <div class="pg" id="p10"><div class="im"><img src="img/15-minimum-spanning-trees/p10.webp" width="1401" height="1821" alt="Page 10 of 11: 15.6 Prim on the graph of Problem 15.2; Kruskal or Prim?" loading="lazy" decoding="async"><span class="t" id="problem-15-6" style="top:0.60%"></span><span class="t" id="part-5" style="top:78.14%"></span></div><span class="no" aria-hidden="true">10</span></div>
+  <div class="pg" id="p11"><div class="im"><img src="img/15-minimum-spanning-trees/p11.webp" width="1401" height="660" alt="Page 11 of 11" loading="lazy" decoding="async"></div><span class="no" aria-hidden="true">11</span></div>
+</main>
+<nav class="pn" aria-label="Other topics">
+  <a href="14-dfs.html"><small>‹ Previous</small>14 · Depth-first search (DFS)</a>
+  <a href="../index.html"><small>Back to</small>All topics</a>
+</nav>
+</body>
+</html>

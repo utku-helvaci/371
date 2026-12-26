@@ -1,0 +1,160 @@
+\documentclass[11pt]{article}
+\usepackage{cmpe371}
+\begin{document}
+\maketopic{06}{Brute Force}{Try everything. Keep the best.}
+  {two board photos (\textsf{1.jpg}, \textsf{2.jpg}), notebook of 26 December, Lecture 5 Part I, Trial Exam 2}
+
+\section{The idea}
+Sometimes we cannot cut a problem into independent parts. Then the first idea is simple: \textbf{try all possible solutions and select the best one}. This is \textbf{brute force}. Another name is \textbf{exhaustive search}.
+
+\fig{06_ways}
+
+\section{Selection sort}
+\begin{methodbox}
+Find the \now{smallest} number. Swap it to the front. Now it is \good{finished}. Do the same with the rest.
+\end{methodbox}
+
+\problem[7cm]{Sort 7, 3, 2, 5}{Lecture 5 Part I, slide 3}
+\fig{06_sort_steps}
+
+{\centering\answer{\fig{06_sort_answer}}\quad{\small with \fig{06_sort_count} comparisons}\par}
+
+\problem[12cm]{Running time of selection sort}{Trial Exam 2, Question 3}
+Count how often each line runs.
+\begin{code}
+\cl{0}{\kw{SelectionSort}$(A,n)$}{}
+\cl{1}{\kw{for} $i=1$ \kw{to} $n-1$}{$n$ times (the last time only the test)}
+\cl{2}{$min=i$}{$n-1$}
+\cl{2}{\kw{for} $j=i+1$ \kw{to} $n$}{$\sum_{i=1}^{n-1}(n-i+1)$}
+\cl{3}{\kw{if} $A[j]<A[min]$}{\now{$\sum_{i=1}^{n-1}(n-i)=n(n-1)/2$\quad the most work}}
+\cl{4}{$min=j$}{between 0 and $n(n-1)/2$}
+\cl{2}{$temp=A[i]$;\enspace $A[i]=A[min]$;\enspace $A[min]=temp$}{$n-1$ each}
+\end{code}
+\noindent\begin{minipage}[c]{.36\linewidth}\centering\fig{06_triangle}\end{minipage}\hfill
+\begin{minipage}[c]{.6\linewidth}
+One dot is one comparison, here for $n=8$.
+
+The dots fill \textbf{half of a square} with side $n$:\\[1mm]\hspace*{4mm}$7+6+\cdots+1=\dfrac{8\cdot7}2=28$
+
+\vspace{1.5mm}
+$T(n)=\dfrac{n(n-1)}2+\text{smaller parts}$\enspace\answer{$T(n)=\Theta(n^2)$}
+
+\vspace{1.5mm}
+The \textbf{if} always runs that often. So best case = worst case.\\
+\textbf{Space:} $\Theta(n)$, only the array itself.
+\end{minipage}
+
+\section{Find a word in a text}
+A \textbf{text} $T$ with $n$ letters and a \textbf{pattern} $P$ with $m$ letters. Where is $P$ inside $T$?
+\begin{methodbox}
+\begin{enumerate}[label=\textcolor{c-good}{\textbf{\arabic*.}}]
+\item Put the pattern under the beginning of the text.
+\item Compare letter by letter, left to right. \good{All fit?} Found.
+\item \bad{One does not fit?} Move the pattern \textbf{one} place to the right and start again.
+\end{enumerate}
+\end{methodbox}
+\begin{code}
+\cl{0}{\kw{BruteForceStringMatch}$(T[0..n-1],\,P[0..m-1])$}{}
+\cl{1}{\kw{for} $i\leftarrow0$ \kw{to} $n-m$ \kw{do}}{place of the pattern}
+\cl{2}{$j\leftarrow0$}{}
+\cl{2}{\kw{while} $j<m$ \kw{and} $P[j]=T[i+j]$ \kw{do}\enspace $j\leftarrow j+1$}{go on while the letters fit}
+\cl{2}{\kw{if} $j=m$ \kw{return} $i$}{all $m$ letters fit}
+\cl{1}{\kw{return} $-1$}{not in the text}
+\end{code}
+
+\problem[11cm]{Pattern 001011}{Lecture 5 Part I, slide 7}
+\good{Green} fits, \bad{red} does not, white was not compared. Small number = how many comparisons.
+\result{\fig{06_str1}}{\fig{06_str1_answer}}
+
+\problem[7cm]{Pattern “happy”}{Lecture 5 Part I, slide 7}
+\result{\fig{06_str2}}{\fig{06_str2_answer}}
+
+\Needspace{7cm}
+\textbf{The worst case.} Every place fits almost to the end: \src{own example}
+\cfig{06_strw}
+\begin{keybox}
+7 places with 4 comparisons each: \fig{06_strw_count}. In general $(n-m+1)\cdot m$ comparisons:\enspace\textbf{time $\Theta(m\cdot n)$}.
+\end{keybox}
+
+\Needspace{10cm}
+\section{Value of a polynomial}
+$p(x)=2x^3+3x^2+x+5$ at $x=2$:\enspace \fig{06_poly_sum}. The work is in the \textbf{powers} of 2. \src{own numbers, method of slides 8--9}
+
+\vspace{1mm}
+\noindent\side{.49}{\bad{Slow:} start every power again}{\fig{06_poly_slow}}\hfill
+\side{.49}{\good{Better:} use the power before it}{\fig{06_poly_fast}}
+
+\vspace{1mm}
+\noindent\begin{minipage}[t]{.49\linewidth}\begin{code}
+\cl{0}{$p\leftarrow0$}{}
+\cl{0}{\kw{for} $i\leftarrow n$ \kw{downto} 0 \kw{do}}{}
+\cl{1}{$power\leftarrow1$}{}
+\cl{1}{\kw{for} $j\leftarrow1$ \kw{to} $i$ \kw{do}}{}
+\cl{2}{$power\leftarrow power\cdot x$}{\bad{$i$ times}}
+\cl{1}{$p\leftarrow p+a[i]\cdot power$}{}
+\end{code}
+{\centering $1+2+\cdots+n$:\enspace \bad{$\Theta(n^2)$}\par}\end{minipage}\hfill
+\begin{minipage}[t]{.49\linewidth}\begin{code}
+\cl{0}{$p\leftarrow a[0]$}{}
+\cl{0}{$power\leftarrow1$}{}
+\cl{0}{\kw{for} $i\leftarrow1$ \kw{to} $n$ \kw{do}}{}
+\cl{1}{$power\leftarrow power\cdot x$}{\good{once}}
+\cl{1}{$p\leftarrow p+a[i]\cdot power$}{}
+ & & \\
+\end{code}
+{\centering one step for each $i$:\enspace \good{$\Theta(n)$}\par}\end{minipage}
+
+\section{The travelling salesman (TSP)}
+$N$ cities. All distances $d_{ij}$ are in an $N\times N$ table $D$. Start in a city, visit every other city \textbf{exactly once}, come back. Which tour is the \textbf{shortest}?
+\begin{methodbox}[Exhaustive search]
+\textbf{1.} Generate all tours.\quad \textbf{2.} Compute each length, remember the best so far.\quad \textbf{3.} Report the best.
+\end{methodbox}
+
+\problem[8cm]{Two of the possible tours}{board, photo 2}
+\fig{06_tsp6}
+
+\problem[7cm]{All tours of 4 cities}{own example}
+\fig{06_tsp4}
+A tour and the same tour backwards have the same length. So there are three really different ones here.
+
+\Needspace{7cm}
+\textbf{Why this does not work for many cities.} One solution = one order of the cities. That is $N!=1\cdot2\cdot3\cdots N$ orders: \textbf{time $\Theta(N!)$}.
+\cfig{06_growth}
+\begin{trapbox}[Numbers to correct]
+The board says $100!\approx10^{44}$. It is about $9.3\cdot10^{157}$. The slide says that 100 cities take ``33 years''. Even 20 cities take 77\,000 years.
+\end{trapbox}
+In short: brute force is \textbf{easy on paper, but hard for the CPU}.
+
+\section{When do we use it?}
+\noindent\begin{minipage}[t]{.49\linewidth}\begin{tcolorbox}[enhanced,colback=c-good!4,colframe=c-good,arc=1.4mm,boxrule=.6pt,equal height group=sw]
+\good{Good}\par Works for almost every problem. Simple.\\ Fine for sorting, searching, string matching, multiplying matrices.\end{tcolorbox}\end{minipage}\hfill
+\begin{minipage}[t]{.49\linewidth}\begin{tcolorbox}[enhanced,colback=c-bad!4,colframe=c-bad,arc=1.4mm,boxrule=.6pt,equal height group=sw]
+\bad{Bad}\par Rarely fast. Often much too slow.\\ We learn less from it than from other methods.\end{tcolorbox}\end{minipage}
+
+\vspace{2mm}
+\Needspace{5.8cm}
+\textbf{The next topics} solve such problems much faster:
+
+{\centering\fig{06_later}\par}
+\src{Knapsack with $C=50$, LCS with $m=n=20$.}
+
+\Needspace{8cm}
+\begin{trapbox}[Typical mistakes in the exam]
+\begin{itemize}
+\item Selection sort: find the smallest in the \textbf{rest}, then swap \textbf{once} per pass.
+\item After a mismatch the pattern moves \textbf{one} place, not $m$ places.
+\item String matching is $\Theta(m\cdot n)$ in the \textbf{worst} case. The pattern may also be found at once.
+\item A TSP tour ends where it started: do not forget the last distance.
+\end{itemize}
+\end{trapbox}
+
+\begin{sumbox}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\textbf{Brute force} & try all possible solutions, keep the best\\
+\textbf{Selection sort} & $\frac{n(n-1)}2$ comparisons:\quad $\Theta(n^2)$\\
+\textbf{String matching} & at most $(n-m+1)\cdot m$ comparisons:\quad $\Theta(m\cdot n)$\\
+\textbf{Polynomial} & every power again: $\Theta(n^2)$.\quad Use the power before: $\Theta(n)$\\
+\textbf{TSP} & all orders of $N$ cities:\quad $\Theta(N!)$\\
+\end{tabularx}
+\end{sumbox}
+\end{document}

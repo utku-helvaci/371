@@ -1,0 +1,146 @@
+\begin{steps}{3}
+\step{Step 1: add A}{\begin{tikzpicture}[]
+\node[gN](nA) at (1.131,2.128){A};
+\node[gW](nB) at (3.059,2.128){B};
+\node[gW](nC) at (0.000,1.264){C};
+\node[gT](nD) at (1.729,1.264){D};
+\node[gW](nE) at (0.266,0.000){E};
+\node[gW](nF) at (1.729,0.000){F};
+\node[gW](nG) at (3.059,0.000){G};
+\path (-0.86,-0.76) rectangle (4.39,3.09);
+\draw[gfade] (nA) -- node[gw,pos=0.5]{14} (nB);
+\draw[gfade] (nA) -- node[gw,pos=0.5]{5} (nC);
+\draw[gnow] (nA) -- node[gw,pos=0.5,text=c-now]{4} (nD);
+\draw[gfade,overlay] (nA) to[out=175,in=170,looseness=1.8] node[gw,pos=0.5]{4} (nE);
+\draw[gfade,overlay] (nA) to[out=55,in=20,looseness=2.6] node[gw,pos=0.5]{9} (nG);
+\draw[gcut] (nB) -- node[gw,pos=0.5]{15} (nD);
+\draw[gfade] (nB) -- node[gw,pos=0.5]{11} (nG);
+\draw[gcut] (nC) -- node[gw,pos=0.5]{6} (nD);
+\draw[gfade] (nC) -- node[gw,pos=0.5]{6} (nF);
+\draw[gcut] (nD) -- node[gw,pos=0.5]{7} (nF);
+\draw[gcut] (nD) -- node[gw,pos=0.5]{8} (nG);
+\draw[gfade] (nE) -- node[gw,pos=0.5]{2} (nF);
+\draw[gfade] (nE) to[bend left=-48] node[gw,pos=0.5]{1} (nG);
+\draw[gfade] (nF) -- node[gw,pos=0.5]{9} (nG);
+\end{tikzpicture}\capt{Cut: \now{4}, 6, 7, 8, 15.\\Take D--A. Total 4.}}
+\step{Step 2: add E}{\begin{tikzpicture}[]
+\node[gT](nA) at (1.131,2.128){A};
+\node[gW](nB) at (3.059,2.128){B};
+\node[gW](nC) at (0.000,1.264){C};
+\node[gT](nD) at (1.729,1.264){D};
+\node[gN](nE) at (0.266,0.000){E};
+\node[gW](nF) at (1.729,0.000){F};
+\node[gW](nG) at (3.059,0.000){G};
+\path (-0.86,-0.76) rectangle (4.39,3.09);
+\draw[gcut] (nA) -- node[gw,pos=0.5]{14} (nB);
+\draw[gcut] (nA) -- node[gw,pos=0.5]{5} (nC);
+\draw[gtree] (nA) -- node[gw,pos=0.5]{4} (nD);
+\draw[gnow,overlay] (nA) to[out=175,in=170,looseness=1.8] node[gw,pos=0.5,text=c-now]{4} (nE);
+\draw[gcut,overlay] (nA) to[out=55,in=20,looseness=2.6] node[gw,pos=0.5]{9} (nG);
+\draw[gcut] (nB) -- node[gw,pos=0.5]{15} (nD);
+\draw[gfade] (nB) -- node[gw,pos=0.5]{11} (nG);
+\draw[gcut] (nC) -- node[gw,pos=0.5]{6} (nD);
+\draw[gfade] (nC) -- node[gw,pos=0.5]{6} (nF);
+\draw[gcut] (nD) -- node[gw,pos=0.5]{7} (nF);
+\draw[gcut] (nD) -- node[gw,pos=0.5]{8} (nG);
+\draw[gfade] (nE) -- node[gw,pos=0.5]{2} (nF);
+\draw[gfade] (nE) to[bend left=-48] node[gw,pos=0.5]{1} (nG);
+\draw[gfade] (nF) -- node[gw,pos=0.5]{9} (nG);
+\end{tikzpicture}\capt{Cut: \now{4}, 5, 6, 7, 8, 9, 14, 15.\\Take A--E. Total 8.}}
+\step{Step 3: add G}{\begin{tikzpicture}[]
+\node[gT](nA) at (1.131,2.128){A};
+\node[gW](nB) at (3.059,2.128){B};
+\node[gW](nC) at (0.000,1.264){C};
+\node[gT](nD) at (1.729,1.264){D};
+\node[gT](nE) at (0.266,0.000){E};
+\node[gW](nF) at (1.729,0.000){F};
+\node[gN](nG) at (3.059,0.000){G};
+\path (-0.86,-0.76) rectangle (4.39,3.09);
+\draw[gcut] (nA) -- node[gw,pos=0.5]{14} (nB);
+\draw[gcut] (nA) -- node[gw,pos=0.5]{5} (nC);
+\draw[gtree] (nA) -- node[gw,pos=0.5]{4} (nD);
+\draw[gtree,overlay] (nA) to[out=175,in=170,looseness=1.8] node[gw,pos=0.5]{4} (nE);
+\draw[gcut,overlay] (nA) to[out=55,in=20,looseness=2.6] node[gw,pos=0.5]{9} (nG);
+\draw[gcut] (nB) -- node[gw,pos=0.5]{15} (nD);
+\draw[gfade] (nB) -- node[gw,pos=0.5]{11} (nG);
+\draw[gcut] (nC) -- node[gw,pos=0.5]{6} (nD);
+\draw[gfade] (nC) -- node[gw,pos=0.5]{6} (nF);
+\draw[gcut] (nD) -- node[gw,pos=0.5]{7} (nF);
+\draw[gcut] (nD) -- node[gw,pos=0.5]{8} (nG);
+\draw[gcut] (nE) -- node[gw,pos=0.5]{2} (nF);
+\draw[gnow] (nE) to[bend left=-48] node[gw,pos=0.5,text=c-now]{1} (nG);
+\draw[gfade] (nF) -- node[gw,pos=0.5]{9} (nG);
+\end{tikzpicture}\capt{Cut: \now{1}, 2, 5, 6, 7, 8, 9, 14, 15.\\Take E--G. Total 9.}}
+\step{Step 4: add F}{\begin{tikzpicture}[]
+\node[gT](nA) at (1.131,2.128){A};
+\node[gW](nB) at (3.059,2.128){B};
+\node[gW](nC) at (0.000,1.264){C};
+\node[gT](nD) at (1.729,1.264){D};
+\node[gT](nE) at (0.266,0.000){E};
+\node[gN](nF) at (1.729,0.000){F};
+\node[gT](nG) at (3.059,0.000){G};
+\path (-0.86,-0.76) rectangle (4.39,3.09);
+\draw[gcut] (nA) -- node[gw,pos=0.5]{14} (nB);
+\draw[gcut] (nA) -- node[gw,pos=0.5]{5} (nC);
+\draw[gtree] (nA) -- node[gw,pos=0.5]{4} (nD);
+\draw[gtree,overlay] (nA) to[out=175,in=170,looseness=1.8] node[gw,pos=0.5]{4} (nE);
+\draw[gfade,overlay] (nA) to[out=55,in=20,looseness=2.6] node[gw,pos=0.5]{9} (nG);
+\draw[gcut] (nB) -- node[gw,pos=0.5]{15} (nD);
+\draw[gcut] (nB) -- node[gw,pos=0.5]{11} (nG);
+\draw[gcut] (nC) -- node[gw,pos=0.5]{6} (nD);
+\draw[gfade] (nC) -- node[gw,pos=0.5]{6} (nF);
+\draw[gcut] (nD) -- node[gw,pos=0.5]{7} (nF);
+\draw[gfade] (nD) -- node[gw,pos=0.5]{8} (nG);
+\draw[gnow] (nE) -- node[gw,pos=0.5,text=c-now]{2} (nF);
+\draw[gtree] (nE) to[bend left=-48] node[gw,pos=0.5]{1} (nG);
+\draw[gcut] (nF) -- node[gw,pos=0.5]{9} (nG);
+\end{tikzpicture}\capt{Cut: \now{2}, 5, 6, 7, 9, 11, 14, 15.\\Take E--F. Total 11.}}
+\step{Step 5: add C}{\begin{tikzpicture}[]
+\node[gT](nA) at (1.131,2.128){A};
+\node[gW](nB) at (3.059,2.128){B};
+\node[gN](nC) at (0.000,1.264){C};
+\node[gT](nD) at (1.729,1.264){D};
+\node[gT](nE) at (0.266,0.000){E};
+\node[gT](nF) at (1.729,0.000){F};
+\node[gT](nG) at (3.059,0.000){G};
+\path (-0.86,-0.76) rectangle (4.39,3.09);
+\draw[gcut] (nA) -- node[gw,pos=0.5]{14} (nB);
+\draw[gnow] (nA) -- node[gw,pos=0.5,text=c-now]{5} (nC);
+\draw[gtree] (nA) -- node[gw,pos=0.5]{4} (nD);
+\draw[gtree,overlay] (nA) to[out=175,in=170,looseness=1.8] node[gw,pos=0.5]{4} (nE);
+\draw[gfade,overlay] (nA) to[out=55,in=20,looseness=2.6] node[gw,pos=0.5]{9} (nG);
+\draw[gcut] (nB) -- node[gw,pos=0.5]{15} (nD);
+\draw[gcut] (nB) -- node[gw,pos=0.5]{11} (nG);
+\draw[gcut] (nC) -- node[gw,pos=0.5]{6} (nD);
+\draw[gcut] (nC) -- node[gw,pos=0.5]{6} (nF);
+\draw[gfade] (nD) -- node[gw,pos=0.5]{7} (nF);
+\draw[gfade] (nD) -- node[gw,pos=0.5]{8} (nG);
+\draw[gtree] (nE) -- node[gw,pos=0.5]{2} (nF);
+\draw[gtree] (nE) to[bend left=-48] node[gw,pos=0.5]{1} (nG);
+\draw[gfade] (nF) -- node[gw,pos=0.5]{9} (nG);
+\end{tikzpicture}\capt{Cut: \now{5}, 6, 6, 11, 14, 15.\\Take A--C. Total 16.}}
+\step{Step 6: add B}{\begin{tikzpicture}[]
+\node[gT](nA) at (1.131,2.128){A};
+\node[gN](nB) at (3.059,2.128){B};
+\node[gT](nC) at (0.000,1.264){C};
+\node[gT](nD) at (1.729,1.264){D};
+\node[gT](nE) at (0.266,0.000){E};
+\node[gT](nF) at (1.729,0.000){F};
+\node[gT](nG) at (3.059,0.000){G};
+\path (-0.86,-0.76) rectangle (4.39,3.09);
+\draw[gcut] (nA) -- node[gw,pos=0.5]{14} (nB);
+\draw[gtree] (nA) -- node[gw,pos=0.5]{5} (nC);
+\draw[gtree] (nA) -- node[gw,pos=0.5]{4} (nD);
+\draw[gtree,overlay] (nA) to[out=175,in=170,looseness=1.8] node[gw,pos=0.5]{4} (nE);
+\draw[gfade,overlay] (nA) to[out=55,in=20,looseness=2.6] node[gw,pos=0.5]{9} (nG);
+\draw[gcut] (nB) -- node[gw,pos=0.5]{15} (nD);
+\draw[gnow] (nB) -- node[gw,pos=0.5,text=c-now]{11} (nG);
+\draw[gfade] (nC) -- node[gw,pos=0.5]{6} (nD);
+\draw[gfade] (nC) -- node[gw,pos=0.5]{6} (nF);
+\draw[gfade] (nD) -- node[gw,pos=0.5]{7} (nF);
+\draw[gfade] (nD) -- node[gw,pos=0.5]{8} (nG);
+\draw[gtree] (nE) -- node[gw,pos=0.5]{2} (nF);
+\draw[gtree] (nE) to[bend left=-48] node[gw,pos=0.5]{1} (nG);
+\draw[gfade] (nF) -- node[gw,pos=0.5]{9} (nG);
+\end{tikzpicture}\capt{Cut: \now{11}, 14, 15.\\Take G--B. Total 27.}}
+\end{steps}%

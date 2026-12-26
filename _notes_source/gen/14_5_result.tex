@@ -1,0 +1,23 @@
+\begin{tikzpicture}[]
+\node[gT](nu) at (0.000,1.700){u};
+\node[gT](nv) at (2.125,1.700){v};
+\node[gT](nw) at (4.250,1.700){w};
+\node[gT](nx) at (0.000,0.000){x};
+\node[gT](ny) at (2.125,0.000){y};
+\node[gT](nz) at (4.250,0.000){z};
+\path (-0.33,-0.68) (4.58,2.38);
+\draw[gdtree] (nu) --  (nv);
+\draw[gdfade] (nu) --  (nx);
+\draw[gdtree] (nv) --  (ny);
+\draw[gdtree] (ny) --  (nx);
+\draw[gdfade] (nx) --  (nv);
+\draw[gdfade] (nw) --  (ny);
+\draw[gdtree] (nw) --  (nz);
+\draw[gdfade] (nz) to[out=40,in=-40,looseness=6]  (nz);
+\node[gl,above=1.15mm of nu]{1/8};
+\node[gl,above=1.15mm of nv]{2/7};
+\node[gl,above=1.15mm of nw]{9/12};
+\node[gl,below=1.15mm of nx]{4/5};
+\node[gl,below=1.15mm of ny]{3/6};
+\node[gl,below=1.15mm of nz]{10/11};
+\end{tikzpicture}%

@@ -1,0 +1,21 @@
+\begin{tikzpicture}[]
+\node[gT](nv1) at (1.435,2.870){$v_{1}$};
+\node[gT](nv2) at (4.306,2.870){$v_{2}$};
+\node[gT](nv3) at (5.741,1.435){$v_{3}$};
+\node[gT](nv4) at (4.306,0.000){$v_{4}$};
+\node[gT](nv5) at (1.435,0.000){$v_{5}$};
+\node[gT](nv6) at (0.000,1.435){$v_{6}$};
+\node[gT](nv7) at (2.870,1.435){$v_{7}$};
+\draw[gtree] (nv1) -- node[gw,pos=0.5]{1} (nv7);
+\draw[gtree] (nv3) -- node[gw,pos=0.5]{3} (nv7);
+\draw[gtree] (nv3) -- node[gw,pos=0.5]{3} (nv4);
+\draw[gtree] (nv2) -- node[gw,pos=0.5]{4} (nv7);
+\draw[gfade] (nv2) -- node[gw,pos=0.5]{15} (nv3);
+\draw[gfade] (nv4) -- node[gw,pos=0.5]{16} (nv7);
+\draw[gtree] (nv4) -- node[gw,pos=0.5]{17} (nv5);
+\draw[gfade] (nv1) -- node[gw,pos=0.5]{20} (nv2);
+\draw[gtree] (nv1) -- node[gw,pos=0.5]{23} (nv6);
+\draw[gfade] (nv5) -- node[gw,pos=0.5]{25} (nv6);
+\draw[gfade] (nv5) -- node[gw,pos=0.5]{25} (nv7);
+\draw[gfade] (nv6) -- node[gw,pos=0.5]{36} (nv7);
+\end{tikzpicture}%

@@ -1,0 +1,10 @@
+\begin{tikzpicture}[]
+\tikzset{w/.style={font=\footnotesize,align=center,inner sep=1pt}}
+\node[w,anchor=west] at (-3.7,0.00){level 0:\enspace $f(n)=n^3$};\draw[draw=c-now,fill=c-nowbg,line width=.9pt] (0,-0.22) rectangle (6.4,0.22);
+\node[w,anchor=west] at (-3.7,-0.62){level 1:\enspace $4\cdot(\frac n2)^3=\frac12\,n^3$};\draw[draw=c-mute,fill=c-soft,line width=.9pt] (0,-0.84) rectangle (3.2,-0.40);
+\draw[-{Stealth[length=1.8mm]},c-name,line width=1.1pt] (6.25,-0.24) to[out=-90,in=0] (3.26,-0.62);
+\node[w,anchor=west,text=c-name] at (6.37,-0.54){$\times\frac12$,\enspace so $c=\frac12<1$ \checkmark};
+\node[w,anchor=west] at (-3.7,-1.24){level 2:\enspace $\frac14\,n^3$};\draw[draw=c-mute,fill=c-soft,line width=.9pt] (0,-1.46) rectangle (1.6,-1.02);
+\draw[-{Stealth[length=1.8mm]},c-name,line width=1.1pt] (3.05,-0.86) to[out=-90,in=0] (1.66,-1.24);
+\node[w,anchor=west,text=c-name] at (3.17,-1.16){$\times\frac12$};
+\end{tikzpicture}%

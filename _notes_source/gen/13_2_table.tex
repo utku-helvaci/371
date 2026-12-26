@@ -1,0 +1,12 @@
+{\footnotesize\setlength{\tabcolsep}{2.7pt}\begin{tabular}{@{}ccccccccccl@{}}\toprule
+Step & Out & r & s & t & u & v & w & x & y & Queue \\\midrule
+0 & -- & \textbf{W\,$\infty$\,--} & \textbf{G\,0\,--} & \textbf{W\,$\infty$\,--} & \textbf{W\,$\infty$\,--} & \textbf{W\,$\infty$\,--} & \textbf{W\,$\infty$\,--} & \textbf{W\,$\infty$\,--} & \textbf{W\,$\infty$\,--} & \{s\} \\
+1 & s & \textbf{G\,1\,s} & \textbf{B\,0\,--} & \muted{W\,$\infty$\,--} & \muted{W\,$\infty$\,--} & \muted{W\,$\infty$\,--} & \textbf{G\,1\,s} & \muted{W\,$\infty$\,--} & \muted{W\,$\infty$\,--} & \{w, r\} \\
+2 & w & \muted{G\,1\,s} & \muted{B\,0\,--} & \textbf{G\,2\,w} & \muted{W\,$\infty$\,--} & \muted{W\,$\infty$\,--} & \textbf{B\,1\,s} & \textbf{G\,2\,w} & \muted{W\,$\infty$\,--} & \{r, t, x\} \\
+3 & r & \textbf{B\,1\,s} & \muted{B\,0\,--} & \muted{G\,2\,w} & \muted{W\,$\infty$\,--} & \textbf{G\,2\,r} & \muted{B\,1\,s} & \muted{G\,2\,w} & \muted{W\,$\infty$\,--} & \{t, x, v\} \\
+4 & t & \muted{B\,1\,s} & \muted{B\,0\,--} & \textbf{B\,2\,w} & \textbf{G\,3\,t} & \muted{G\,2\,r} & \muted{B\,1\,s} & \muted{G\,2\,w} & \muted{W\,$\infty$\,--} & \{x, v, u\} \\
+5 & x & \muted{B\,1\,s} & \muted{B\,0\,--} & \muted{B\,2\,w} & \muted{G\,3\,t} & \muted{G\,2\,r} & \muted{B\,1\,s} & \textbf{B\,2\,w} & \textbf{G\,3\,x} & \{v, u, y\} \\
+6 & v & \muted{B\,1\,s} & \muted{B\,0\,--} & \muted{B\,2\,w} & \muted{G\,3\,t} & \textbf{B\,2\,r} & \muted{B\,1\,s} & \muted{B\,2\,w} & \muted{G\,3\,x} & \{u, y\} \\
+7 & u & \muted{B\,1\,s} & \muted{B\,0\,--} & \muted{B\,2\,w} & \textbf{B\,3\,t} & \muted{B\,2\,r} & \muted{B\,1\,s} & \muted{B\,2\,w} & \muted{G\,3\,x} & \{y\} \\
+8 & y & \muted{B\,1\,s} & \muted{B\,0\,--} & \muted{B\,2\,w} & \muted{B\,3\,t} & \muted{B\,2\,r} & \muted{B\,1\,s} & \muted{B\,2\,w} & \textbf{B\,3\,x} & \{\} \\
+\bottomrule\end{tabular}}%

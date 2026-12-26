@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CMPE371 Analysis of Algorithms – study notes</title>
+<meta name="description" content="Study notes for the final topics of CMPE371 Analysis of Algorithms: every method as a picture, step by step, with solved class, slide and trial-exam questions. Read them in your browser.">
+<meta property="og:title" content="CMPE371 Analysis of Algorithms – study notes">
+<meta property="og:description" content="Study notes for the final topics of CMPE371 Analysis of Algorithms: every method as a picture, step by step, with solved class, slide and trial-exam questions. Read them in your browser.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314365d'/%3E%3Cg stroke='%23ffffff' stroke-width='4'%3E%3Cpath d='M32 17 17 45M32 17 47 45' stroke='%237ddc9a'/%3E%3C/g%3E%3Ccircle cx='32' cy='17' r='8' fill='%23f59a2f'/%3E%3Ccircle cx='17' cy='46' r='8' fill='white'/%3E%3Ccircle cx='47' cy='46' r='8' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="notes/style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <p class="course">CMPE371 · Analysis of Algorithms · 2026–27 Fall</p>
+    <h1>Study notes: final topics</h1>
+    <p>Few words, many pictures. Every example is solved step by step, and every step is drawn.
+       Tap a topic to read it here.</p>
+    <span class="tag">Unofficial student notes, not an official course page</span>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section aria-labelledby="topics">
+    <h2 id="topics">Topics</h2>
+    <div class="grid">
+      <a class="card" href="notes/05-master-method.html">
+        <div class="pic"><img src="notes/img/cards/05.webp" width="520" height="138" alt=""></div>
+        <div class="text">
+          <div class="head"><span class="num">5</span><h3>Master method</h3></div>
+          <p>Solve T(n) = a·T(n/b) + f(n) by comparing two powers. Also with √n inside, and when it does not work.</p>
+          <div class="foot"><span>10 pages</span><span class="read">Read</span></div>
+        </div>
+      </a>
+      <a class="card" href="notes/06-brute-force.html">
+        <div class="pic"><img src="notes/img/cards/06.webp" width="308" height="250" alt=""></div>
+        <div class="text">
+          <div class="head"><span class="num">6</span><h3>Brute force</h3></div>
+          <p>Try everything: selection sort, a word in a text, a polynomial, the travelling salesman.</p>
+          <div class="foot"><span>6 pages</span><span class="read">Read</span></div>
+        </div>
+      </a>
+      <a class="card" href="notes/07-coin-row.html">
+        <div class="pic"><img src="notes/img/cards/07.webp" width="520" height="143" alt=""></div>
+        <div class="text">
+          <div class="head"><span class="num">7</span><h3>Dynamic programming and the coin row</h3></div>
+          <p>What dynamic programming is, and the most valuable coins without neighbours.</p>
+          <div class="foot"><span>5 pages</span><span class="read">Read</span></div>
+        </div>
+      </a>
+      <a class="card" href="notes/08-matrix-chain.html">
+        <div class="pic"><img src="notes/img/cards/08.webp" width="416" height="250" alt=""></div>
+        <div class="text">
+          <div class="head"><span class="num">8</span><h3>Matrix-chain multiplication</h3></div>
+          <p>The tables M and S box by box with every split, and how to read the brackets.</p>
+          <div class="foot"><span>13 pages</span><span class="read">Read</span></div>
+        </div>
+      </a>
+      <a class="card" href="notes/09-lcs.html">
+        <div class="pic"><img src="notes/img/cards/09.webp" width="416" height="250" alt=""></div>
+        <div class="text">
+          <div class="head"><span class="num">9</span><h3>Longest common subsequence</h3></div>
+          <p>The table of two words, one box at a time, and how to read the answer.</p>
+          <div class="foot"><span>6 pages</span><span class="read">Read</span></div>
+        </div>
+      </a>
+      <a class="card" href="notes/10-knapsack-01.html">
+        <div class="pic"><img src="notes/img/cards/10.webp" width="316" height="250" alt=""></div>
+        <div class="text">
+          <div class="head"><span class="num">10</span><h3>0/1 knapsack</h3></div>
+          <p>Fill the table column by column, then read which items are in the bag.</p>
+          <div class="foot"><span>9 pages</span><span class="read">Read</span></div>
+        </div>
+      </a>
+      <a class="card" href="notes/11-rod-cutting.html">
+        <div class="pic"><img src="notes/img/cards/11.webp" width="520" height="216" alt=""></div>
+        <div class="text">
+          <div class="head"><span class="num">11</span><h3>Rod cutting</h3></div>
+          <p>Where to cut a rod so that the pieces bring the most money.</p>
+          <div class="foot"><span>5 pages</span><span class="read">Read</span></div>
+        </div>
+      </a>
+      <a class="card" href="notes/12-greedy.html">
+        <div class="pic"><img src="notes/img/cards/12.webp" width="520" height="121" alt=""></div>
+        <div class="text">
+          <div class="head"><span class="num">12</span><h3>Greedy algorithms</h3></div>
+          <p>Activity selection and fractional knapsack, step by step, and why greedy can be wrong.</p>
+          <div class="foot"><span>11 pages</span><span class="read">Read</span></div>
+        </div>
+      </a>
+      <a class="card" href="notes/13-graphs-and-bfs.html">
+        <div class="pic"><img src="notes/img/cards/13.webp" width="520" height="238" alt=""></div>
+        <div class="text">
+          <div class="head"><span class="num">13</span><h3>Graphs and breadth-first search (BFS)</h3></div>
+          <p>How a graph is stored. Then BFS with the graph and the queue drawn at every step.</p>
+          <div class="foot"><span>11 pages</span><span class="read">Read</span></div>
+        </div>
+      </a>
+      <a class="card" href="notes/14-dfs.html">
+        <div class="pic"><img src="notes/img/cards/14.webp" width="499" height="250" alt=""></div>
+        <div class="text">
+          <div class="head"><span class="num">14</span><h3>Depth-first search (DFS)</h3></div>
+          <p>The graph, the stack and the start/finish times drawn at every step.</p>
+          <div class="foot"><span>15 pages</span><span class="read">Read</span></div>
+        </div>
+      </a>
+      <a class="card" href="notes/15-minimum-spanning-trees.html">
+        <div class="pic"><img src="notes/img/cards/15.webp" width="434" height="250" alt=""></div>
+        <div class="text">
+          <div class="head"><span class="num">15</span><h3>Minimum spanning trees</h3></div>
+          <p>Kruskal and Prim, one edge at a time.</p>
+          <div class="foot"><span>11 pages</span><span class="read">Read</span></div>
+        </div>
+      </a>
+      <a class="card" href="00_Course_Info/CMPE371_All_Topics_Lecture_Notes.pdf" download>
+        <div class="pic page"><img src="notes/img/cards/all.webp" width="521" height="241" alt=""></div>
+        <div class="text">
+          <div class="head"><h3>All topics in one PDF</h3></div>
+          <p>With a contents list and the table of trial-exam questions.</p>
+          <div class="foot"><span>104 pages</span><span class="read">Download</span></div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section class="two">
+    <div class="box">
+      <h2>What the colours mean</h2>
+      <ul class="legend">
+        <li><span class="sw now"></span>now</li>
+        <li><span class="sw old"></span>older value we read</li>
+        <li><span class="sw good"></span>taken, answer</li>
+        <li><span class="sw bad"></span>rejected</li>
+        <li><span class="sw w"></span>not found yet</li>
+        <li><span class="sw g"></span>found, still open</li>
+        <li><span class="sw b"></span>finished</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h2>Midterm topics</h2>
+      <p>Everything before the master method:
+         <a href="00_Course_Info/tutorial%20notes%20for%20midterm%20topic%20%28before%20master%20method%29.pdf">the tutorial notes (PDF)</a></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="exams">
+    <h2 id="exams">Trial exam questions: where are they solved?</h2>
+    <table class="exams">
+      <tbody>
+        <tr><th colspan="3" scope="rowgroup">Trial Exam 1</th></tr>
+        <tr><td>Q4</td><td>Master method: <i>T</i>(<i>n</i>) = 4<i>T</i>(<i>n</i>/2) + <i>n</i><sup>1.5</sup></td><td><a href="notes/05-master-method.html#problem-5-2">Problem 5.2</a></td></tr>
+      </tbody>
+      <tbody>
+        <tr><th colspan="3" scope="rowgroup">Trial Exam 2</th></tr>
+        <tr><td>Q1 A</td><td>Square root inside: <i>T</i>(<i>n</i>) = <i>T</i>(√<i>n</i>) + lg √<i>n</i></td><td><a href="notes/05-master-method.html#problem-5-7">Problem 5.7</a></td></tr>
+        <tr><td>Q1 C</td><td>Master method: <i>T</i>(<i>n</i>) = 4<i>T</i>(<i>n</i>/3) + <i>n</i> lg <i>n</i></td><td><a href="notes/05-master-method.html#problem-5-2">Problem 5.2</a></td></tr>
+        <tr><td>Q1 D</td><td>Master method: <i>T</i>(<i>n</i>) = 3<i>T</i>(<i>n</i>/2) + <i>n</i><sup>2</sup></td><td><a href="notes/05-master-method.html#problem-5-4">Problem 5.4</a></td></tr>
+        <tr><td>Q2</td><td>Recurrence of the algorithm August(n)</td><td><a href="notes/05-master-method.html#problem-5-6">Problem 5.6</a></td></tr>
+        <tr><td>Q3</td><td>Running time of selection sort</td><td><a href="notes/06-brute-force.html#problem-6-2">Problem 6.2</a></td></tr>
+      </tbody>
+      <tbody>
+        <tr><th colspan="3" scope="rowgroup">Trial Exam 4</th></tr>
+        <tr><td>Q1</td><td>Matrix chain, four matrices</td><td><a href="notes/08-matrix-chain.html#problem-8-6">Problem 8.6</a></td></tr>
+        <tr><td>Q2</td><td>LCS of ATGCTTA and TTGCATAAT</td><td><a href="notes/09-lcs.html#problem-9-5">Problem 9.5</a></td></tr>
+        <tr><td>Q3</td><td>0/1 knapsack, six items, room 80</td><td><a href="notes/10-knapsack-01.html#problem-10-8">Problem 10.8</a></td></tr>
+        <tr><td>Q4</td><td>Rod cutting, length 6</td><td><a href="notes/11-rod-cutting.html#problem-11-4">Problem 11.4</a></td></tr>
+      </tbody>
+      <tbody>
+        <tr><th colspan="3" scope="rowgroup">Trial Exam 5</th></tr>
+        <tr><td>Q1</td><td>Activity selection, ten activities</td><td><a href="notes/12-greedy.html#problem-12-4">Problem 12.4</a></td></tr>
+        <tr><td>Q2</td><td>Fractional knapsack, seven items</td><td><a href="notes/12-greedy.html#problem-12-7">Problem 12.7</a></td></tr>
+        <tr><td>Q3</td><td>BFS from G and its tree</td><td><a href="notes/13-graphs-and-bfs.html#problem-13-4">Problem 13.4</a></td></tr>
+        <tr><td>Q4</td><td>DFS and its tree on the time line</td><td><a href="notes/14-dfs.html#problem-14-4">Problem 14.4</a></td></tr>
+      </tbody>
+    </table>
+    <p class="note">The other questions (Trial Exam 1 Q1–Q3, Trial Exam 2 Q1 B and Q4, Trial Exam 3) are midterm topics.</p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Unofficial study notes, written from the class boards, the notebook, the slides, the exercise decks and the trial exams.
+       Every number was computed again by a program.</p>
+  </div>
+</footer>
+
+</body>
+</html>

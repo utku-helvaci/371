@@ -1,0 +1,12 @@
+\begin{tikzpicture}[]
+\node[gW,minimum size=5mm](t1) at (0,1.9){1};
+\node[gW,minimum size=5mm](t2) at (2.5,1.9){2};
+\node[gW,minimum size=5mm](t3) at (2.5,0){3};
+\node[gW,minimum size=5mm](t4) at (0,0){4};
+\draw[gtree] (t1)--(t2) node[gw,pos=0.5]{2};
+\draw[gtree] (t1)--(t3) node[gw,pos=0.3]{9};
+\draw[gfade] (t1)--(t4) node[gw,pos=0.5]{10};
+\draw[gfade] (t2)--(t3) node[gw,pos=0.5]{6};
+\draw[gtree] (t2)--(t4) node[gw,pos=0.3]{4};
+\draw[gtree] (t3)--(t4) node[gw,pos=0.5]{3};
+\end{tikzpicture}%

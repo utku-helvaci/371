@@ -1,0 +1,174 @@
+\documentclass[11pt]{article}
+\usepackage{cmpe371}
+\begin{document}
+\maketopic{08}{Matrix-Chain Multiplication}{Where do we put the brackets, so that we multiply as few numbers as possible?}
+  {board photos of 10 November, notebook of 26 December, Lecture 5 Part II (slides 15--43), Assignment 2, Exercises L5, Trial Exam 4}
+
+\section{The cost of one multiplication}
+\cfig{08_two}
+The columns of $A$ and the rows of $B$ must be the same number $q$.
+
+\section{The idea: brackets change the cost}
+Three matrices: $A$ is $10\times100$, $B$ is $100\times5$, $C$ is $5\times50$. The result is always the same. The work is not.
+\cfig{08_two_ways}
+
+The bad way needs \textbf{10 times} more work. The order $A,B,C$ never changes. We only choose the brackets.
+
+\section{Words and symbols}
+Write all sizes as one list $P=(p_0,p_1,\ldots,p_n)$. The numbers stand like \textbf{posts}. The matrices are the parts between the posts.
+\cfig{08_posts}
+\begin{itemize}
+\item $A_i$ has the size $p_{i-1}\times p_i$: the post on its left $\times$ the post on its right. Example: $A_2$ is $3\times5$.
+\item $n$ = number of matrices = (numbers in $P$) $-1$. Here $P$ has 6 numbers, so $n=5$.
+\item $M[i,j]$ = the smallest cost for $A_i\cdots A_j$.\qquad $S[i,j]$ = the \textbf{split} $k$ that gives this cost.
+\end{itemize}
+
+\section{The formula}
+The \textbf{last} multiplication joins a left part and a right part. We cut after some matrix $k$. Example: the chain $A_1\ldots A_4$ cut at $k=2$:
+\cfig{08_posts_split}
+{\centering left part $A_1A_2$ ($4\times5$)\quad times\quad right part $A_3A_4$ ($5\times6$)\quad costs\quad $p_0\cdot p_2\cdot p_4=4\cdot5\cdot6=120$\par}
+
+\begin{formulabox}
+\vspace{1mm}
+{\centering\large $\squig[.45cm][-7mm][2.5cm]{M[i,j]}{smallest cost for $A_i\cdots A_j$}\;=\;\squig[1.25cm][-3mm][3cm]{\min_{i\le k<j}}{try every split $k$}\{\;\squig[.45cm][0mm][2cm]{M[i,k]}{cost of the left part}\;+\;\squig[.45cm][0mm][2.1cm]{M[k+1,j]}{cost of the right part}\;+\;\squig[.45cm][4mm][3.4cm]{p_{i-1}\,p_k\,p_j}{join them: left post $\cdot$ cut post $\cdot$ right post}\;\}$\par}
+\vspace{12.5mm}
+\textbf{Base case:} $M[i,i]=0$: one matrix alone, nothing to multiply. $S[i,i]$ = ``--''.
+\end{formulabox}
+
+\begin{methodbox}
+\begin{enumerate}[label=\textcolor{c-good}{\textbf{\arabic*.}}]
+\item Draw two half tables, $M$ and $S$. Write 0 on the diagonal of $M$ and ``--'' on the diagonal of $S$.
+\item Fill the next diagonal (chains of length 2): $M[i,i+1]=p_{i-1}\,p_i\,p_{i+1}$.
+\item Go on, diagonal by diagonal (length 3, 4, \ldots). For every box try all splits $k$. Write the smallest sum in $M$ and its $k$ in $S$.
+\item The answer is the top right box $M[1,n]$. Read the brackets from $S$.
+\end{enumerate}
+\end{methodbox}
+
+\begin{code}
+\cl{0}{\kw{MATRIX\_CHAIN}$(P)$}{}
+\cl{1}{$n=|P|-1$}{number of matrices}
+\cl{1}{\kw{for} $i=1$ \kw{to} $n$:\enspace $M[i,i]=0$;\enspace $S[i,i]$ = '--'}{base case}
+\cl{1}{\kw{for} $l=2$ \kw{to} $n$:}{$l$ = length of the chain (one diagonal)}
+\cl{2}{\kw{for} $i=1$ \kw{to} $n-l+1$:}{first matrix of the chain}
+\cl{3}{$j=i+l-1$;\enspace $M[i,j]=\infty$}{last matrix; no value yet}
+\cl{3}{\kw{for} $k=i$ \kw{to} $j-1$:}{try every split}
+\cl{4}{$q=M[i,k]+M[k+1,j]+p_{i-1}\,p_k\,p_j$}{the formula}
+\cl{4}{\kw{if} $q<M[i,j]$:\enspace $M[i,j]=q$;\enspace $S[i,j]=k$}{keep the best}
+\end{code}
+\begin{keybox}
+\textbf{Time} $\Theta(n^3)$: about $n^2/2$ boxes, up to $n$ splits in each.\quad \textbf{Memory} $\Theta(n^2)$: two tables.\\
+Trying all brackets is exponential: 5 ways for 4 matrices, 4862 ways for 10 matrices.
+\end{keybox}
+
+\problem{Five matrices, every step}{board, 10 November, example 1}
+$P=(4,3,5,2,6,4)$, so $n=5$.
+\cfig{08_b1_posts}
+
+\textbf{How to read a step.} Orange box = we compute it now. Each split $k$ has one colour. The two boxes with this colour are the left part (same row) and the right part (same column).
+
+\fig{08_b1_steps}
+
+\noindent\side{.56}{The costs}{\fig{08_b1_M}}\hfill
+\side{.42}{The splits (green = we use them)}{\fig{08_b1_S}}
+
+\vspace{2mm}
+\textbf{Read the brackets from $S$.} Start with $S[1,5]$: cut there. Then look up each part, until every part is one matrix.
+\result{\fig{08_b1_tree}}{\fig{08_b1_best},\quad \fig{08_b1_paren}}
+
+\problem{Six matrices}{board, 10 November, example 2}
+$P=(2,3,4,2,5,3,2)$, so $n=6$.
+\cfig{08_b2_posts}
+\fig{08_b2_steps}
+
+\noindent\side{.56}{Costs}{\fig{08_b2_M}}\hfill
+\side{.42}{Splits}{\fig{08_b2_S}}
+
+\result{\fig{08_b2_tree}}{\fig{08_b2_best},\quad \fig{08_b2_paren}}
+
+\problem{Assignment 2}{CMPE/SE 371, sizes $\langle6,7,3,1,2,4,5\rangle$}
+\cfig{08_as_posts}
+\textbf{a) Recursive formula.} $M[i,j]=0$ if $i=j$, else $\displaystyle\min_{i\le k<j}\{M[i,k]+M[k+1,j]+p_{i-1}p_kp_j\}$.
+
+\textbf{b) Which two matrices?} $M$ = smallest costs, $S$ = best splits. Both are $6\times6$, only the upper half is used. Start: $M[i,i]=0$, $S[i,i]$ = ``--''. Order: diagonal by diagonal, short chains first.
+
+\textbf{c) Fill in the matrices.}
+
+\fig{08_as_steps}
+
+\noindent\side{.58}{Costs}{\fig{08_as_M}}\hfill
+\side{.40}{Splits}{\fig{08_as_S}}
+
+\vspace{1.5mm}
+\textbf{d) Smallest cost, e) brackets.} Cut at $S[1,6]$, then cut each part again:
+\result{\fig{08_as_tree}}{\fig{08_as_best},\quad \fig{08_as_paren}}
+
+\problem{Slide example}{Lecture 5 Part II, slides 36--43}
+$A_1$: $10\times20$, $A_2$: $20\times5$, $A_3$: $5\times15$, $A_4$: $15\times50$, $A_5$: $50\times10$, $A_6$: $10\times15$.
+
+$P=(10,20,5,15,50,10,15)$: write the first number, then every second number.
+
+\fig{08_s1_steps}
+
+\noindent\side{.58}{Costs}{\fig{08_s1_M}}\hfill
+\side{.40}{Splits}{\fig{08_s1_S}}
+
+\result{\fig{08_s1_tree}}{\fig{08_s1_best},\quad \fig{08_s1_paren}}
+
+\problem[9.5cm]{Exercise with big numbers}{Exercises L5, slides 5--16}
+$P=(30,35,15,5,10,20,25)$
+
+\fig{08_s2_steps}
+
+\noindent\side{.58}{Costs}{\fig{08_s2_M}}\hfill
+\side{.40}{Splits}{\fig{08_s2_S}}
+
+\result{\fig{08_s2_tree}}{\fig{08_s2_best},\quad \fig{08_s2_paren}}
+
+\problem{Trial Exam 4, Question 1}{$A_1(2\times4)\;A_2(4\times3)\;A_3(3\times4)\;A_4(4\times5)$}
+$P=(2,4,3,4,5)$, so $n=4$.
+
+\fig{08_t_steps}
+
+\noindent\begin{minipage}[c]{.46\linewidth}\centering\fig{08_t_S}\end{minipage}\hfill
+\begin{minipage}[c]{.5\linewidth}\centering\fig{08_t_tree}\end{minipage}
+
+\vspace{2mm}
+{\centering\answer{\fig{08_t_best},\quad \fig{08_t_paren}}\par}
+
+\problem{Exam question: a table with holes}{Exercises L5, questions 7 and 8}
+$P=(2,3,2,4,5,2,4,5,4)$, eight matrices. Find A, B, C, D. Then write the brackets.
+
+\noindent\side{.58}{Costs}{\fig{08_x_Mq}}\hfill
+\side{.41}{Splits}{\fig{08_x_Sq}}
+
+\vspace{1.5mm}
+You do \textbf{not} fill the whole table again. A and C are the box $[4,7]$. B and D are the box $[1,8]$.
+
+\noindent\side{.44}{$[4,7]$: splits 4, 5, 6}{\footnotesize\fig{08_x_A}\par\vspace{2mm}\normalsize A = 120,\quad C = 5}\hfill
+\side{.54}{$[1,8]$: splits 1 to 7}{\footnotesize\fig{08_x_B}\par\vspace{2mm}\normalsize B = 172,\quad D = 5 or 7 (a tie)}
+
+\vspace{2mm}
+\textbf{Brackets with D = 5.}\enspace (D = 7 is also correct: $((((A_1A_2)(A_3(A_4A_5)))\,A_6)\,A_7)\,A_8$.)
+\result{\fig{08_x_tree}}{\fig{08_x_paren}}
+
+\Needspace{10.5cm}
+\begin{trapbox}[Typical mistakes in the exam]
+\begin{itemize}
+\item $P$ has \textbf{one number more} than there are matrices. (Exercises L5, Ex 3 says $n=5$, but its $P$ has 9 numbers: $n=8$.)
+\item The join cost uses $p_{i-\mathbf{1}}$, not $p_i$.
+\item Fill \textbf{diagonal by diagonal}. Row by row does not work: the boxes you need are still empty.
+\item Two splits with the same cost? Take the first one. Both are correct.
+\end{itemize}
+\end{trapbox}
+
+\begin{sumbox}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\textbf{Formula} & $M[i,j]=\min_{i\le k<j}\{M[i,k]+M[k+1,j]+p_{i-1}p_kp_j\}$,\quad $M[i,i]=0$\\
+\textbf{Tables} & $M$ (cost) and $S$ (split), diagonal by diagonal\\
+\textbf{In the table} & left part = same \textbf{row}, right part = same \textbf{column}\\
+\textbf{Answer} & $M[1,n]$; brackets: cut at $S[1,n]$, then cut each part again\\
+\textbf{Check} & count the brackets: $n-1$ multiplications\\
+\textbf{Time, memory} & $\Theta(n^3)$,\quad $\Theta(n^2)$\\
+\end{tabularx}
+\end{sumbox}
+\end{document}

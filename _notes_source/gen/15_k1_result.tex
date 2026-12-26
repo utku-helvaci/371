@@ -1,0 +1,30 @@
+\begin{tikzpicture}[]
+\node[gT](nA) at (0.000,2.704){A};
+\node[gT](nB) at (1.872,2.704){B};
+\node[gT](nC) at (3.744,2.704){C};
+\node[gT](nD) at (5.616,2.704){D};
+\node[gT](nE) at (0.000,1.248){E};
+\node[gT](nF) at (1.872,1.248){F};
+\node[gT](nG) at (3.744,1.248){G};
+\node[gT](nH) at (5.616,1.248){H};
+\node[gT](nI) at (1.872,-0.208){I};
+\node[gT](nJ) at (3.744,-0.208){J};
+\draw[gtree] (nG) -- node[gw,pos=0.5]{2} (nI);
+\draw[gtree] (nF) -- node[gw,pos=0.5]{3} (nI);
+\draw[gtree] (nE) -- node[gw,pos=0.5]{3} (nI);
+\draw[gfade] (nE) -- node[gw,pos=0.5]{4} (nF);
+\draw[gfade] (nF) -- node[gw,pos=0.5]{4} (nG);
+\draw[gtree] (nA) -- node[gw,pos=0.5]{5} (nB);
+\draw[gtree] (nB) -- node[gw,pos=0.5]{5} (nC);
+\draw[gtree] (nG) -- node[gw,pos=0.5]{7} (nJ);
+\draw[gtree] (nD) -- node[gw,pos=0.5]{8} (nH);
+\draw[gtree] (nH) -- node[gw,pos=0.5]{8} (nJ);
+\draw[gtree] (nB) -- node[gw,pos=0.5]{9} (nE);
+\draw[gfade] (nI) -- node[gw,pos=0.5]{9} (nJ);
+\draw[gfade] (nA) -- node[gw,pos=0.5]{10} (nE);
+\draw[gfade] (nB) -- node[gw,pos=0.5]{11} (nF);
+\draw[gfade] (nC) -- node[gw,pos=0.5]{11} (nF);
+\draw[gfade] (nC) -- node[gw,pos=0.5]{12} (nG);
+\draw[gfade] (nG) -- node[gw,pos=0.5]{13} (nH);
+\draw[gfade] (nC) -- node[gw,pos=0.5]{15} (nD);
+\end{tikzpicture}%

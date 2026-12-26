@@ -1,0 +1,16 @@
+\begin{tikzpicture}[]
+\node[gT](nP) at (0.000,1.610){P};
+\node[gT](nQ) at (1.725,2.530){Q};
+\node[gT](nR) at (2.990,1.380){R};
+\node[gT](nS) at (1.495,0.000){S};
+\node[gT](nT) at (-0.460,0.000){T};
+\path (-0.80,-0.34) rectangle (3.79,2.88);
+\draw[gtree] (nP) -- node[gw,pos=0.5]{1} (nQ);
+\draw[gtree] (nP) -- node[gw,pos=0.5]{2} (nT);
+\draw[gtree] (nT) -- node[gw,pos=0.5]{4} (nS);
+\draw[gtree] (nP) -- node[gw,pos=0.5]{5} (nR);
+\draw[gfade] (nQ) -- node[gw,pos=0.5]{7} (nR);
+\draw[gfade,overlay] (nQ) to[out=10,in=-5,looseness=2.9] node[gw,pos=0.5]{9} (nS);
+\draw[gfade] (nR) -- node[gw,pos=0.5]{11} (nS);
+\draw[gfade] (nP) -- node[gw,pos=0.5]{20} (nS);
+\end{tikzpicture}%

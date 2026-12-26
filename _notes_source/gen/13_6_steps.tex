@@ -1,0 +1,159 @@
+\begin{steps}{3}
+\step{Start}{\begin{tikzpicture}[]
+\node[gG](n1) at (0.000,1.710){1};
+\node[gW](n2) at (2.090,1.710){2};
+\node[gW](n3) at (3.610,0.855){3};
+\node[gW](n4) at (2.090,0.000){4};
+\node[gW](n5) at (0.000,0.000){5};
+\path (-0.33,-0.68) (3.94,2.39);
+\node[ring] at (n1){};
+\draw[ge] (n1) --  (n2);
+\draw[ge] (n1) --  (n5);
+\draw[ge] (n2) --  (n3);
+\draw[ge] (n2) --  (n4);
+\draw[ge] (n2) --  (n5);
+\draw[ge] (n3) --  (n4);
+\draw[ge] (n4) --  (n5);
+\node[gl,above=1.15mm of n1]{0};
+\node[gl,above=1.15mm of n2]{$\infty$};
+\node[gl,below=1.15mm of n3]{$\infty$};
+\node[gl,below=1.15mm of n4]{$\infty$};
+\node[gl,below=1.15mm of n5]{$\infty$};
+\end{tikzpicture}\par\vspace{.6mm}\begin{tikzpicture}[baseline=-0.6mm]
+\node[anchor=east,font=\footnotesize\bfseries,text=c-mute] at (-0.08,0){Queue};
+\node[draw=c-now,line width=1.1pt,fill=c-nowbg,font=\bfseries\footnotesize,minimum size=4mm,inner sep=0pt] at (0.22,0){1};
+\end{tikzpicture}\capt{Root 1: gray, distance 0.}}
+\step{Step 1: take 1 out}{\begin{tikzpicture}[]
+\node[gB](n1) at (0.000,1.710){1};
+\node[gG](n2) at (2.090,1.710){2};
+\node[gW](n3) at (3.610,0.855){3};
+\node[gW](n4) at (2.090,0.000){4};
+\node[gG](n5) at (0.000,0.000){5};
+\path (-0.33,-0.68) (3.94,2.39);
+\node[ring] at (n1){};
+\draw[gnow] (n1) --  (n2);
+\draw[gnow] (n1) --  (n5);
+\draw[ge] (n2) --  (n3);
+\draw[ge] (n2) --  (n4);
+\draw[ge] (n2) --  (n5);
+\draw[ge] (n3) --  (n4);
+\draw[ge] (n4) --  (n5);
+\node[gl,above=1.15mm of n1]{0};
+\node[gl,above=1.15mm of n2]{1};
+\node[gl,below=1.15mm of n3]{$\infty$};
+\node[gl,below=1.15mm of n4]{$\infty$};
+\node[gl,below=1.15mm of n5]{1};
+\end{tikzpicture}\par\vspace{.6mm}\begin{tikzpicture}[baseline=-0.6mm]
+\node[anchor=east,font=\footnotesize\bfseries,text=c-mute] at (-0.08,0){Queue};
+\node[draw=c-ink,fill=c-ink,text=white,font=\bfseries\footnotesize,minimum size=4mm,inner sep=0pt] at (0.22,0){1};
+\draw[-{Stealth[length=1.4mm]},c-mute] (0.68,0)--(0.46,0);
+\node[draw=c-now,line width=1.1pt,fill=c-nowbg,font=\bfseries\footnotesize,minimum size=4mm,inner sep=0pt] at (0.93,0){5};
+\node[draw=c-now,line width=1.1pt,fill=c-nowbg,font=\bfseries\footnotesize,minimum size=4mm,inner sep=0pt] at (1.37,0){2};
+\end{tikzpicture}\capt{White neighbours 5, 2 go in with \mbox{$d=1$}. 1 is black.}}
+\step{Step 2: take 5 out}{\begin{tikzpicture}[]
+\node[gB](n1) at (0.000,1.710){1};
+\node[gG](n2) at (2.090,1.710){2};
+\node[gW](n3) at (3.610,0.855){3};
+\node[gG](n4) at (2.090,0.000){4};
+\node[gB](n5) at (0.000,0.000){5};
+\path (-0.33,-0.68) (3.94,2.39);
+\node[ring] at (n5){};
+\draw[gtree] (n1) --  (n2);
+\draw[gtree] (n1) --  (n5);
+\draw[ge] (n2) --  (n3);
+\draw[ge] (n2) --  (n4);
+\draw[ge] (n2) --  (n5);
+\draw[ge] (n3) --  (n4);
+\draw[gnow] (n4) --  (n5);
+\node[gl,above=1.15mm of n1]{0};
+\node[gl,above=1.15mm of n2]{1};
+\node[gl,below=1.15mm of n3]{$\infty$};
+\node[gl,below=1.15mm of n4]{2};
+\node[gl,below=1.15mm of n5]{1};
+\end{tikzpicture}\par\vspace{.6mm}\begin{tikzpicture}[baseline=-0.6mm]
+\node[anchor=east,font=\footnotesize\bfseries,text=c-mute] at (-0.08,0){Queue};
+\node[draw=c-ink,fill=c-ink,text=white,font=\bfseries\footnotesize,minimum size=4mm,inner sep=0pt] at (0.22,0){5};
+\draw[-{Stealth[length=1.4mm]},c-mute] (0.68,0)--(0.46,0);
+\node[draw=c-mute,fill=c-gray!55,font=\bfseries\footnotesize,minimum size=4mm,inner sep=0pt] at (0.93,0){2};
+\node[draw=c-now,line width=1.1pt,fill=c-nowbg,font=\bfseries\footnotesize,minimum size=4mm,inner sep=0pt] at (1.37,0){4};
+\end{tikzpicture}\capt{White neighbour 4 goes in with \mbox{$d=2$}. 5 is black.}}
+\step{Step 3: take 2 out}{\begin{tikzpicture}[]
+\node[gB](n1) at (0.000,1.710){1};
+\node[gB](n2) at (2.090,1.710){2};
+\node[gG](n3) at (3.610,0.855){3};
+\node[gG](n4) at (2.090,0.000){4};
+\node[gB](n5) at (0.000,0.000){5};
+\path (-0.33,-0.68) (3.94,2.39);
+\node[ring] at (n2){};
+\draw[gtree] (n1) --  (n2);
+\draw[gtree] (n1) --  (n5);
+\draw[gnow] (n2) --  (n3);
+\draw[ge] (n2) --  (n4);
+\draw[ge] (n2) --  (n5);
+\draw[ge] (n3) --  (n4);
+\draw[gtree] (n4) --  (n5);
+\node[gl,above=1.15mm of n1]{0};
+\node[gl,above=1.15mm of n2]{1};
+\node[gl,below=1.15mm of n3]{2};
+\node[gl,below=1.15mm of n4]{2};
+\node[gl,below=1.15mm of n5]{1};
+\end{tikzpicture}\par\vspace{.6mm}\begin{tikzpicture}[baseline=-0.6mm]
+\node[anchor=east,font=\footnotesize\bfseries,text=c-mute] at (-0.08,0){Queue};
+\node[draw=c-ink,fill=c-ink,text=white,font=\bfseries\footnotesize,minimum size=4mm,inner sep=0pt] at (0.22,0){2};
+\draw[-{Stealth[length=1.4mm]},c-mute] (0.68,0)--(0.46,0);
+\node[draw=c-mute,fill=c-gray!55,font=\bfseries\footnotesize,minimum size=4mm,inner sep=0pt] at (0.93,0){4};
+\node[draw=c-now,line width=1.1pt,fill=c-nowbg,font=\bfseries\footnotesize,minimum size=4mm,inner sep=0pt] at (1.37,0){3};
+\end{tikzpicture}\capt{White neighbour 3 goes in with \mbox{$d=2$}. 2 is black.}}
+\step{Step 4: take 4 out}{\begin{tikzpicture}[]
+\node[gB](n1) at (0.000,1.710){1};
+\node[gB](n2) at (2.090,1.710){2};
+\node[gG](n3) at (3.610,0.855){3};
+\node[gB](n4) at (2.090,0.000){4};
+\node[gB](n5) at (0.000,0.000){5};
+\path (-0.33,-0.68) (3.94,2.39);
+\node[ring] at (n4){};
+\draw[gtree] (n1) --  (n2);
+\draw[gtree] (n1) --  (n5);
+\draw[gtree] (n2) --  (n3);
+\draw[ge] (n2) --  (n4);
+\draw[ge] (n2) --  (n5);
+\draw[ge] (n3) --  (n4);
+\draw[gtree] (n4) --  (n5);
+\node[gl,above=1.15mm of n1]{0};
+\node[gl,above=1.15mm of n2]{1};
+\node[gl,below=1.15mm of n3]{2};
+\node[gl,below=1.15mm of n4]{2};
+\node[gl,below=1.15mm of n5]{1};
+\end{tikzpicture}\par\vspace{.6mm}\begin{tikzpicture}[baseline=-0.6mm]
+\node[anchor=east,font=\footnotesize\bfseries,text=c-mute] at (-0.08,0){Queue};
+\node[draw=c-ink,fill=c-ink,text=white,font=\bfseries\footnotesize,minimum size=4mm,inner sep=0pt] at (0.22,0){4};
+\draw[-{Stealth[length=1.4mm]},c-mute] (0.68,0)--(0.46,0);
+\node[draw=c-mute,fill=c-gray!55,font=\bfseries\footnotesize,minimum size=4mm,inner sep=0pt] at (0.93,0){3};
+\end{tikzpicture}\capt{No white neighbour. 4 is black.}}
+\step{Step 5: take 3 out}{\begin{tikzpicture}[]
+\node[gB](n1) at (0.000,1.710){1};
+\node[gB](n2) at (2.090,1.710){2};
+\node[gB](n3) at (3.610,0.855){3};
+\node[gB](n4) at (2.090,0.000){4};
+\node[gB](n5) at (0.000,0.000){5};
+\path (-0.33,-0.68) (3.94,2.39);
+\node[ring] at (n3){};
+\draw[gtree] (n1) --  (n2);
+\draw[gtree] (n1) --  (n5);
+\draw[gtree] (n2) --  (n3);
+\draw[ge] (n2) --  (n4);
+\draw[ge] (n2) --  (n5);
+\draw[ge] (n3) --  (n4);
+\draw[gtree] (n4) --  (n5);
+\node[gl,above=1.15mm of n1]{0};
+\node[gl,above=1.15mm of n2]{1};
+\node[gl,below=1.15mm of n3]{2};
+\node[gl,below=1.15mm of n4]{2};
+\node[gl,below=1.15mm of n5]{1};
+\end{tikzpicture}\par\vspace{.6mm}\begin{tikzpicture}[baseline=-0.6mm]
+\node[anchor=east,font=\footnotesize\bfseries,text=c-mute] at (-0.08,0){Queue};
+\node[draw=c-ink,fill=c-ink,text=white,font=\bfseries\footnotesize,minimum size=4mm,inner sep=0pt] at (0.22,0){3};
+\draw[-{Stealth[length=1.4mm]},c-mute] (0.68,0)--(0.46,0);
+\node[anchor=west,font=\footnotesize\itshape,text=c-mute,inner sep=1pt] at (0.71,0){empty};
+\end{tikzpicture}\capt{No white neighbour. 3 is black.}}
+\end{steps}%

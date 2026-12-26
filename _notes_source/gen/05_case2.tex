@@ -1,0 +1,38 @@
+\begin{steps}{2}
+\step{$T(n)=T(n/3)+1$\hfill{\normalfont\scriptsize\color{c-mute}Ex 3}}{\begin{tikzpicture}[]
+\tikzset{w/.style={font=\footnotesize,align=center,inner sep=1pt}}
+\draw[-{Stealth[length=1.8mm]},c-mute,line width=.8pt] (0,0)--(7.35,0);
+\node[draw=c-mute,fill=white,rounded corners=.8mm,line width=.6pt,inner sep=1.3pt,minimum height=4mm,font=\scriptsize] at (0.00,0){$\vphantom{n^2}1$};
+\node[draw=c-mute,fill=white,rounded corners=.8mm,line width=.6pt,inner sep=1.3pt,minimum height=4mm,font=\scriptsize] at (3.45,0){$\vphantom{n^2}n$};
+\node[draw=c-mute,fill=white,rounded corners=.8mm,line width=.6pt,inner sep=1.3pt,minimum height=4mm,font=\scriptsize] at (6.90,0){$\vphantom{n^2}n^{2}$};
+\draw[-{Stealth[length=1.6mm]},c-read,line width=1.1pt] (0.00,.62)--(0.00,.23);\node[font=\footnotesize,draw=c-good,fill=c-goodbg,line width=.9pt,rounded corners=.8mm,inner sep=2pt,text=c-read] at (0.65,.84){$n^{\log_{3}1}=1$};
+\draw[-{Stealth[length=1.6mm]},c-now,line width=1.1pt] (0.00,-.62)--(0.00,-.23);\node[font=\footnotesize,draw=c-good,fill=c-goodbg,line width=.9pt,rounded corners=.8mm,inner sep=2pt,text=c-now!85!black] at (0.45,-.84){$f(n)=1$};
+\end{tikzpicture}\par\vspace{1.2mm}\begin{tabular}{@{}l@{}}$a=1,\enspace b=3,\enspace f(n)=1$\\[.6mm]$n^{\log_b a}=n^{\log_{3}1}=n^0=1$\\[.6mm]$f(n)=\Theta(1)$:\enspace\textbf{Case 2}, $k=0$\end{tabular}\par\vspace{1.2mm}\tcbox[enhanced,on line,colback=c-goodbg,colframe=c-good,arc=1mm,boxrule=.7pt,left=1.2mm,right=1.2mm,top=.5mm,bottom=.5mm]{$T(n)=\Theta(\lg n)$}}
+\step{$T(n)=2\,T(n/4)+\sqrt n$\hfill{\normalfont\scriptsize\color{c-mute}Ex 8}}{\begin{tikzpicture}[]
+\tikzset{w/.style={font=\footnotesize,align=center,inner sep=1pt}}
+\draw[-{Stealth[length=1.8mm]},c-mute,line width=.8pt] (0,0)--(7.35,0);
+\node[draw=c-mute,fill=white,rounded corners=.8mm,line width=.6pt,inner sep=1.3pt,minimum height=4mm,font=\scriptsize] at (0.00,0){$\vphantom{n^2}1$};
+\node[draw=c-mute,fill=white,rounded corners=.8mm,line width=.6pt,inner sep=1.3pt,minimum height=4mm,font=\scriptsize] at (3.45,0){$\vphantom{n^2}n$};
+\node[draw=c-mute,fill=white,rounded corners=.8mm,line width=.6pt,inner sep=1.3pt,minimum height=4mm,font=\scriptsize] at (6.90,0){$\vphantom{n^2}n^{2}$};
+\draw[-{Stealth[length=1.6mm]},c-read,line width=1.1pt] (1.73,.62)--(1.73,.23);\node[font=\footnotesize,draw=c-good,fill=c-goodbg,line width=.9pt,rounded corners=.8mm,inner sep=2pt,text=c-read] at (1.73,.84){$n^{\log_{4}2}=\sqrt n$};
+\draw[-{Stealth[length=1.6mm]},c-now,line width=1.1pt] (1.73,-.62)--(1.73,-.23);\node[font=\footnotesize,draw=c-good,fill=c-goodbg,line width=.9pt,rounded corners=.8mm,inner sep=2pt,text=c-now!85!black] at (1.73,-.84){$f(n)=\sqrt n$};
+\end{tikzpicture}\par\vspace{1.2mm}\begin{tabular}{@{}l@{}}$a=2,\enspace b=4,\enspace f(n)=\sqrt n$\\[.6mm]$n^{\log_b a}=n^{\log_{4}2}=\sqrt n$\\[.6mm]$f(n)=\Theta(\sqrt n)$:\enspace\textbf{Case 2}, $k=0$\end{tabular}\par\vspace{1.2mm}\tcbox[enhanced,on line,colback=c-goodbg,colframe=c-good,arc=1mm,boxrule=.7pt,left=1.2mm,right=1.2mm,top=.5mm,bottom=.5mm]{$T(n)=\Theta(\sqrt n\,\lg n)$}}
+\step{$T(n)=4\,T(n/4)+n$\hfill{\normalfont\scriptsize\color{c-mute}Tutorial 5}}{\begin{tikzpicture}[]
+\tikzset{w/.style={font=\footnotesize,align=center,inner sep=1pt}}
+\draw[-{Stealth[length=1.8mm]},c-mute,line width=.8pt] (0,0)--(7.35,0);
+\node[draw=c-mute,fill=white,rounded corners=.8mm,line width=.6pt,inner sep=1.3pt,minimum height=4mm,font=\scriptsize] at (0.00,0){$\vphantom{n^2}1$};
+\node[draw=c-mute,fill=white,rounded corners=.8mm,line width=.6pt,inner sep=1.3pt,minimum height=4mm,font=\scriptsize] at (3.45,0){$\vphantom{n^2}n$};
+\node[draw=c-mute,fill=white,rounded corners=.8mm,line width=.6pt,inner sep=1.3pt,minimum height=4mm,font=\scriptsize] at (6.90,0){$\vphantom{n^2}n^{2}$};
+\draw[-{Stealth[length=1.6mm]},c-read,line width=1.1pt] (3.45,.62)--(3.45,.23);\node[font=\footnotesize,draw=c-good,fill=c-goodbg,line width=.9pt,rounded corners=.8mm,inner sep=2pt,text=c-read] at (3.45,.84){$n^{\log_{4}4}=n$};
+\draw[-{Stealth[length=1.6mm]},c-now,line width=1.1pt] (3.45,-.62)--(3.45,-.23);\node[font=\footnotesize,draw=c-good,fill=c-goodbg,line width=.9pt,rounded corners=.8mm,inner sep=2pt,text=c-now!85!black] at (3.45,-.84){$f(n)=n$};
+\end{tikzpicture}\par\vspace{1.2mm}\begin{tabular}{@{}l@{}}$a=4,\enspace b=4,\enspace f(n)=n$\\[.6mm]$n^{\log_b a}=n^{\log_{4}4}=n$\\[.6mm]$f(n)=\Theta(n)$:\enspace\textbf{Case 2}, $k=0$\end{tabular}\par\vspace{1.2mm}\tcbox[enhanced,on line,colback=c-goodbg,colframe=c-good,arc=1mm,boxrule=.7pt,left=1.2mm,right=1.2mm,top=.5mm,bottom=.5mm]{$T(n)=\Theta(n\,\lg n)$}}
+\step{$T(n)=T(2n/3)+1$\hfill{\normalfont\scriptsize\color{c-mute}Tutorial 5}}{\begin{tikzpicture}[]
+\tikzset{w/.style={font=\footnotesize,align=center,inner sep=1pt}}
+\draw[-{Stealth[length=1.8mm]},c-mute,line width=.8pt] (0,0)--(7.35,0);
+\node[draw=c-mute,fill=white,rounded corners=.8mm,line width=.6pt,inner sep=1.3pt,minimum height=4mm,font=\scriptsize] at (0.00,0){$\vphantom{n^2}1$};
+\node[draw=c-mute,fill=white,rounded corners=.8mm,line width=.6pt,inner sep=1.3pt,minimum height=4mm,font=\scriptsize] at (3.45,0){$\vphantom{n^2}n$};
+\node[draw=c-mute,fill=white,rounded corners=.8mm,line width=.6pt,inner sep=1.3pt,minimum height=4mm,font=\scriptsize] at (6.90,0){$\vphantom{n^2}n^{2}$};
+\draw[-{Stealth[length=1.6mm]},c-read,line width=1.1pt] (0.00,.62)--(0.00,.23);\node[font=\footnotesize,draw=c-good,fill=c-goodbg,line width=.9pt,rounded corners=.8mm,inner sep=2pt,text=c-read] at (0.65,.84){$n^{\log_{3/2}1}=1$};
+\draw[-{Stealth[length=1.6mm]},c-now,line width=1.1pt] (0.00,-.62)--(0.00,-.23);\node[font=\footnotesize,draw=c-good,fill=c-goodbg,line width=.9pt,rounded corners=.8mm,inner sep=2pt,text=c-now!85!black] at (0.45,-.84){$f(n)=1$};
+\end{tikzpicture}\par\vspace{1.2mm}\begin{tabular}{@{}l@{}}$a=1,\enspace b=\tfrac{3}{2},\enspace f(n)=1$\\[.6mm]$n^{\log_b a}=n^{\log_{3/2}1}=n^0=1$\\[.6mm]$f(n)=\Theta(1)$:\enspace\textbf{Case 2}, $k=0$\end{tabular}\par\vspace{1.2mm}\tcbox[enhanced,on line,colback=c-goodbg,colframe=c-good,arc=1mm,boxrule=.7pt,left=1.2mm,right=1.2mm,top=.5mm,bottom=.5mm]{$T(n)=\Theta(\lg n)$}}
+\end{steps}%

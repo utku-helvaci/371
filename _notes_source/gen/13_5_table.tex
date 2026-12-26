@@ -1,0 +1,13 @@
+{\footnotesize\setlength{\tabcolsep}{2.7pt}\begin{tabular}{@{}cccccccccccl@{}}\toprule
+Step & Out & a & b & c & d & e & f & g & h & i & Queue \\\midrule
+0 & -- & \textbf{G\,0\,--} & \textbf{W\,$\infty$\,--} & \textbf{W\,$\infty$\,--} & \textbf{W\,$\infty$\,--} & \textbf{W\,$\infty$\,--} & \textbf{W\,$\infty$\,--} & \textbf{W\,$\infty$\,--} & \textbf{W\,$\infty$\,--} & \textbf{W\,$\infty$\,--} & \{a\} \\
+1 & a & \textbf{B\,0\,--} & \textbf{G\,1\,a} & \textbf{G\,1\,a} & \muted{W\,$\infty$\,--} & \muted{W\,$\infty$\,--} & \muted{W\,$\infty$\,--} & \muted{W\,$\infty$\,--} & \muted{W\,$\infty$\,--} & \muted{W\,$\infty$\,--} & \{b, c\} \\
+2 & b & \muted{B\,0\,--} & \textbf{B\,1\,a} & \muted{G\,1\,a} & \muted{W\,$\infty$\,--} & \muted{W\,$\infty$\,--} & \textbf{G\,2\,b} & \muted{W\,$\infty$\,--} & \muted{W\,$\infty$\,--} & \muted{W\,$\infty$\,--} & \{c, f\} \\
+3 & c & \muted{B\,0\,--} & \muted{B\,1\,a} & \textbf{B\,1\,a} & \muted{W\,$\infty$\,--} & \textbf{G\,2\,c} & \muted{G\,2\,b} & \muted{W\,$\infty$\,--} & \muted{W\,$\infty$\,--} & \muted{W\,$\infty$\,--} & \{f, e\} \\
+4 & f & \muted{B\,0\,--} & \muted{B\,1\,a} & \muted{B\,1\,a} & \muted{W\,$\infty$\,--} & \muted{G\,2\,c} & \textbf{B\,2\,b} & \textbf{G\,3\,f} & \textbf{G\,3\,f} & \muted{W\,$\infty$\,--} & \{e, g, h\} \\
+5 & e & \muted{B\,0\,--} & \muted{B\,1\,a} & \muted{B\,1\,a} & \textbf{G\,3\,e} & \textbf{B\,2\,c} & \muted{B\,2\,b} & \muted{G\,3\,f} & \muted{G\,3\,f} & \textbf{G\,3\,e} & \{g, h, d, i\} \\
+6 & g & \muted{B\,0\,--} & \muted{B\,1\,a} & \muted{B\,1\,a} & \muted{G\,3\,e} & \muted{B\,2\,c} & \muted{B\,2\,b} & \textbf{B\,3\,f} & \muted{G\,3\,f} & \muted{G\,3\,e} & \{h, d, i\} \\
+7 & h & \muted{B\,0\,--} & \muted{B\,1\,a} & \muted{B\,1\,a} & \muted{G\,3\,e} & \muted{B\,2\,c} & \muted{B\,2\,b} & \muted{B\,3\,f} & \textbf{B\,3\,f} & \muted{G\,3\,e} & \{d, i\} \\
+8 & d & \muted{B\,0\,--} & \muted{B\,1\,a} & \muted{B\,1\,a} & \textbf{B\,3\,e} & \muted{B\,2\,c} & \muted{B\,2\,b} & \muted{B\,3\,f} & \muted{B\,3\,f} & \muted{G\,3\,e} & \{i\} \\
+9 & i & \muted{B\,0\,--} & \muted{B\,1\,a} & \muted{B\,1\,a} & \muted{B\,3\,e} & \muted{B\,2\,c} & \muted{B\,2\,b} & \muted{B\,3\,f} & \muted{B\,3\,f} & \textbf{B\,3\,e} & \{\} \\
+\bottomrule\end{tabular}}%

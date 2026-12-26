@@ -1,0 +1,46 @@
+\begin{tikzpicture}[]
+\tikzset{w/.style={font=\footnotesize,align=center,inner sep=1pt}}
+\node[w,anchor=west,text=c-good,font=\small] at (-2.1,0.00){\textbf{$(A\,B)\,C$}};
+\draw[draw=c-ink,line width=.8pt,fill=k1] (0.40,-0.25) rectangle (1.90,0.25);
+\node[font=\bfseries\small] at (1.15,0.00){A};
+\node[font=\scriptsize,anchor=east,inner sep=1.5pt,text=c-mute] at (0.40,0.00){10};
+\node[font=\scriptsize,anchor=south,inner sep=1.5pt,text=c-mute] at (1.15,0.25){100};
+\draw[draw=c-ink,line width=.8pt,fill=k2] (2.60,-0.75) rectangle (2.90,0.75);
+\node[font=\bfseries\small] at (2.75,0.00){B};
+\node[font=\scriptsize,anchor=south,inner sep=1.5pt,text=c-mute] at (2.75,0.75){5};
+\node at (3.35,0.0){$\rightarrow$};\draw[draw=c-ink,line width=.8pt,fill=k3] (4.10,-0.25) rectangle (4.40,0.25);
+\node[font=\bfseries\small] at (4.25,0.00){};
+\node[font=\scriptsize,anchor=east,inner sep=1.5pt,text=c-mute] at (4.10,0.00){10};
+\node[font=\scriptsize,anchor=south,inner sep=1.5pt,text=c-mute] at (4.25,0.25){5};
+\node at (4.75,0.0){$\times$};\draw[draw=c-ink,line width=.8pt,fill=k4] (5.35,-0.15) rectangle (6.35,0.15);
+\node[font=\bfseries\small] at (5.85,0.00){C};
+\node[font=\scriptsize,anchor=east,inner sep=1.5pt,text=c-mute] at (5.35,0.00){5};
+\node[font=\scriptsize,anchor=south,inner sep=1.5pt,text=c-mute] at (5.85,0.15){50};
+\node at (6.8,0.0){$\rightarrow$};\draw[draw=c-ink,line width=.8pt,fill=k6] (7.55,-0.25) rectangle (8.55,0.25);
+\node[font=\bfseries\small] at (8.05,0.00){};
+\node[font=\scriptsize,anchor=east,inner sep=1.5pt,text=c-mute] at (7.55,0.00){10};
+\node[font=\scriptsize,anchor=south,inner sep=1.5pt,text=c-mute] at (8.05,0.25){50};
+\node[w,anchor=west,align=left,font=\small,text=c-good] at (9.5,0.00){$10\cdot100\cdot5\;+\;10\cdot5\cdot50$\\$=5000+2500=\mathbf{7\,500}$};
+\node[w,anchor=west,text=c-bad,font=\small] at (-2.1,-2.15){\textbf{$A\,(B\,C)$}};
+\draw[draw=c-ink,line width=.8pt,fill=k2] (0.40,-2.90) rectangle (0.70,-1.40);
+\node[font=\bfseries\small] at (0.55,-2.15){B};
+\node[font=\scriptsize,anchor=east,inner sep=1.5pt,text=c-mute] at (0.40,-2.15){100};
+\node[font=\scriptsize,anchor=south,inner sep=1.5pt,text=c-mute] at (0.55,-1.40){5};
+\draw[draw=c-ink,line width=.8pt,fill=k4] (1.35,-2.30) rectangle (2.35,-2.00);
+\node[font=\bfseries\small] at (1.85,-2.15){C};
+\node[font=\scriptsize,anchor=east,inner sep=1.5pt,text=c-mute] at (1.35,-2.15){5};
+\node[font=\scriptsize,anchor=south,inner sep=1.5pt,text=c-mute] at (1.85,-2.00){50};
+\node at (2.8,-2.15){$\rightarrow$};\draw[draw=c-ink,line width=.8pt,fill=k1] (3.45,-2.40) rectangle (4.95,-1.90);
+\node[font=\bfseries\small] at (4.20,-2.15){A};
+\node[font=\scriptsize,anchor=east,inner sep=1.5pt,text=c-mute] at (3.45,-2.15){10};
+\node[font=\scriptsize,anchor=south,inner sep=1.5pt,text=c-mute] at (4.20,-1.90){100};
+\node at (5.3,-2.15){$\times$};\draw[draw=c-ink,line width=.8pt,fill=k3] (5.95,-2.90) rectangle (6.95,-1.40);
+\node[font=\bfseries\small] at (6.45,-2.15){};
+\node[font=\scriptsize,anchor=east,inner sep=1.5pt,text=c-mute] at (5.95,-2.15){100};
+\node[font=\scriptsize,anchor=south,inner sep=1.5pt,text=c-mute] at (6.45,-1.40){50};
+\node at (7.3,-2.15){$\rightarrow$};\draw[draw=c-ink,line width=.8pt,fill=k6] (7.85,-2.40) rectangle (8.85,-1.90);
+\node[font=\bfseries\small] at (8.35,-2.15){};
+\node[font=\scriptsize,anchor=east,inner sep=1.5pt,text=c-mute] at (7.85,-2.15){10};
+\node[font=\scriptsize,anchor=south,inner sep=1.5pt,text=c-mute] at (8.35,-1.90){50};
+\node[w,anchor=west,align=left,font=\small,text=c-bad] at (9.5,-2.15){$100\cdot5\cdot50\;+\;10\cdot100\cdot50$\\$=25000+50000=\mathbf{75\,000}$};
+\end{tikzpicture}%

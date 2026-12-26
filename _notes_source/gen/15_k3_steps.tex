@@ -1,0 +1,191 @@
+\begin{steps}{3}
+\step{1. edge $v_{1}$--$v_{7}$, weight 1}{\begin{tikzpicture}[]
+\node[gN](nv1) at (1.104,2.208){$v_{1}$};
+\node[gW](nv2) at (3.312,2.208){$v_{2}$};
+\node[gW](nv3) at (4.416,1.104){$v_{3}$};
+\node[gW](nv4) at (3.312,0.000){$v_{4}$};
+\node[gW](nv5) at (1.104,0.000){$v_{5}$};
+\node[gW](nv6) at (0.000,1.104){$v_{6}$};
+\node[gN](nv7) at (2.208,1.104){$v_{7}$};
+\draw[gnow] (nv1) -- node[gw,pos=0.5,text=c-now]{1} (nv7);
+\draw[gfade] (nv3) -- node[gw,pos=0.5]{3} (nv7);
+\draw[gfade] (nv3) -- node[gw,pos=0.5]{3} (nv4);
+\draw[gfade] (nv2) -- node[gw,pos=0.5]{4} (nv7);
+\draw[gfade] (nv2) -- node[gw,pos=0.5]{15} (nv3);
+\draw[gfade] (nv4) -- node[gw,pos=0.5]{16} (nv7);
+\draw[gfade] (nv4) -- node[gw,pos=0.5]{17} (nv5);
+\draw[gfade] (nv1) -- node[gw,pos=0.5]{20} (nv2);
+\draw[gfade] (nv1) -- node[gw,pos=0.5]{23} (nv6);
+\draw[gfade] (nv5) -- node[gw,pos=0.5]{25} (nv6);
+\draw[gfade] (nv5) -- node[gw,pos=0.5]{25} (nv7);
+\draw[gfade] (nv6) -- node[gw,pos=0.5]{36} (nv7);
+\end{tikzpicture}\capt{No cycle: \good{take it}. Total 1.}}
+\step{2. edge $v_{3}$--$v_{7}$, weight 3}{\begin{tikzpicture}[]
+\node[gT](nv1) at (1.104,2.208){$v_{1}$};
+\node[gW](nv2) at (3.312,2.208){$v_{2}$};
+\node[gN](nv3) at (4.416,1.104){$v_{3}$};
+\node[gW](nv4) at (3.312,0.000){$v_{4}$};
+\node[gW](nv5) at (1.104,0.000){$v_{5}$};
+\node[gW](nv6) at (0.000,1.104){$v_{6}$};
+\node[gN](nv7) at (2.208,1.104){$v_{7}$};
+\draw[gtree] (nv1) -- node[gw,pos=0.5]{1} (nv7);
+\draw[gnow] (nv3) -- node[gw,pos=0.5,text=c-now]{3} (nv7);
+\draw[gfade] (nv3) -- node[gw,pos=0.5]{3} (nv4);
+\draw[gfade] (nv2) -- node[gw,pos=0.5]{4} (nv7);
+\draw[gfade] (nv2) -- node[gw,pos=0.5]{15} (nv3);
+\draw[gfade] (nv4) -- node[gw,pos=0.5]{16} (nv7);
+\draw[gfade] (nv4) -- node[gw,pos=0.5]{17} (nv5);
+\draw[gfade] (nv1) -- node[gw,pos=0.5]{20} (nv2);
+\draw[gfade] (nv1) -- node[gw,pos=0.5]{23} (nv6);
+\draw[gfade] (nv5) -- node[gw,pos=0.5]{25} (nv6);
+\draw[gfade] (nv5) -- node[gw,pos=0.5]{25} (nv7);
+\draw[gfade] (nv6) -- node[gw,pos=0.5]{36} (nv7);
+\end{tikzpicture}\capt{No cycle: \good{take it}. Total 4.}}
+\step{3. edge $v_{3}$--$v_{4}$, weight 3}{\begin{tikzpicture}[]
+\node[gT](nv1) at (1.104,2.208){$v_{1}$};
+\node[gW](nv2) at (3.312,2.208){$v_{2}$};
+\node[gN](nv3) at (4.416,1.104){$v_{3}$};
+\node[gN](nv4) at (3.312,0.000){$v_{4}$};
+\node[gW](nv5) at (1.104,0.000){$v_{5}$};
+\node[gW](nv6) at (0.000,1.104){$v_{6}$};
+\node[gT](nv7) at (2.208,1.104){$v_{7}$};
+\draw[gtree] (nv1) -- node[gw,pos=0.5]{1} (nv7);
+\draw[gtree] (nv3) -- node[gw,pos=0.5]{3} (nv7);
+\draw[gnow] (nv3) -- node[gw,pos=0.5,text=c-now]{3} (nv4);
+\draw[gfade] (nv2) -- node[gw,pos=0.5]{4} (nv7);
+\draw[gfade] (nv2) -- node[gw,pos=0.5]{15} (nv3);
+\draw[gfade] (nv4) -- node[gw,pos=0.5]{16} (nv7);
+\draw[gfade] (nv4) -- node[gw,pos=0.5]{17} (nv5);
+\draw[gfade] (nv1) -- node[gw,pos=0.5]{20} (nv2);
+\draw[gfade] (nv1) -- node[gw,pos=0.5]{23} (nv6);
+\draw[gfade] (nv5) -- node[gw,pos=0.5]{25} (nv6);
+\draw[gfade] (nv5) -- node[gw,pos=0.5]{25} (nv7);
+\draw[gfade] (nv6) -- node[gw,pos=0.5]{36} (nv7);
+\end{tikzpicture}\capt{No cycle: \good{take it}. Total 7.}}
+\step{4. edge $v_{2}$--$v_{7}$, weight 4}{\begin{tikzpicture}[]
+\node[gT](nv1) at (1.104,2.208){$v_{1}$};
+\node[gN](nv2) at (3.312,2.208){$v_{2}$};
+\node[gT](nv3) at (4.416,1.104){$v_{3}$};
+\node[gT](nv4) at (3.312,0.000){$v_{4}$};
+\node[gW](nv5) at (1.104,0.000){$v_{5}$};
+\node[gW](nv6) at (0.000,1.104){$v_{6}$};
+\node[gN](nv7) at (2.208,1.104){$v_{7}$};
+\draw[gtree] (nv1) -- node[gw,pos=0.5]{1} (nv7);
+\draw[gtree] (nv3) -- node[gw,pos=0.5]{3} (nv7);
+\draw[gtree] (nv3) -- node[gw,pos=0.5]{3} (nv4);
+\draw[gnow] (nv2) -- node[gw,pos=0.5,text=c-now]{4} (nv7);
+\draw[gfade] (nv2) -- node[gw,pos=0.5]{15} (nv3);
+\draw[gfade] (nv4) -- node[gw,pos=0.5]{16} (nv7);
+\draw[gfade] (nv4) -- node[gw,pos=0.5]{17} (nv5);
+\draw[gfade] (nv1) -- node[gw,pos=0.5]{20} (nv2);
+\draw[gfade] (nv1) -- node[gw,pos=0.5]{23} (nv6);
+\draw[gfade] (nv5) -- node[gw,pos=0.5]{25} (nv6);
+\draw[gfade] (nv5) -- node[gw,pos=0.5]{25} (nv7);
+\draw[gfade] (nv6) -- node[gw,pos=0.5]{36} (nv7);
+\end{tikzpicture}\capt{No cycle: \good{take it}. Total 11.}}
+\step{5. edge $v_{2}$--$v_{3}$, weight 15}{\begin{tikzpicture}[]
+\node[gT](nv1) at (1.104,2.208){$v_{1}$};
+\node[gT](nv2) at (3.312,2.208){$v_{2}$};
+\node[gT](nv3) at (4.416,1.104){$v_{3}$};
+\node[gT](nv4) at (3.312,0.000){$v_{4}$};
+\node[gW](nv5) at (1.104,0.000){$v_{5}$};
+\node[gW](nv6) at (0.000,1.104){$v_{6}$};
+\node[gT](nv7) at (2.208,1.104){$v_{7}$};
+\draw[gtree] (nv1) -- node[gw,pos=0.5]{1} (nv7);
+\draw[gtree,draw=c-bad] (nv3) -- node[gw,pos=0.5]{3} (nv7);
+\draw[gtree] (nv3) -- node[gw,pos=0.5]{3} (nv4);
+\draw[gtree,draw=c-bad] (nv2) -- node[gw,pos=0.5]{4} (nv7);
+\draw[gbad] (nv2) -- node[gw,pos=0.5,text=c-bad]{15} (nv3);
+\draw[gfade] (nv4) -- node[gw,pos=0.5]{16} (nv7);
+\draw[gfade] (nv4) -- node[gw,pos=0.5]{17} (nv5);
+\draw[gfade] (nv1) -- node[gw,pos=0.5]{20} (nv2);
+\draw[gfade] (nv1) -- node[gw,pos=0.5]{23} (nv6);
+\draw[gfade] (nv5) -- node[gw,pos=0.5]{25} (nv6);
+\draw[gfade] (nv5) -- node[gw,pos=0.5]{25} (nv7);
+\draw[gfade] (nv6) -- node[gw,pos=0.5]{36} (nv7);
+\end{tikzpicture}\capt{\bad{Leave it}: cycle $v_{2}$--$v_{7}$--$v_{3}$--$v_{2}$.}}
+\step{6. edge $v_{4}$--$v_{7}$, weight 16}{\begin{tikzpicture}[]
+\node[gT](nv1) at (1.104,2.208){$v_{1}$};
+\node[gT](nv2) at (3.312,2.208){$v_{2}$};
+\node[gT](nv3) at (4.416,1.104){$v_{3}$};
+\node[gT](nv4) at (3.312,0.000){$v_{4}$};
+\node[gW](nv5) at (1.104,0.000){$v_{5}$};
+\node[gW](nv6) at (0.000,1.104){$v_{6}$};
+\node[gT](nv7) at (2.208,1.104){$v_{7}$};
+\draw[gtree] (nv1) -- node[gw,pos=0.5]{1} (nv7);
+\draw[gtree,draw=c-bad] (nv3) -- node[gw,pos=0.5]{3} (nv7);
+\draw[gtree,draw=c-bad] (nv3) -- node[gw,pos=0.5]{3} (nv4);
+\draw[gtree] (nv2) -- node[gw,pos=0.5]{4} (nv7);
+\draw[gfade] (nv2) -- node[gw,pos=0.5]{15} (nv3);
+\draw[gbad] (nv4) -- node[gw,pos=0.5,text=c-bad]{16} (nv7);
+\draw[gfade] (nv4) -- node[gw,pos=0.5]{17} (nv5);
+\draw[gfade] (nv1) -- node[gw,pos=0.5]{20} (nv2);
+\draw[gfade] (nv1) -- node[gw,pos=0.5]{23} (nv6);
+\draw[gfade] (nv5) -- node[gw,pos=0.5]{25} (nv6);
+\draw[gfade] (nv5) -- node[gw,pos=0.5]{25} (nv7);
+\draw[gfade] (nv6) -- node[gw,pos=0.5]{36} (nv7);
+\end{tikzpicture}\capt{\bad{Leave it}: cycle $v_{4}$--$v_{3}$--$v_{7}$--$v_{4}$.}}
+\step{7. edge $v_{4}$--$v_{5}$, weight 17}{\begin{tikzpicture}[]
+\node[gT](nv1) at (1.104,2.208){$v_{1}$};
+\node[gT](nv2) at (3.312,2.208){$v_{2}$};
+\node[gT](nv3) at (4.416,1.104){$v_{3}$};
+\node[gN](nv4) at (3.312,0.000){$v_{4}$};
+\node[gN](nv5) at (1.104,0.000){$v_{5}$};
+\node[gW](nv6) at (0.000,1.104){$v_{6}$};
+\node[gT](nv7) at (2.208,1.104){$v_{7}$};
+\draw[gtree] (nv1) -- node[gw,pos=0.5]{1} (nv7);
+\draw[gtree] (nv3) -- node[gw,pos=0.5]{3} (nv7);
+\draw[gtree] (nv3) -- node[gw,pos=0.5]{3} (nv4);
+\draw[gtree] (nv2) -- node[gw,pos=0.5]{4} (nv7);
+\draw[gfade] (nv2) -- node[gw,pos=0.5]{15} (nv3);
+\draw[gfade] (nv4) -- node[gw,pos=0.5]{16} (nv7);
+\draw[gnow] (nv4) -- node[gw,pos=0.5,text=c-now]{17} (nv5);
+\draw[gfade] (nv1) -- node[gw,pos=0.5]{20} (nv2);
+\draw[gfade] (nv1) -- node[gw,pos=0.5]{23} (nv6);
+\draw[gfade] (nv5) -- node[gw,pos=0.5]{25} (nv6);
+\draw[gfade] (nv5) -- node[gw,pos=0.5]{25} (nv7);
+\draw[gfade] (nv6) -- node[gw,pos=0.5]{36} (nv7);
+\end{tikzpicture}\capt{No cycle: \good{take it}. Total 28.}}
+\step{8. edge $v_{1}$--$v_{2}$, weight 20}{\begin{tikzpicture}[]
+\node[gT](nv1) at (1.104,2.208){$v_{1}$};
+\node[gT](nv2) at (3.312,2.208){$v_{2}$};
+\node[gT](nv3) at (4.416,1.104){$v_{3}$};
+\node[gT](nv4) at (3.312,0.000){$v_{4}$};
+\node[gT](nv5) at (1.104,0.000){$v_{5}$};
+\node[gW](nv6) at (0.000,1.104){$v_{6}$};
+\node[gT](nv7) at (2.208,1.104){$v_{7}$};
+\draw[gtree,draw=c-bad] (nv1) -- node[gw,pos=0.5]{1} (nv7);
+\draw[gtree] (nv3) -- node[gw,pos=0.5]{3} (nv7);
+\draw[gtree] (nv3) -- node[gw,pos=0.5]{3} (nv4);
+\draw[gtree,draw=c-bad] (nv2) -- node[gw,pos=0.5]{4} (nv7);
+\draw[gfade] (nv2) -- node[gw,pos=0.5]{15} (nv3);
+\draw[gfade] (nv4) -- node[gw,pos=0.5]{16} (nv7);
+\draw[gtree] (nv4) -- node[gw,pos=0.5]{17} (nv5);
+\draw[gbad] (nv1) -- node[gw,pos=0.5,text=c-bad]{20} (nv2);
+\draw[gfade] (nv1) -- node[gw,pos=0.5]{23} (nv6);
+\draw[gfade] (nv5) -- node[gw,pos=0.5]{25} (nv6);
+\draw[gfade] (nv5) -- node[gw,pos=0.5]{25} (nv7);
+\draw[gfade] (nv6) -- node[gw,pos=0.5]{36} (nv7);
+\end{tikzpicture}\capt{\bad{Leave it}: cycle $v_{1}$--$v_{7}$--$v_{2}$--$v_{1}$.}}
+\step{9. edge $v_{1}$--$v_{6}$, weight 23}{\begin{tikzpicture}[]
+\node[gN](nv1) at (1.104,2.208){$v_{1}$};
+\node[gT](nv2) at (3.312,2.208){$v_{2}$};
+\node[gT](nv3) at (4.416,1.104){$v_{3}$};
+\node[gT](nv4) at (3.312,0.000){$v_{4}$};
+\node[gT](nv5) at (1.104,0.000){$v_{5}$};
+\node[gN](nv6) at (0.000,1.104){$v_{6}$};
+\node[gT](nv7) at (2.208,1.104){$v_{7}$};
+\draw[gtree] (nv1) -- node[gw,pos=0.5]{1} (nv7);
+\draw[gtree] (nv3) -- node[gw,pos=0.5]{3} (nv7);
+\draw[gtree] (nv3) -- node[gw,pos=0.5]{3} (nv4);
+\draw[gtree] (nv2) -- node[gw,pos=0.5]{4} (nv7);
+\draw[gfade] (nv2) -- node[gw,pos=0.5]{15} (nv3);
+\draw[gfade] (nv4) -- node[gw,pos=0.5]{16} (nv7);
+\draw[gtree] (nv4) -- node[gw,pos=0.5]{17} (nv5);
+\draw[gfade] (nv1) -- node[gw,pos=0.5]{20} (nv2);
+\draw[gnow] (nv1) -- node[gw,pos=0.5,text=c-now]{23} (nv6);
+\draw[gfade] (nv5) -- node[gw,pos=0.5]{25} (nv6);
+\draw[gfade] (nv5) -- node[gw,pos=0.5]{25} (nv7);
+\draw[gfade] (nv6) -- node[gw,pos=0.5]{36} (nv7);
+\end{tikzpicture}\capt{No cycle: \good{take it}. Total 51.}}
+\end{steps}%

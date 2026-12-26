@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6 · Brute force – CMPE371 notes</title>
+<meta name="description" content="CMPE371 Analysis of Algorithms study notes. Brute force: Try everything: selection sort, a word in a text, a polynomial, the travelling salesman.">
+<meta property="og:title" content="6 · Brute force – CMPE371 notes">
+<meta property="og:description" content="CMPE371 Analysis of Algorithms study notes. Brute force: Try everything: selection sort, a word in a text, a polynomial, the travelling salesman.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314365d'/%3E%3Cg stroke='%23ffffff' stroke-width='4'%3E%3Cpath d='M32 17 17 45M32 17 47 45' stroke='%237ddc9a'/%3E%3C/g%3E%3Ccircle cx='32' cy='17' r='8' fill='%23f59a2f'/%3E%3Ccircle cx='17' cy='46' r='8' fill='white'/%3E%3Ccircle cx='47' cy='46' r='8' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="back" href="../index.html">‹ All topics</a>
+  <span class="title">6 · Brute force</span>
+  <a class="btn" href="#contents">Contents</a>
+  <a class="btn" href="../06_Brute_Force/06_Brute_Force_Lecture_Notes.pdf" download>PDF</a>
+</div></header>
+<div class="intro">
+  <h1>6 · Brute force</h1>
+  <p>6 pages. On a phone, turn it sideways or pinch to zoom.</p>
+</div>
+<nav class="toc" id="contents" aria-label="Contents">
+  <h2>Contents</h2>
+  <ul>
+    <li class="sec"><a href="#part-1"><span class="n">The idea</span><span class="p">1</span></a></li>
+    <li class="sec"><a href="#part-2"><span class="n">Selection sort</span><span class="p">1</span></a></li>
+    <li class="prob"><a href="#problem-6-1"><span class="n">6.1 Sort 7, 3, 2, 5</span><span class="p">1</span></a></li>
+    <li class="prob"><a href="#problem-6-2"><span class="n">6.2 Running time of selection sort <span class="pill">Trial Exam 2, Q3</span></span><span class="p">2</span></a></li>
+    <li class="sec"><a href="#part-3"><span class="n">Find a word in a text</span><span class="p">2</span></a></li>
+    <li class="prob"><a href="#problem-6-3"><span class="n">6.3 Pattern 001011</span><span class="p">3</span></a></li>
+    <li class="prob"><a href="#problem-6-4"><span class="n">6.4 Pattern “happy”</span><span class="p">3</span></a></li>
+    <li class="sec"><a href="#part-4"><span class="n">Value of a polynomial</span><span class="p">4</span></a></li>
+    <li class="sec"><a href="#part-5"><span class="n">The travelling salesman (TSP)</span><span class="p">4</span></a></li>
+    <li class="prob"><a href="#problem-6-5"><span class="n">6.5 Two of the possible tours</span><span class="p">4</span></a></li>
+    <li class="prob"><a href="#problem-6-6"><span class="n">6.6 All tours of 4 cities</span><span class="p">5</span></a></li>
+    <li class="sec"><a href="#part-6"><span class="n">When do we use it?</span><span class="p">5</span></a></li>
+  </ul>
+</nav>
+<main class="pages">
+  <div class="pg" id="p1"><div class="im"><img src="img/06-brute-force/p01.webp" width="1401" height="1575" alt="Page 1 of 6: The idea; Selection sort; 6.1 Sort 7, 3, 2, 5" decoding="async"><span class="t" id="part-1" style="top:17.64%"></span><span class="t" id="part-2" style="top:52.54%"></span><span class="t" id="problem-6-1" style="top:64.74%"></span></div><span class="no" aria-hidden="true">1</span></div>
+  <div class="pg" id="p2"><div class="im"><img src="img/06-brute-force/p02.webp" width="1401" height="1417" alt="Page 2 of 6: 6.2 Running time of selection sort; Find a word in a text" loading="lazy" decoding="async"><span class="t" id="problem-6-2" style="top:0.77%"></span><span class="t" id="part-3" style="top:54.72%"></span></div><span class="no" aria-hidden="true">2</span></div>
+  <div class="pg" id="p3"><div class="im"><img src="img/06-brute-force/p03.webp" width="1401" height="1629" alt="Page 3 of 6: 6.3 Pattern 001011; 6.4 Pattern “happy”" loading="lazy" decoding="async"><span class="t" id="problem-6-3" style="top:0.67%"></span><span class="t" id="problem-6-4" style="top:46.69%"></span></div><span class="no" aria-hidden="true">3</span></div>
+  <div class="pg" id="p4"><div class="im"><img src="img/06-brute-force/p04.webp" width="1401" height="1724" alt="Page 4 of 6: Value of a polynomial; The travelling salesman (TSP); 6.5 Two of the possible tours" loading="lazy" decoding="async"><span class="t" id="part-4" style="top:0.64%"></span><span class="t" id="part-5" style="top:44.02%"></span><span class="t" id="problem-6-5" style="top:60.84%"></span></div><span class="no" aria-hidden="true">4</span></div>
+  <div class="pg" id="p5"><div class="im"><img src="img/06-brute-force/p05.webp" width="1401" height="1797" alt="Page 5 of 6: 6.6 All tours of 4 cities; When do we use it?" loading="lazy" decoding="async"><span class="t" id="problem-6-6" style="top:0.61%"></span><span class="t" id="part-6" style="top:59.88%"></span></div><span class="no" aria-hidden="true">5</span></div>
+  <div class="pg" id="p6"><div class="im"><img src="img/06-brute-force/p06.webp" width="1401" height="622" alt="Page 6 of 6" loading="lazy" decoding="async"></div><span class="no" aria-hidden="true">6</span></div>
+</main>
+<nav class="pn" aria-label="Other topics">
+  <a href="05-master-method.html"><small>‹ Previous</small>5 · Master method</a>
+  <a href="../index.html"><small>Back to</small>All topics</a>
+  <a class="next" href="07-coin-row.html"><small>Next ›</small>7 · Dynamic programming and the coin row</a>
+</nav>
+</body>
+</html>

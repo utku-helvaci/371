@@ -1,0 +1,5 @@
+\begin{tikzpicture}[]
+\node[gW,minimum size=8mm](w) at (0,0){v};\node[gG,minimum size=8mm](g) at (3.6,0){v};\node[gB,minimum size=8mm](b) at (7.2,0){v};
+\draw[-{Stealth},c-now,line width=1.2pt] (w)--node[above,font=\footnotesize]{found}(g);\draw[-{Stealth},c-now,line width=1.2pt] (g)--node[above,font=\footnotesize]{taken out}(b);
+\node[below=1.2mm of w,align=center,font=\footnotesize]{\textbf{white}\\not found yet};\node[below=1.2mm of g,align=center,font=\footnotesize]{\textbf{gray}\\waiting in the queue};\node[below=1.2mm of b,align=center,font=\footnotesize]{\textbf{black}\\finished};
+\end{tikzpicture}%

@@ -1,0 +1,12 @@
+\begin{tikzpicture}[]
+\tikzset{w/.style={font=\footnotesize,align=center,inner sep=1pt}}
+\draw[draw=c-ink,line width=1.2pt,fill=white] (0,0) rectangle (6.20,0.72);
+\draw[draw=c-good,fill=c-goodbg,line width=1.1pt] (0.00,0) rectangle (1.24,0.72);
+\node[w,font=\footnotesize] at (0.62,0.36){item 1\\[-1pt]\footnotesize\textbf{60}};
+\node[font=\scriptsize,text=c-read,anchor=north] at (0.62,0){size 10};
+\draw[draw=c-good,fill=c-goodbg,line width=1.1pt] (1.24,0) rectangle (3.72,0.72);
+\node[w,font=\footnotesize] at (2.48,0.36){item 2\\[-1pt]\footnotesize\textbf{100}};
+\node[font=\scriptsize,text=c-read,anchor=north] at (2.48,0){size 20};
+\node[font=\scriptsize\itshape,text=c-mute] at (4.96,0.36){empty 20};
+\node[w,anchor=east] at (-.12,0.36){\textbf{bag}, room 50};
+\end{tikzpicture}%

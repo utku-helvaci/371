@@ -1,0 +1,103 @@
+\documentclass[11pt]{article}
+\usepackage{cmpe371}
+\begin{document}
+\maketopic{11}{Rod Cutting}{Cut a rod into pieces, so that the pieces bring the most money.}
+  {notebook of 26 December, Exercises L5 (questions 13 and 14), Trial Exam 4}
+
+\section{The idea}
+A rod of length $L$. A shop pays a price for each piece length. Which cuts are best?
+
+\noindent\side{.42}{The price list}{\fig{11_a_price}}\hfill
+\begin{minipage}[t]{.55\linewidth}\centering
+{\footnotesize\bfseries\color{c-head}A rod of length 5: some possible cuts\par}\vspace{1.2mm}
+\fig{11_idea}
+\end{minipage}
+
+\vspace{2mm}
+\begin{keybox}
+Trying everything: between two units we can cut or not cut. That is $L-1$ places, so $2^{L-1}$ possibilities. For $L=5$: 16. For $L=30$: more than 500 million.
+\end{keybox}
+
+\section{The formula}
+Look only at the \textbf{first piece}. It has some length $i$. The rest has length $j-i$, and we \textbf{already know} the best money for the rest.
+\cfig{11_first}
+
+\begin{formulabox}
+\vspace{1mm}
+{\centering\large $\squig[.45cm][-5mm][3.4cm]{RC(j)}{most money for a rod of length $j$}\;=\;\squig[1.15cm][0mm][4cm]{\max_{1\le i\le j}}{try every first piece $i$}\{\;\squig[.45cm][2.5mm][1.9cm]{P_i}{price of the first piece}\;+\;\squig[.45cm][13mm][3.8cm]{RC(j-i)}{best money for the rest}\;\}$\par}
+\vspace{12mm}
+\textbf{Base case:} $RC(0)=0$ (nothing to sell).\qquad $S(j)$ = the first piece $i$ that won.
+\end{formulabox}
+
+\begin{methodbox}
+\begin{enumerate}[label=\textcolor{c-good}{\textbf{\arabic*.}}]
+\item Write $RC(0)=0$.
+\item For $j=1,2,\ldots,L$: compute $P_i+RC(j-i)$ for every first piece $i=1,\ldots,j$.
+\item Write the biggest sum in $RC(j)$ and its $i$ in $S(j)$. (Tie: keep the first one.)
+\item The answer is $RC(L)$. \textbf{The pieces:} cut $S(L)$, then look at the rest and cut again, until 0 is left.
+\end{enumerate}
+\end{methodbox}
+
+\begin{code}
+\cl{0}{\kw{ROD\_CUT}$(P,L)$}{}
+\cl{1}{$RC(0)=0$}{}
+\cl{1}{\kw{for} $j=1$ \kw{to} $L$:}{rod length, from small to big}
+\cl{2}{$q=-\infty$}{no value yet}
+\cl{2}{\kw{for} $i=1$ \kw{to} $j$:}{first piece}
+\cl{3}{\kw{if} $q<P_i+RC(j-i)$:\enspace $q=P_i+RC(j-i)$;\enspace $S(j)=i$}{better? keep it}
+\cl{2}{$RC(j)=q$}{}
+\end{code}
+\begin{keybox}
+\textbf{Time} $\Theta(L^2)$: $1+2+\cdots+L$ sums.\quad \textbf{Memory} $\Theta(L)$: two rows.
+\end{keybox}
+
+\problem[12cm]{Length 5, every step}{notebook, 26 December}
+Prices: length 1 = 2, length 2 = 3, length 3 = 7, length 4 = 8, length 5 = 10.
+
+\now{Orange} = the first piece with its price $P_i$. \rd{Blue} = the rest with its best money $RC(j-i)$, already known.
+
+\fig{11_a_steps}
+
+\result{\textbf{Read the pieces:} start at length 5, cut $S(5)$, go to the rest.\par\vspace{2mm}\fig{11_a_vec}\par\vspace{2mm}\fig{11_a_cut}}{\fig{11_a_best}}
+
+\problem[12cm]{Length 10}{notebook, 26 December}
+Prices: 2, 6, 5, 7, 12, 13, 16, 15, 20, 21 for the lengths 1 to 10.
+
+\textbf{All sums in one table.} Column $j$ = rod length. Row $i$ = first piece. Green = the biggest in the column.
+\result{\fig{11_b_table}\par\vspace{3mm}\fig{11_b_vec}\par\vspace{2mm}\fig{11_b_cut}}{\fig{11_b_best}}
+\begin{keybox}
+Example, column 5: $2+12=14$,\enspace $6+8=14$,\enspace $5+6=11$,\enspace $7+2=9$,\enspace $12+0=12$. The biggest is 14. It comes first with $i=1$, so $S(5)=1$.
+\end{keybox}
+
+\problem[10cm]{Exam question: vectors with holes}{Exercises L5, questions 13 and 14}
+$L=6$. Prices 1, 2, 3, 5, 6, 6. Find a, b, c, d. Which pieces are best?
+\cfig{11_x_q}
+
+a and c belong to length 4. b and d belong to length 6. You only need these two columns (red frames):
+\result{\fig{11_x_table}\par\vspace{3mm}\fig{11_x_vec}\par\vspace{2mm}\fig{11_x_cut}}{a = 5,\enspace b = 7,\enspace c = 4,\enspace d = 1;\quad pieces 1, 1, 4}
+
+\problem[12cm]{Trial Exam 4, Question 4}{}
+$L=6$. Prices 5, 7, 8, 11, 13, 16.
+\result{\fig{11_t_table}\par\vspace{3mm}\fig{11_t_vec}\par\vspace{2mm}\fig{11_t_cut}}{\fig{11_t_best}}
+Length 1 is very expensive here, so we cut everything into ones.
+
+\Needspace{10cm}
+\begin{trapbox}[Typical mistakes in the exam]
+\begin{itemize}
+\item Do not forget $i=j$: no cut at all, price $P_j+RC(0)$.
+\item Add $RC$ of the rest (the \textbf{best} money), not only the price $P$ of the rest.
+\item $S(j)$ is only the \textbf{first} piece. Go on with the rest $j-S(j)$ until 0.
+\item The slides start their vectors with index 0: the first number belongs to length 0.
+\end{itemize}
+\end{trapbox}
+
+\begin{sumbox}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\textbf{Formula} & $RC(j)=\max_{1\le i\le j}\{P_i+RC(j-i)\}$,\quad $RC(0)=0$\\
+\textbf{Table} & rows $RC$ and $S$, from length 0 to $L$\\
+\textbf{Answer} & $RC(L)$;\quad pieces: $S(L)$, then $S$ of the rest, \ldots\\
+\textbf{Check} & the lengths add up to $L$, the prices add up to $RC(L)$\\
+\textbf{Time, memory} & $\Theta(L^2)$,\quad $\Theta(L)$\\
+\end{tabularx}
+\end{sumbox}
+\end{document}

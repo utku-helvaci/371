@@ -1,0 +1,32 @@
+\begin{tikzpicture}[]
+\tikzset{w/.style={font=\footnotesize,align=center,inner sep=1pt}}
+\draw[-{Stealth[length=1.6mm]},c-mute] (0,0)--(12.00,0) node[right,w]{size};\draw[-{Stealth[length=1.6mm]},c-mute] (0,0)--(0,3.05) node[above,w]{VPUS};
+\draw[draw=c-good,fill=c-goodbg,line width=1pt] (0.00,0) rectangle (0.52,2.50);
+\node[font=\scriptsize\bfseries,text=c-name,anchor=south,inner sep=1.5pt] at (0.26,2.50){7};
+\node[font=\scriptsize,anchor=north,inner sep=2pt,align=center] at (0.26,0){item 5\\[-2pt]\textcolor{c-read}{size 1}};
+\node[font=\footnotesize\bfseries] at (0.26,1.25){7};
+\draw[draw=c-good,fill=c-goodbg,line width=1pt] (0.52,0) rectangle (2.09,1.79);
+\node[font=\scriptsize\bfseries,text=c-name,anchor=south,inner sep=1.5pt] at (1.31,1.79){5};
+\node[font=\scriptsize,anchor=north,inner sep=2pt,align=center] at (1.31,0){item 2\\[-2pt]\textcolor{c-read}{size 3}};
+\node[font=\footnotesize\bfseries] at (1.31,0.89){15};
+\draw[draw=c-good,fill=c-goodbg,line width=1pt] (2.09,0) rectangle (4.70,1.07);
+\node[font=\scriptsize\bfseries,text=c-name,anchor=south,inner sep=1.5pt] at (3.40,1.07){3};
+\node[font=\scriptsize,anchor=north,inner sep=2pt,align=center] at (3.40,0){item 3\\[-2pt]\textcolor{c-read}{size 5}};
+\node[font=\footnotesize\bfseries] at (3.40,0.54){15};
+\draw[draw=c-good,fill=c-goodbg,line width=1pt] (4.70,0) rectangle (6.27,1.07);
+\node[font=\scriptsize\bfseries,text=c-name,anchor=south,inner sep=1.5pt] at (5.49,1.07){3};
+\node[font=\scriptsize,anchor=north,inner sep=2pt,align=center] at (5.49,0){item 6\\[-2pt]\textcolor{c-read}{size 3}};
+\node[font=\footnotesize\bfseries] at (5.49,0.54){9};
+\draw[draw=c-good,fill=c-goodbg,line width=1pt] (6.27,0) rectangle (7.84,0.89);
+\draw[draw=c-line,fill=c-soft,line width=.7pt] (7.84,0) rectangle (8.36,0.89);
+\node[font=\scriptsize\bfseries,text=c-name,anchor=south,inner sep=1.5pt] at (7.32,0.89){2.5};
+\node[font=\scriptsize,anchor=north,inner sep=2pt,align=center] at (7.32,0){item 1\\[-2pt]\textcolor{c-read}{size 4}};
+\node[font=\footnotesize\bfseries] at (7.06,0.45){7.5};
+\draw[draw=c-line,fill=c-soft,line width=.7pt] (8.36,0) rectangle (10.45,0.71);
+\node[font=\scriptsize\bfseries,text=c-name,anchor=south,inner sep=1.5pt] at (9.41,0.71){2};
+\node[font=\scriptsize,anchor=north,inner sep=2pt,align=center] at (9.41,0){item 4\\[-2pt]\textcolor{c-read}{size 4}};
+\draw[draw=c-line,fill=c-soft,line width=.7pt] (10.45,0) rectangle (11.50,0.71);
+\node[font=\scriptsize\bfseries,text=c-name,anchor=south,inner sep=1.5pt] at (10.98,0.71){2};
+\node[font=\scriptsize,anchor=north,inner sep=2pt,align=center] at (10.98,0){item 7\\[-2pt]\textcolor{c-read}{size 2}};
+\draw[c-now,line width=1.6pt] (7.84,-.12)--(7.84,2.90) node[above,w,text=c-now]{\textbf{bag full: 15}};
+\end{tikzpicture}%

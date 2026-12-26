@@ -1,0 +1,30 @@
+\begin{tikzpicture}[]
+\node[gW](nA) at (0.000,3.803){A};
+\node[gW](nC) at (0.000,2.535){C};
+\node[gW](nD) at (1.560,2.438){D};
+\node[gW](nB) at (3.023,4.095){B};
+\node[gW](nF) at (4.875,3.315){F};
+\node[gW](nE) at (3.218,2.048){E};
+\node[gN](nH) at (4.680,1.560){H};
+\node[gW](nG) at (0.682,0.682){G};
+\node[gW](nL) at (1.853,0.682){L};
+\node[gW](nJ) at (3.510,0.682){J};
+\node[gW](nK) at (2.828,-0.682){K};
+\draw[ge] (nA) -- node[gw,pos=0.5]{10} (nC);
+\draw[ge] (nA) -- node[gw,pos=0.5]{9} (nD);
+\draw[ge] (nC) -- node[gw,pos=0.5]{8} (nD);
+\draw[ge] (nC) -- node[gw,pos=0.5]{7} (nG);
+\draw[ge] (nD) -- node[gw,pos=0.5]{6} (nG);
+\draw[ge] (nD) -- node[gw,pos=0.5]{4} (nL);
+\draw[ge] (nG) -- node[gw,pos=0.5]{3} (nL);
+\draw[ge] (nL) -- node[gw,pos=0.5]{11} (nK);
+\draw[ge] (nD) -- node[gw,pos=0.5]{2} (nE);
+\draw[ge] (nD) -- node[gw,pos=0.5]{4} (nB);
+\draw[ge] (nD) -- node[gw,pos=0.5]{11} (nJ);
+\draw[ge] (nB) -- node[gw,pos=0.5]{5} (nF);
+\draw[ge] (nE) -- node[gw,pos=0.5]{3} (nF);
+\draw[ge] (nF) -- node[gw,pos=0.5]{2} (nH);
+\draw[ge] (nH) -- node[gw,pos=0.5]{1} (nJ);
+\draw[ge] (nE) -- node[gw,pos=0.5]{9} (nJ);
+\draw[ge] (nJ) -- node[gw,pos=0.5]{7} (nK);
+\end{tikzpicture}%

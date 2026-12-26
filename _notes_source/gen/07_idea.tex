@@ -1,0 +1,26 @@
+\begin{tikzpicture}[]
+\tikzset{w/.style={font=\footnotesize,align=center,inner sep=1pt}}
+\node[circle,line width=.8pt,inner sep=0pt,font=\bfseries\footnotesize,draw=c-good,fill=c-goodbg,line width=1.3pt,minimum size=0.58cm] at (0.00,0.00){5};
+\node[circle,line width=.8pt,inner sep=0pt,font=\bfseries\footnotesize,draw=c-mute,fill=c-soft,minimum size=0.58cm] at (0.82,0.00){1};
+\node[circle,line width=.8pt,inner sep=0pt,font=\bfseries\footnotesize,draw=c-mute,fill=c-soft,minimum size=0.58cm] at (1.64,0.00){2};
+\node[circle,line width=.8pt,inner sep=0pt,font=\bfseries\footnotesize,draw=c-good,fill=c-goodbg,line width=1.3pt,minimum size=0.58cm] at (2.46,0.00){10};
+\node[circle,line width=.8pt,inner sep=0pt,font=\bfseries\footnotesize,draw=c-mute,fill=c-soft,minimum size=0.58cm] at (3.28,0.00){6};
+\node[circle,line width=.8pt,inner sep=0pt,font=\bfseries\footnotesize,draw=c-good,fill=c-goodbg,line width=1.3pt,minimum size=0.58cm] at (4.10,0.00){2};
+\node[w,anchor=west,text=c-good] at (4.75,0.00){\textbf{allowed}};
+\node[w,anchor=west] at (6.3,0.00){$5+10+2=\mathbf{17}$};
+\node[circle,line width=.8pt,inner sep=0pt,font=\bfseries\footnotesize,draw=c-mute,fill=c-soft,minimum size=0.58cm] at (0.00,-0.82){5};
+\node[circle,line width=.8pt,inner sep=0pt,font=\bfseries\footnotesize,draw=c-good,fill=c-goodbg,line width=1.3pt,minimum size=0.58cm] at (0.82,-0.82){1};
+\node[circle,line width=.8pt,inner sep=0pt,font=\bfseries\footnotesize,draw=c-mute,fill=c-soft,minimum size=0.58cm] at (1.64,-0.82){2};
+\node[circle,line width=.8pt,inner sep=0pt,font=\bfseries\footnotesize,draw=c-mute,fill=c-soft,minimum size=0.58cm] at (2.46,-0.82){10};
+\node[circle,line width=.8pt,inner sep=0pt,font=\bfseries\footnotesize,draw=c-good,fill=c-goodbg,line width=1.3pt,minimum size=0.58cm] at (3.28,-0.82){6};
+\node[circle,line width=.8pt,inner sep=0pt,font=\bfseries\footnotesize,draw=c-mute,fill=c-soft,minimum size=0.58cm] at (4.10,-0.82){2};
+\node[w,anchor=west,text=c-good] at (4.75,-0.82){\textbf{allowed}};
+\node[w,anchor=west] at (6.3,-0.82){$1+6=7$};
+\node[circle,line width=.8pt,inner sep=0pt,font=\bfseries\footnotesize,draw=c-mute,fill=c-soft,minimum size=0.58cm] at (0.00,-1.64){5};
+\node[circle,line width=.8pt,inner sep=0pt,font=\bfseries\footnotesize,draw=c-mute,fill=c-soft,minimum size=0.58cm] at (0.82,-1.64){1};
+\node[circle,line width=.8pt,inner sep=0pt,font=\bfseries\footnotesize,draw=c-mute,fill=c-soft,minimum size=0.58cm] at (1.64,-1.64){2};
+\node[circle,line width=.8pt,inner sep=0pt,font=\bfseries\footnotesize,draw=c-bad,fill=c-badbg,line width=1.2pt,minimum size=0.58cm] at (2.46,-1.64){10};
+\node[circle,line width=.8pt,inner sep=0pt,font=\bfseries\footnotesize,draw=c-bad,fill=c-badbg,line width=1.2pt,minimum size=0.58cm] at (3.28,-1.64){6};
+\node[circle,line width=.8pt,inner sep=0pt,font=\bfseries\footnotesize,draw=c-mute,fill=c-soft,minimum size=0.58cm] at (4.10,-1.64){2};
+\node[w,anchor=west,text=c-bad] at (4.75,-1.64){\textbf{not allowed: neighbours}};
+\end{tikzpicture}%

@@ -1,0 +1,21 @@
+\begin{tikzpicture}[]
+\node[anchor=east,font=\footnotesize,text=c-mute] at (-0.75,0.00){$d=0$};
+\draw[c-line,dashed] (-0.7,0.00)--(2.70,0.00);
+\node[anchor=east,font=\footnotesize,text=c-mute] at (-0.75,-0.95){$d=1$};
+\draw[c-line,dashed] (-0.7,-0.95)--(2.70,-0.95);
+\node[anchor=east,font=\footnotesize,text=c-mute] at (-0.75,-1.90){$d=2$};
+\draw[c-line,dashed] (-0.7,-1.90)--(2.70,-1.90);
+\node[anchor=east,font=\footnotesize,text=c-mute] at (-0.75,-2.85){$d=3$};
+\draw[c-line,dashed] (-0.7,-2.85)--(2.70,-2.85);
+\node[gT](nB) at (1.000,0.000){B};
+\node[gT](nD) at (1.000,-0.950){D};
+\node[gT](nC) at (0.000,-1.900){C};
+\node[gT](nE) at (1.000,-1.900){E};
+\node[gT](nF) at (2.000,-1.900){F};
+\node[gT](nA) at (0.000,-2.850){A};
+\draw[gdtree] (nB)--(nD);
+\draw[gdtree] (nD)--(nC);
+\draw[gdtree] (nD)--(nE);
+\draw[gdtree] (nD)--(nF);
+\draw[gdtree] (nC)--(nA);
+\end{tikzpicture}%

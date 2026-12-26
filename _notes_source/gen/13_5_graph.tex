@@ -1,0 +1,25 @@
+\begin{tikzpicture}[]
+\node[gW](na) at (0.000,2.925){a};
+\node[gW](nb) at (0.000,1.463){b};
+\node[gW](ng) at (0.000,0.000){g};
+\node[gW](nc) at (1.658,2.243){c};
+\node[gW](nf) at (1.658,0.731){f};
+\node[gW](nd) at (3.315,2.925){d};
+\node[gW](ne) at (3.315,1.463){e};
+\node[gW](nh) at (3.315,0.000){h};
+\node[gW](ni) at (4.875,0.731){i};
+\draw[gd] (na) --  (nb);
+\draw[gd] (na) --  (nc);
+\draw[gd] (nb) --  (nf);
+\draw[gd] (nc) --  (ne);
+\draw[gd] (nc) --  (nf);
+\draw[gd] (nd) --  (nc);
+\draw[gd] (ne) --  (nd);
+\draw[gd] (ne) to[bend left=14]  (nh);
+\draw[gd] (ne) --  (ni);
+\draw[gd] (nf) --  (ng);
+\draw[gd] (nf) --  (nh);
+\draw[gd] (ng) --  (nb);
+\draw[gd] (nh) to[bend left=14]  (ne);
+\draw[gd] (ni) --  (nh);
+\end{tikzpicture}%

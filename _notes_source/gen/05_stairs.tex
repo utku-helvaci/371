@@ -1,0 +1,23 @@
+\begin{tikzpicture}[]
+\tikzset{w/.style={font=\footnotesize,align=center,inner sep=1pt}}
+\draw[draw=c-mute,fill=c-soft,line width=.6pt] (0,0.00) rectangle (4.48,-0.30);
+\draw[draw=c-line,fill=white,line width=.4pt] (8.3,0.00) rectangle (12.78,-0.30);\draw[draw=c-now,fill=c-nowbg,line width=.6pt] (8.3,0.00) rectangle (12.78,-0.30);
+\draw[draw=c-mute,fill=c-soft,line width=.6pt] (0,-0.30) rectangle (4.48,-0.60);
+\draw[draw=c-line,fill=white,line width=.4pt] (8.3,-0.30) rectangle (12.78,-0.60);\draw[draw=c-now,fill=c-nowbg,line width=.6pt] (8.3,-0.30) rectangle (12.22,-0.60);
+\draw[draw=c-mute,fill=c-soft,line width=.6pt] (0,-0.60) rectangle (4.48,-0.90);
+\draw[draw=c-line,fill=white,line width=.4pt] (8.3,-0.60) rectangle (12.78,-0.90);\draw[draw=c-now,fill=c-nowbg,line width=.6pt] (8.3,-0.60) rectangle (11.66,-0.90);
+\draw[draw=c-mute,fill=c-soft,line width=.6pt] (0,-0.90) rectangle (4.48,-1.20);
+\draw[draw=c-line,fill=white,line width=.4pt] (8.3,-0.90) rectangle (12.78,-1.20);\draw[draw=c-now,fill=c-nowbg,line width=.6pt] (8.3,-0.90) rectangle (11.10,-1.20);
+\draw[draw=c-mute,fill=c-soft,line width=.6pt] (0,-1.20) rectangle (4.48,-1.50);
+\draw[draw=c-line,fill=white,line width=.4pt] (8.3,-1.20) rectangle (12.78,-1.50);\draw[draw=c-now,fill=c-nowbg,line width=.6pt] (8.3,-1.20) rectangle (10.54,-1.50);
+\draw[draw=c-mute,fill=c-soft,line width=.6pt] (0,-1.50) rectangle (4.48,-1.80);
+\draw[draw=c-line,fill=white,line width=.4pt] (8.3,-1.50) rectangle (12.78,-1.80);\draw[draw=c-now,fill=c-nowbg,line width=.6pt] (8.3,-1.50) rectangle (9.98,-1.80);
+\draw[draw=c-mute,fill=c-soft,line width=.6pt] (0,-1.80) rectangle (4.48,-2.10);
+\draw[draw=c-line,fill=white,line width=.4pt] (8.3,-1.80) rectangle (12.78,-2.10);\draw[draw=c-now,fill=c-nowbg,line width=.6pt] (8.3,-1.80) rectangle (9.42,-2.10);
+\draw[draw=c-mute,fill=c-soft,line width=.6pt] (0,-2.10) rectangle (4.48,-2.40);
+\draw[draw=c-line,fill=white,line width=.4pt] (8.3,-2.10) rectangle (12.78,-2.40);\draw[draw=c-now,fill=c-nowbg,line width=.6pt] (8.3,-2.10) rectangle (8.86,-2.40);
+\node[w] at (2.24,.35){$2\,T(n/2)+n$:\enspace each level costs $n$};\node[w] at (10.54,.35){$2\,T(n/2)+n\lg n$:\enspace $n\lg n,\;n(\lg n-1),\;\ldots$};
+\draw[decorate,decoration={brace,amplitude=1.4mm,mirror},c-mute] (-0.1,0)--(-0.1,-2.40) node[midway,left=1.6mm,w]{$\lg n$\\levels};
+\draw[decorate,decoration={brace,amplitude=1.4mm,mirror},c-mute] (8.200000000000001,0)--(8.200000000000001,-2.40) node[midway,left=1.6mm,w]{$\lg n$\\levels};
+\node[w,text=c-good] at (2.24,-2.70){sum: $n\lg n$};\node[w,text=c-good] at (10.54,-2.70){sum: half of the square, $\frac12\,n\lg^2 n$};
+\end{tikzpicture}%

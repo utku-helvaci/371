@@ -1,0 +1,161 @@
+\documentclass[11pt]{article}
+\usepackage{cmpe371}
+\begin{document}
+\maketopic{12}{Greedy Algorithms}{Take what looks best now. Never look back.}
+  {board photos of 7 December, notebook of 7, 8 and 26 December, Lecture 6, Lecture 7 Part III (slides 2--3), Trial Exam 5}
+
+\section{The idea, and the danger}
+Go from S to the goal. At every point a greedy algorithm takes the \textbf{cheapest next edge}.
+\cfig{12_trap}
+
+\noindent\hfill \bad{Greedy: $1+1+1000+1=1003$}\hfill \good{Best: $100+20+5+1=126$}\hfill\null
+
+\vspace{1mm}
+The cheap start (1 instead of 100) leads into a trap. Greedy does not look ahead.
+
+\begin{keybox}
+\textbf{Good:} simple and fast.\quad \textbf{Bad:} no guarantee that the answer is the best one (\textbf{optimal}).\\
+The rule we use to choose is called a \textbf{heuristic}. If somebody \textbf{proves} that it always gives the best answer, it is an \textbf{optimal heuristic}.\\
+For the next two problems a proven rule exists: \textbf{activity selection} and the \textbf{fractional knapsack}.
+\end{keybox}
+
+\section{Activity selection}
+One room (or one machine). Many activities, each with a start $s$ and a finish $f$. Do as many as possible. Two activities must not overlap.
+
+\noindent\side{.48}{\good{Fine:} one ends at 4, the next starts at 4}{\fig{12_touch}}\hfill
+\begin{minipage}[t]{.5\linewidth}\vspace{4mm}
+Rule for ``no overlap'':\quad {\large $\squig[.4cm][-3mm][2.6cm]{s}{start of the new one}\;\ge\;\squig[.4cm][8mm][3.6cm]{F}{finish of the last one we took}$}
+\end{minipage}
+
+\vspace{4mm}
+\textbf{Which activity first?} Not the shortest. Not the one that starts first. The one that \textbf{finishes first}.
+
+\noindent\side{.32}{\bad{Shortest first:} 1 instead of 2}{\fig{12_rule_short}}\hfill
+\side{.32}{\bad{Earliest start:} 1 instead of 3}{\fig{12_rule_start}}\hfill
+\side{.32}{\good{Earliest finish:} 3}{\fig{12_rule_finish}}
+
+\vspace{1.5mm}
+\begin{methodbox}
+\begin{enumerate}[label=\textcolor{c-good}{\textbf{\arabic*.}}]
+\item \textbf{Sort} by the \textbf{finish} time.
+\item Take the first activity. $F$ = its finish.
+\item Go down the list: \good{$s\ge F$? Take it}, and set $F$ = its finish. \bad{$s<F$? Leave it.}
+\item Do we need \textbf{all} activities? Then repeat with the ones that are left: schedules $S_1$, $S_2$, $S_3$, \ldots
+\end{enumerate}
+\end{methodbox}
+
+\begin{code}
+\cl{0}{\kw{ACTIVITY\_SELECTION}$(s,f)$}{sorted: $f_1\le f_2\le\cdots\le f_n$}
+\cl{1}{$S=\{a_1\}$;\enspace $F=f_1$}{the first one always goes in}
+\cl{1}{\kw{for} $i=2$ \kw{to} $n$:}{}
+\cl{2}{\kw{if} $s_i\ge F$:\enspace $S=S\cup\{a_i\}$;\enspace $F=f_i$}{no overlap: take it}
+\cl{1}{\kw{return} $S$}{}
+\end{code}
+\begin{keybox}
+\textbf{Time:} sorting $\Theta(n\lg n)$, then one walk through the list $\Theta(n)$. Together $\Theta(n\lg n)$.
+\end{keybox}
+
+\textbf{Why is this optimal?} Take any best plan OPT. Its first activity is $a_k$. Our choice $a_i$ finishes earlier (or at the same time). So we can \textbf{exchange} them:
+\cfig{12_exchange}
+\src{Slide 26 writes $end(a_i)\ge end(a_k)$. It must be $\le$, because $a_i$ finishes first.}
+
+\problem[10cm]{Ten activities, every step}{board, 7 December}
+Sorted by finish time. Green line = $F$. Everything that starts in the green area is possible.
+
+\fig{12_act1_steps}
+
+\textbf{Round 1 gives $S_1$.} The other activities go into round 2, 3, \ldots\ in the same way:
+\cfig{12_act1_table}
+\result{\fig{12_act1_lanes}}{\fig{12_act1_first}}
+Red lines = \textbf{idle time}: nobody uses the room. All schedules together: \mbox{\fig{12_act1_idle}.}
+
+\problem[9cm]{Seven activities}{board, 7 December}
+\fig{12_act2_steps}
+
+\cfig{12_act2_table}
+\result{\fig{12_act2_lanes}}{\fig{12_act2_first}}
+Idle time: \fig{12_act2_idle}.
+
+\problem[9cm]{Eleven activities}{Lecture 6, slides 15--20 and 27}
+\fig{12_acts_steps}
+
+\cfig{12_acts_table}
+\result{\fig{12_acts_lanes}}{\fig{12_acts_first}}
+Idle time: \fig{12_acts_idle}.
+
+\problem[9cm]{Trial Exam 5, Question 1}{}
+\fig{12_actt_steps}
+
+\cfig{12_actt_table}
+\result{\fig{12_actt_lanes}}{\fig{12_actt_first}}
+Idle time: \fig{12_actt_idle}.
+
+\section{Fractional knapsack}
+A bag with room $C$. Here we may \textbf{cut} an item and take only a part (flour, not a phone).
+
+\begin{formulabox}[The rule]
+\vspace{1mm}
+{\centering\large $\squig[.45cm][-6mm][4cm]{\text{VPUS}}{value per unit size: how good is one unit?}\;=\;\dfrac{\text{value }v}{\text{size }s}$\qquad\normalsize Take the item with the \textbf{highest VPUS} first.\par}
+\vspace{4mm}
+\end{formulabox}
+
+\begin{methodbox}
+\begin{enumerate}[label=\textcolor{c-good}{\textbf{\arabic*.}}]
+\item Compute VPUS for each item. Sort: highest first.
+\item Take whole items as long as they fit.
+\item The next one does not fit? \textbf{Cut} it and take the part $\dfrac{\text{room left}}{\text{size}}$. You get the same part of its value. Then the bag is full.
+\end{enumerate}
+\end{methodbox}
+
+\problem[12cm]{Three items}{notebook, 7 December}
+Room 50.
+\cfig{12_fr1_table}
+\fig{12_fr1_steps}
+
+\textbf{As a picture.} Width = size. Height = VPUS. So the \textbf{area} of a bar is its value. Greedy fills the bag with the highest bars.
+\result{\fig{12_fr1_density}}{\fig{12_fr1_best}}
+\checked{\fig{12_fr1_sum}}
+
+\problem[12cm]{Five items}{board and notebook, 7 and 8 December}
+Room 70. \src{The notebook has 1.5 for the VPUS of item 4. It is $70/50=1.4$.}
+\cfig{12_fr2_table}
+\fig{12_fr2_steps}
+\result{\fig{12_fr2_density}}{\fig{12_fr2_best}}
+\checked{\fig{12_fr2_sum}}
+
+\problem[12cm]{Trial Exam 5, Question 2}{}
+Room 15, seven items.
+\cfig{12_frt_table}
+\fig{12_frt_steps}
+\result{\fig{12_frt_density}}{\fig{12_frt_best}}
+\checked{\fig{12_frt_sum}}
+
+\section{The same rule fails for 0/1}
+Same items as in Problem 12.5, but now we may \textbf{not} cut.
+
+\noindent\side{.49}{\bad{Greedy (best VPUS first): $60+100=160$}}{\fig{12_01_greedy}}\hfill
+\side{.49}{\good{Best: $100+120=220$}}{\fig{12_01_best}}
+
+\vspace{2mm}
+Greedy leaves 20 units empty. So for 0/1 we need \textbf{dynamic programming} (topic 10).
+
+\Needspace{12cm}
+\begin{trapbox}[Typical mistakes in the exam]
+\begin{itemize}
+\item Activity selection: sort by \textbf{finish}, not by start and not by length.
+\item $s=F$ is allowed: one ends at 4, the next may start at 4.
+\item Fractional knapsack: sort by \textbf{value/size}, not by value.
+\item Only the \textbf{last} item is cut. All items before it are taken completely.
+\end{itemize}
+\end{trapbox}
+
+\begin{sumbox}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\textbf{Greedy} & take the best now, never change it. Fast, but optimal only if proven\\
+\textbf{Activities} & sort by finish; take if $s\ge F$;\quad $\Theta(n\lg n)$\\
+\textbf{Fractional} & sort by $v/s$; take whole items, cut the last one;\quad $\Theta(n\lg n)$\\
+\textbf{0/1 knapsack} & greedy can be wrong: use DP\\
+\textbf{MST} & Kruskal and Prim are greedy too, and optimal (topic 15)\\
+\end{tabularx}
+\end{sumbox}
+\end{document}

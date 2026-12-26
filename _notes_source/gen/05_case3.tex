@@ -1,0 +1,90 @@
+\begin{steps}{2}
+\step{$T(n)=3\,T(n/4)+n\lg n$\hfill{\normalfont\scriptsize\color{c-mute}Ex 4}}{\begin{tikzpicture}[]
+\tikzset{w/.style={font=\footnotesize,align=center,inner sep=1pt}}
+\draw[-{Stealth[length=1.8mm]},c-mute,line width=.8pt] (0,0)--(7.35,0);
+\draw[c-name,line width=2.6pt] (2.73,0)--(3.75,0);
+\node[draw=c-mute,fill=white,rounded corners=.8mm,line width=.6pt,inner sep=1.3pt,minimum height=4mm,font=\scriptsize] at (0.00,0){$\vphantom{n^2}1$};
+\node[draw=c-mute,fill=white,rounded corners=.8mm,line width=.6pt,inner sep=1.3pt,minimum height=4mm,font=\scriptsize] at (3.45,0){$\vphantom{n^2}n$};
+\node[draw=c-mute,fill=white,rounded corners=.8mm,line width=.6pt,inner sep=1.3pt,minimum height=4mm,font=\scriptsize] at (6.90,0){$\vphantom{n^2}n^{2}$};
+\draw[-{Stealth[length=1.6mm]},c-read,line width=1.1pt] (2.73,.62)--(2.73,.23);\node[font=\footnotesize,inner sep=2pt,text=c-read] at (2.73,.84){$n^{\log_{4}3}=n^{0.792}$};
+\draw[-{Stealth[length=1.6mm]},c-now,line width=1.1pt] (3.75,-.62)--(3.75,-.23);\node[font=\footnotesize,draw=c-good,fill=c-goodbg,line width=.9pt,rounded corners=.8mm,inner sep=2pt,text=c-now!85!black] at (3.75,-.84){$f(n)=n\lg n$};
+\end{tikzpicture}\par\vspace{1.2mm}\begin{tabular}{@{}l@{}}$a=3,\enspace b=4,\enspace f(n)=n\lg n$\\[.6mm]$n^{\log_b a}=n^{\log_{4}3}=n^{0.792}$\\[.6mm]$n\lg n=\Omega(n^{0.792+\varepsilon})$,\enspace $0<\varepsilon<\textcolor{c-name}{0.208}$:\enspace\textbf{Case 3}\\[.6mm]Check: $3\cdot\frac n{4}\lg \frac n{4}\le\tfrac{3}{4}\,n\lg n$,\enspace $c=\tfrac{3}{4}<1$ \good{\checkmark}\end{tabular}\par\vspace{1.2mm}\tcbox[enhanced,on line,colback=c-goodbg,colframe=c-good,arc=1mm,boxrule=.7pt,left=1.2mm,right=1.2mm,top=.5mm,bottom=.5mm]{$T(n)=\Theta(n\,\lg n)$}}
+\step{$T(n)=2\,T(n/2)+n^3$\hfill{\normalfont\scriptsize\color{c-mute}Ex 6, Tutorial 5}}{\begin{tikzpicture}[]
+\tikzset{w/.style={font=\footnotesize,align=center,inner sep=1pt}}
+\draw[-{Stealth[length=1.8mm]},c-mute,line width=.8pt] (0,0)--(7.35,0);
+\draw[c-name,line width=2.6pt] (1.73,0)--(5.18,0);
+\node[draw=c-mute,fill=white,rounded corners=.8mm,line width=.6pt,inner sep=1.3pt,minimum height=4mm,font=\scriptsize] at (0.00,0){$\vphantom{n^2}1$};
+\node[draw=c-mute,fill=white,rounded corners=.8mm,line width=.6pt,inner sep=1.3pt,minimum height=4mm,font=\scriptsize] at (1.73,0){$\vphantom{n^2}n$};
+\node[draw=c-mute,fill=white,rounded corners=.8mm,line width=.6pt,inner sep=1.3pt,minimum height=4mm,font=\scriptsize] at (3.45,0){$\vphantom{n^2}n^{2}$};
+\node[draw=c-mute,fill=white,rounded corners=.8mm,line width=.6pt,inner sep=1.3pt,minimum height=4mm,font=\scriptsize] at (5.18,0){$\vphantom{n^2}n^{3}$};
+\node[draw=c-mute,fill=white,rounded corners=.8mm,line width=.6pt,inner sep=1.3pt,minimum height=4mm,font=\scriptsize] at (6.90,0){$\vphantom{n^2}n^{4}$};
+\draw[-{Stealth[length=1.6mm]},c-read,line width=1.1pt] (1.73,.62)--(1.73,.23);\node[font=\footnotesize,inner sep=2pt,text=c-read] at (1.73,.84){$n^{\log_{2}2}=n$};
+\draw[-{Stealth[length=1.6mm]},c-now,line width=1.1pt] (5.18,-.62)--(5.18,-.23);\node[font=\footnotesize,draw=c-good,fill=c-goodbg,line width=.9pt,rounded corners=.8mm,inner sep=2pt,text=c-now!85!black] at (5.18,-.84){$f(n)=n^3$};
+\end{tikzpicture}\par\vspace{1.2mm}\begin{tabular}{@{}l@{}}$a=2,\enspace b=2,\enspace f(n)=n^3$\\[.6mm]$n^{\log_b a}=n^{\log_{2}2}=n$\\[.6mm]$n^3=\Omega(n^{1+\varepsilon})$,\enspace $0<\varepsilon<\textcolor{c-name}{2}$:\enspace\textbf{Case 3}\\[.6mm]Check: $2\cdot\left(\frac n{2}\right)^{3}=\tfrac{1}{4}\,n^3$,\enspace $c=\tfrac{1}{4}<1$ \good{\checkmark}\end{tabular}\par\vspace{1.2mm}\tcbox[enhanced,on line,colback=c-goodbg,colframe=c-good,arc=1mm,boxrule=.7pt,left=1.2mm,right=1.2mm,top=.5mm,bottom=.5mm]{$T(n)=\Theta(n^{3})$}}
+\step{$T(n)=T(9n/10)+n$\hfill{\normalfont\scriptsize\color{c-mute}Ex 7}}{\begin{tikzpicture}[]
+\tikzset{w/.style={font=\footnotesize,align=center,inner sep=1pt}}
+\draw[-{Stealth[length=1.8mm]},c-mute,line width=.8pt] (0,0)--(7.35,0);
+\draw[c-name,line width=2.6pt] (0.00,0)--(3.45,0);
+\node[draw=c-mute,fill=white,rounded corners=.8mm,line width=.6pt,inner sep=1.3pt,minimum height=4mm,font=\scriptsize] at (0.00,0){$\vphantom{n^2}1$};
+\node[draw=c-mute,fill=white,rounded corners=.8mm,line width=.6pt,inner sep=1.3pt,minimum height=4mm,font=\scriptsize] at (3.45,0){$\vphantom{n^2}n$};
+\node[draw=c-mute,fill=white,rounded corners=.8mm,line width=.6pt,inner sep=1.3pt,minimum height=4mm,font=\scriptsize] at (6.90,0){$\vphantom{n^2}n^{2}$};
+\draw[-{Stealth[length=1.6mm]},c-read,line width=1.1pt] (0.00,.62)--(0.00,.23);\node[font=\footnotesize,inner sep=2pt,text=c-read] at (0.65,.84){$n^{\log_{10/9}1}=1$};
+\draw[-{Stealth[length=1.6mm]},c-now,line width=1.1pt] (3.45,-.62)--(3.45,-.23);\node[font=\footnotesize,draw=c-good,fill=c-goodbg,line width=.9pt,rounded corners=.8mm,inner sep=2pt,text=c-now!85!black] at (3.45,-.84){$f(n)=n$};
+\end{tikzpicture}\par\vspace{1.2mm}\begin{tabular}{@{}l@{}}$a=1,\enspace b=\tfrac{10}{9},\enspace f(n)=n$\\[.6mm]$n^{\log_b a}=n^{\log_{10/9}1}=n^0=1$\\[.6mm]$n=\Omega(n^{\varepsilon})$,\enspace $0<\varepsilon<\textcolor{c-name}{1}$:\enspace\textbf{Case 3}\\[.6mm]Check: $\frac{9n}{10}=\tfrac{9}{10}\,n$,\enspace $c=\tfrac{9}{10}<1$ \good{\checkmark}\end{tabular}\par\vspace{1.2mm}\tcbox[enhanced,on line,colback=c-goodbg,colframe=c-good,arc=1mm,boxrule=.7pt,left=1.2mm,right=1.2mm,top=.5mm,bottom=.5mm]{$T(n)=\Theta(n)$}}
+\step{$T(n)=5\,T(n/3)+n^2$\hfill{\normalfont\scriptsize\color{c-mute}Tutorial 5}}{\begin{tikzpicture}[]
+\tikzset{w/.style={font=\footnotesize,align=center,inner sep=1pt}}
+\draw[-{Stealth[length=1.8mm]},c-mute,line width=.8pt] (0,0)--(7.35,0);
+\draw[c-name,line width=2.6pt] (3.37,0)--(4.60,0);
+\node[draw=c-mute,fill=white,rounded corners=.8mm,line width=.6pt,inner sep=1.3pt,minimum height=4mm,font=\scriptsize] at (0.00,0){$\vphantom{n^2}1$};
+\node[draw=c-mute,fill=white,rounded corners=.8mm,line width=.6pt,inner sep=1.3pt,minimum height=4mm,font=\scriptsize] at (2.30,0){$\vphantom{n^2}n$};
+\node[draw=c-mute,fill=white,rounded corners=.8mm,line width=.6pt,inner sep=1.3pt,minimum height=4mm,font=\scriptsize] at (4.60,0){$\vphantom{n^2}n^{2}$};
+\node[draw=c-mute,fill=white,rounded corners=.8mm,line width=.6pt,inner sep=1.3pt,minimum height=4mm,font=\scriptsize] at (6.90,0){$\vphantom{n^2}n^{3}$};
+\draw[-{Stealth[length=1.6mm]},c-read,line width=1.1pt] (3.37,.62)--(3.37,.23);\node[font=\footnotesize,inner sep=2pt,text=c-read] at (3.37,.84){$n^{\log_{3}5}=n^{1.465}$};
+\draw[-{Stealth[length=1.6mm]},c-now,line width=1.1pt] (4.60,-.62)--(4.60,-.23);\node[font=\footnotesize,draw=c-good,fill=c-goodbg,line width=.9pt,rounded corners=.8mm,inner sep=2pt,text=c-now!85!black] at (4.60,-.84){$f(n)=n^2$};
+\end{tikzpicture}\par\vspace{1.2mm}\begin{tabular}{@{}l@{}}$a=5,\enspace b=3,\enspace f(n)=n^2$\\[.6mm]$n^{\log_b a}=n^{\log_{3}5}=n^{1.465}$\\[.6mm]$n^2=\Omega(n^{1.465+\varepsilon})$,\enspace $0<\varepsilon<\textcolor{c-name}{0.535}$:\enspace\textbf{Case 3}\\[.6mm]Check: $5\cdot\left(\frac n{3}\right)^{2}=\tfrac{5}{9}\,n^2$,\enspace $c=\tfrac{5}{9}<1$ \good{\checkmark}\end{tabular}\par\vspace{1.2mm}\tcbox[enhanced,on line,colback=c-goodbg,colframe=c-good,arc=1mm,boxrule=.7pt,left=1.2mm,right=1.2mm,top=.5mm,bottom=.5mm]{$T(n)=\Theta(n^{2})$}}
+\step{$T(n)=8\,T(n/2)+n^4$\hfill{\normalfont\scriptsize\color{c-mute}Tutorial 5}}{\begin{tikzpicture}[]
+\tikzset{w/.style={font=\footnotesize,align=center,inner sep=1pt}}
+\draw[-{Stealth[length=1.8mm]},c-mute,line width=.8pt] (0,0)--(7.35,0);
+\draw[c-name,line width=2.6pt] (4.14,0)--(5.52,0);
+\node[draw=c-mute,fill=white,rounded corners=.8mm,line width=.6pt,inner sep=1.3pt,minimum height=4mm,font=\scriptsize] at (0.00,0){$\vphantom{n^2}1$};
+\node[draw=c-mute,fill=white,rounded corners=.8mm,line width=.6pt,inner sep=1.3pt,minimum height=4mm,font=\scriptsize] at (1.38,0){$\vphantom{n^2}n$};
+\node[draw=c-mute,fill=white,rounded corners=.8mm,line width=.6pt,inner sep=1.3pt,minimum height=4mm,font=\scriptsize] at (2.76,0){$\vphantom{n^2}n^{2}$};
+\node[draw=c-mute,fill=white,rounded corners=.8mm,line width=.6pt,inner sep=1.3pt,minimum height=4mm,font=\scriptsize] at (4.14,0){$\vphantom{n^2}n^{3}$};
+\node[draw=c-mute,fill=white,rounded corners=.8mm,line width=.6pt,inner sep=1.3pt,minimum height=4mm,font=\scriptsize] at (5.52,0){$\vphantom{n^2}n^{4}$};
+\node[draw=c-mute,fill=white,rounded corners=.8mm,line width=.6pt,inner sep=1.3pt,minimum height=4mm,font=\scriptsize] at (6.90,0){$\vphantom{n^2}n^{5}$};
+\draw[-{Stealth[length=1.6mm]},c-read,line width=1.1pt] (4.14,.62)--(4.14,.23);\node[font=\footnotesize,inner sep=2pt,text=c-read] at (4.14,.84){$n^{\log_{2}8}=n^{3}$};
+\draw[-{Stealth[length=1.6mm]},c-now,line width=1.1pt] (5.52,-.62)--(5.52,-.23);\node[font=\footnotesize,draw=c-good,fill=c-goodbg,line width=.9pt,rounded corners=.8mm,inner sep=2pt,text=c-now!85!black] at (5.52,-.84){$f(n)=n^4$};
+\end{tikzpicture}\par\vspace{1.2mm}\begin{tabular}{@{}l@{}}$a=8,\enspace b=2,\enspace f(n)=n^4$\\[.6mm]$n^{\log_b a}=n^{\log_{2}8}=n^{3}$\\[.6mm]$n^4=\Omega(n^{3+\varepsilon})$,\enspace $0<\varepsilon<\textcolor{c-name}{1}$:\enspace\textbf{Case 3}\\[.6mm]Check: $8\cdot\left(\frac n{2}\right)^{4}=\tfrac{1}{2}\,n^4$,\enspace $c=\tfrac{1}{2}<1$ \good{\checkmark}\end{tabular}\par\vspace{1.2mm}\tcbox[enhanced,on line,colback=c-goodbg,colframe=c-good,arc=1mm,boxrule=.7pt,left=1.2mm,right=1.2mm,top=.5mm,bottom=.5mm]{$T(n)=\Theta(n^{4})$}}
+\step{$T(n)=7\,T(n/8)+n\lg n$\hfill{\normalfont\scriptsize\color{c-mute}Tutorial notes 3.6}}{\begin{tikzpicture}[]
+\tikzset{w/.style={font=\footnotesize,align=center,inner sep=1pt}}
+\draw[-{Stealth[length=1.8mm]},c-mute,line width=.8pt] (0,0)--(7.35,0);
+\draw[c-name,line width=2.6pt] (3.23,0)--(3.75,0);
+\node[draw=c-mute,fill=white,rounded corners=.8mm,line width=.6pt,inner sep=1.3pt,minimum height=4mm,font=\scriptsize] at (0.00,0){$\vphantom{n^2}1$};
+\node[draw=c-mute,fill=white,rounded corners=.8mm,line width=.6pt,inner sep=1.3pt,minimum height=4mm,font=\scriptsize] at (3.45,0){$\vphantom{n^2}n$};
+\node[draw=c-mute,fill=white,rounded corners=.8mm,line width=.6pt,inner sep=1.3pt,minimum height=4mm,font=\scriptsize] at (6.90,0){$\vphantom{n^2}n^{2}$};
+\draw[-{Stealth[length=1.6mm]},c-read,line width=1.1pt] (3.23,.62)--(3.23,.23);\node[font=\footnotesize,inner sep=2pt,text=c-read] at (3.23,.84){$n^{\log_{8}7}=n^{0.936}$};
+\draw[-{Stealth[length=1.6mm]},c-now,line width=1.1pt] (3.75,-.62)--(3.75,-.23);\node[font=\footnotesize,draw=c-good,fill=c-goodbg,line width=.9pt,rounded corners=.8mm,inner sep=2pt,text=c-now!85!black] at (3.75,-.84){$f(n)=n\lg n$};
+\end{tikzpicture}\par\vspace{1.2mm}\begin{tabular}{@{}l@{}}$a=7,\enspace b=8,\enspace f(n)=n\lg n$\\[.6mm]$n^{\log_b a}=n^{\log_{8}7}=n^{0.936}$\\[.6mm]$n\lg n=\Omega(n^{0.936+\varepsilon})$,\enspace $0<\varepsilon<\textcolor{c-name}{0.064}$:\enspace\textbf{Case 3}\\[.6mm]Check: $7\cdot\frac n{8}\lg \frac n{8}\le\tfrac{7}{8}\,n\lg n$,\enspace $c=\tfrac{7}{8}<1$ \good{\checkmark}\end{tabular}\par\vspace{1.2mm}\tcbox[enhanced,on line,colback=c-goodbg,colframe=c-good,arc=1mm,boxrule=.7pt,left=1.2mm,right=1.2mm,top=.5mm,bottom=.5mm]{$T(n)=\Theta(n\,\lg n)$}}
+\step{$T(n)=6\,T(n/4)+n^2$\hfill{\normalfont\scriptsize\color{c-mute}Tutorial notes 3.7}}{\begin{tikzpicture}[]
+\tikzset{w/.style={font=\footnotesize,align=center,inner sep=1pt}}
+\draw[-{Stealth[length=1.8mm]},c-mute,line width=.8pt] (0,0)--(7.35,0);
+\draw[c-name,line width=2.6pt] (2.97,0)--(4.60,0);
+\node[draw=c-mute,fill=white,rounded corners=.8mm,line width=.6pt,inner sep=1.3pt,minimum height=4mm,font=\scriptsize] at (0.00,0){$\vphantom{n^2}1$};
+\node[draw=c-mute,fill=white,rounded corners=.8mm,line width=.6pt,inner sep=1.3pt,minimum height=4mm,font=\scriptsize] at (2.30,0){$\vphantom{n^2}n$};
+\node[draw=c-mute,fill=white,rounded corners=.8mm,line width=.6pt,inner sep=1.3pt,minimum height=4mm,font=\scriptsize] at (4.60,0){$\vphantom{n^2}n^{2}$};
+\node[draw=c-mute,fill=white,rounded corners=.8mm,line width=.6pt,inner sep=1.3pt,minimum height=4mm,font=\scriptsize] at (6.90,0){$\vphantom{n^2}n^{3}$};
+\draw[-{Stealth[length=1.6mm]},c-read,line width=1.1pt] (2.97,.62)--(2.97,.23);\node[font=\footnotesize,inner sep=2pt,text=c-read] at (2.97,.84){$n^{\log_{4}6}=n^{1.292}$};
+\draw[-{Stealth[length=1.6mm]},c-now,line width=1.1pt] (4.60,-.62)--(4.60,-.23);\node[font=\footnotesize,draw=c-good,fill=c-goodbg,line width=.9pt,rounded corners=.8mm,inner sep=2pt,text=c-now!85!black] at (4.60,-.84){$f(n)=n^2$};
+\end{tikzpicture}\par\vspace{1.2mm}\begin{tabular}{@{}l@{}}$a=6,\enspace b=4,\enspace f(n)=n^2$\\[.6mm]$n^{\log_b a}=n^{\log_{4}6}=n^{1.292}$\\[.6mm]$n^2=\Omega(n^{1.292+\varepsilon})$,\enspace $0<\varepsilon<\textcolor{c-name}{0.708}$:\enspace\textbf{Case 3}\\[.6mm]Check: $6\cdot\left(\frac n{4}\right)^{2}=\tfrac{3}{8}\,n^2$,\enspace $c=\tfrac{3}{8}<1$ \good{\checkmark}\end{tabular}\par\vspace{1.2mm}\tcbox[enhanced,on line,colback=c-goodbg,colframe=c-good,arc=1mm,boxrule=.7pt,left=1.2mm,right=1.2mm,top=.5mm,bottom=.5mm]{$T(n)=\Theta(n^{2})$}}
+\step{$T(n)=3\,T(n/2)+n^2$\hfill{\normalfont\scriptsize\color{c-mute}Trial Exam 2, Q1 D}}{\begin{tikzpicture}[]
+\tikzset{w/.style={font=\footnotesize,align=center,inner sep=1pt}}
+\draw[-{Stealth[length=1.8mm]},c-mute,line width=.8pt] (0,0)--(7.35,0);
+\draw[c-name,line width=2.6pt] (3.65,0)--(4.60,0);
+\node[draw=c-mute,fill=white,rounded corners=.8mm,line width=.6pt,inner sep=1.3pt,minimum height=4mm,font=\scriptsize] at (0.00,0){$\vphantom{n^2}1$};
+\node[draw=c-mute,fill=white,rounded corners=.8mm,line width=.6pt,inner sep=1.3pt,minimum height=4mm,font=\scriptsize] at (2.30,0){$\vphantom{n^2}n$};
+\node[draw=c-mute,fill=white,rounded corners=.8mm,line width=.6pt,inner sep=1.3pt,minimum height=4mm,font=\scriptsize] at (4.60,0){$\vphantom{n^2}n^{2}$};
+\node[draw=c-mute,fill=white,rounded corners=.8mm,line width=.6pt,inner sep=1.3pt,minimum height=4mm,font=\scriptsize] at (6.90,0){$\vphantom{n^2}n^{3}$};
+\draw[-{Stealth[length=1.6mm]},c-read,line width=1.1pt] (3.65,.62)--(3.65,.23);\node[font=\footnotesize,inner sep=2pt,text=c-read] at (3.65,.84){$n^{\log_{2}3}=n^{1.585}$};
+\draw[-{Stealth[length=1.6mm]},c-now,line width=1.1pt] (4.60,-.62)--(4.60,-.23);\node[font=\footnotesize,draw=c-good,fill=c-goodbg,line width=.9pt,rounded corners=.8mm,inner sep=2pt,text=c-now!85!black] at (4.60,-.84){$f(n)=n^2$};
+\end{tikzpicture}\par\vspace{1.2mm}\begin{tabular}{@{}l@{}}$a=3,\enspace b=2,\enspace f(n)=n^2$\\[.6mm]$n^{\log_b a}=n^{\log_{2}3}=n^{1.585}$\\[.6mm]$n^2=\Omega(n^{1.585+\varepsilon})$,\enspace $0<\varepsilon<\textcolor{c-name}{0.415}$:\enspace\textbf{Case 3}\\[.6mm]Check: $3\cdot\left(\frac n{2}\right)^{2}=\tfrac{3}{4}\,n^2$,\enspace $c=\tfrac{3}{4}<1$ \good{\checkmark}\end{tabular}\par\vspace{1.2mm}\tcbox[enhanced,on line,colback=c-goodbg,colframe=c-good,arc=1mm,boxrule=.7pt,left=1.2mm,right=1.2mm,top=.5mm,bottom=.5mm]{$T(n)=\Theta(n^{2})$}}
+\end{steps}%

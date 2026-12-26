@@ -1,0 +1,28 @@
+\begin{tikzpicture}[]
+\node[gW](nr) at (0.000,1.360){r};
+\node[gN](ns) at (1.700,1.360){s};
+\node[gW](nt) at (3.400,1.360){t};
+\node[gW](nu) at (5.100,1.360){u};
+\node[gW](nv) at (0.000,0.000){v};
+\node[gN](nw) at (1.700,0.000){w};
+\node[gN](nx) at (3.400,0.000){x};
+\node[gN](ny) at (5.100,0.000){y};
+\path (-0.33,-0.68) (5.43,2.04);
+\draw[gfade] (nr) --  (ns);
+\draw[gfade] (nr) --  (nv);
+\draw[gnow] (ns) --  (nw);
+\draw[gfade] (nw) --  (nt);
+\draw[gnow] (nw) --  (nx);
+\draw[gfade] (nt) --  (nx);
+\draw[gfade] (nt) --  (nu);
+\draw[gfade] (nu) --  (ny);
+\draw[gnow] (nx) --  (ny);
+\node[gl,above=1.15mm of nr]{1};
+\node[gl,above=1.15mm of ns]{0};
+\node[gl,above=1.15mm of nt]{2};
+\node[gl,above=1.15mm of nu]{3};
+\node[gl,below=1.15mm of nv]{2};
+\node[gl,below=1.15mm of nw]{1};
+\node[gl,below=1.15mm of nx]{2};
+\node[gl,below=1.15mm of ny]{3};
+\end{tikzpicture}%

@@ -1,0 +1,16 @@
+\begin{tikzpicture}[]
+\node[gW](nP) at (0.000,1.610){P};
+\node[gW](nQ) at (1.725,2.530){Q};
+\node[gW](nR) at (2.990,1.380){R};
+\node[gW](nS) at (1.495,0.000){S};
+\node[gW](nT) at (-0.460,0.000){T};
+\path (-0.80,-0.34) rectangle (3.79,2.88);
+\draw[ge] (nP) -- node[gw,pos=0.5]{1} (nQ);
+\draw[ge] (nP) -- node[gw,pos=0.5]{2} (nT);
+\draw[ge] (nT) -- node[gw,pos=0.5]{4} (nS);
+\draw[ge] (nP) -- node[gw,pos=0.5]{5} (nR);
+\draw[ge] (nQ) -- node[gw,pos=0.5]{7} (nR);
+\draw[ge,overlay] (nQ) to[out=10,in=-5,looseness=2.9] node[gw,pos=0.5]{9} (nS);
+\draw[ge] (nR) -- node[gw,pos=0.5]{11} (nS);
+\draw[ge] (nP) -- node[gw,pos=0.5]{20} (nS);
+\end{tikzpicture}%

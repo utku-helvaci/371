@@ -1,0 +1,19 @@
+\begin{tikzpicture}[]
+\node[gW](nr) at (0.000,1.480){r};
+\node[gW](ns) at (1.850,1.480){s};
+\node[gW](nt) at (3.700,1.480){t};
+\node[gW](nu) at (5.550,1.480){u};
+\node[gW](nv) at (0.000,0.000){v};
+\node[gW](nw) at (1.850,0.000){w};
+\node[gW](nx) at (3.700,0.000){x};
+\node[gW](ny) at (5.550,0.000){y};
+\draw[ge] (nr) --  (ns);
+\draw[ge] (nr) --  (nv);
+\draw[ge] (ns) --  (nw);
+\draw[ge] (nw) --  (nt);
+\draw[ge] (nw) --  (nx);
+\draw[ge] (nt) --  (nx);
+\draw[ge] (nt) --  (nu);
+\draw[ge] (nu) --  (ny);
+\draw[ge] (nx) --  (ny);
+\end{tikzpicture}%

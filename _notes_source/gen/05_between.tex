@@ -1,0 +1,10 @@
+\begin{tikzpicture}[]
+\tikzset{w/.style={font=\footnotesize,align=center,inner sep=1pt}}
+\draw[-{Stealth[length=1.8mm]},c-mute,line width=.8pt] (0,0)--(9.0,0);
+\fill[c-readbg!80] (.3,-.16) rectangle (4.9,.16);\fill[pattern=north east lines,pattern color=c-bad!60] (4.9,-.16) rectangle (6.4,.16);
+\draw[-{Stealth[length=1.8mm]},c-mute,line width=.8pt] (0,0)--(9.0,0);
+\node[w] at (2.6,.42){Case 1: $n^{0.9},\;n^{0.99},\;n^{0.999},\ldots$};
+\node[draw=c-mute,fill=white,rounded corners=.8mm,line width=.6pt,inner sep=1.3pt,minimum height=4mm,font=\scriptsize] at (6.6,0){$n$};
+\draw[-{Stealth[length=1.6mm]},c-read,line width=1.1pt] (6.6,.62)--(6.6,.23);\node[w,text=c-read] at (6.8,.84){$n^{\log_2 2}=n$};
+\draw[-{Stealth[length=1.6mm]},c-now,line width=1.1pt] (5.75,-.62)--(5.75,-.2);\node[w,text=c-now!85!black] at (5.75,-.84){$n/\lg n$};
+\end{tikzpicture}%

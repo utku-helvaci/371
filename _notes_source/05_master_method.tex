@@ -1,0 +1,156 @@
+\documentclass[11pt]{article}
+\usepackage{cmpe371}
+\begin{document}
+\maketopic{05}{Master Method}{Read three things. Compare two powers. Done.}
+  {board photo on recurrences, Lecture 4 Part IV (slides 14--19), exercise deck ``Master Method'' (Ex 1--12), Tutorial 5, tutorial notes 3.6--3.7, Trial Exams 1 and 2}
+
+\section{What do we solve?}
+A recursive algorithm cuts a big problem into smaller ones and calls itself. Its running time $T(n)$ is
+
+\vspace{3mm}
+{\centering\Large $T(n)\;=\;\squig[.75cm][-14mm][3.4cm]{a}{number of subproblems}\;\cdot\;T\Bigl(\squig[.75cm][0mm][2.6cm]{\dfrac nb}{size of each subproblem}\Bigr)\;+\;\squig[.75cm][16mm][4.4cm]{f(n)}{cost outside the calls: divide and combine}$\par}
+\vspace{12mm}
+
+\textbf{Example.} $T(n)=4\,T(n/2)+n$:\enspace 4 calls ($a=4$), each on half of the data ($b=2$), and $n$ other steps.
+
+\begin{keybox}
+$\lg n=\log_2 n$.\quad $\log_b a$ asks: \textbf{$b$ to which power gives $a$?}\enspace $\log_2 4=2$ because $2^2=4$.\enspace $\log_3 9=2$.\enspace $\log_4 2=\frac12$.\enspace $\log_b 1=0$.
+\end{keybox}
+
+\section{The idea: root against leaves}
+Draw all the calls as a tree. Add up the cost of each level.
+\cfig{05_tree}
+\textbf{One question only: who costs more, the \now{root} or the \rd{leaves}?} Look at $n=8$ (one leaf costs 1):
+
+\fig{05_three}
+
+\section{The method}
+\begin{methodbox}
+\begin{enumerate}[label=\textcolor{c-good}{\textbf{\arabic*.}}]
+\item Write $a$, $b$, $f(n)$. Check: $a\ge 1$ and $b>1$ are \textbf{constants}, $f(n)$ is \textbf{positive}.
+\item Compute the leaves: \rd{$n^{\log_b a}$}.
+\item Compare \now{$f(n)$} with it. Take the case from the table.
+\item Only in Case 3: check that the levels really shrink (\textbf{regularity condition}).
+\end{enumerate}
+\end{methodbox}
+
+\begin{formulabox}[The three cases]
+\renewcommand{\arraystretch}{1.55}
+\begin{tabularx}{\linewidth}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{\hspace{6mm}}X@{}}
+\textbf{Case} & \textbf{$f(n)$ against the leaves} & \textbf{written} & \textbf{answer $T(n)$}\\\midrule
+\textbf{1} & smaller, by a power & $f(n)=O(n^{\log_b a-\varepsilon})$ & $\Theta(n^{\log_b a})$\\
+\textbf{2} & the same (maybe times $\lg^k n$, $k\ge0$) & $f(n)=\Theta(n^{\log_b a}\lg^k n)$ & $\Theta(n^{\log_b a}\lg^{k+1} n)$\\
+\textbf{3} & bigger, by a power & $f(n)=\Omega(n^{\log_b a+\varepsilon})$ & $\Theta(f(n))$\\[-1mm]
+ & \quad and regular & $a\,f(\frac nb)\le c\,f(n)$ with $c<1$ & \\
+\end{tabularx}
+\end{formulabox}
+\cfig{05_zones}
+\textcolor{c-name}{$\boldsymbol\varepsilon$} (epsilon) is the \textbf{gap} between the two powers. There must be a gap in Cases 1 and 3. In the \bad{red} strips the method gives no answer. \src{The exercise deck calls the cases a, b, c.}
+
+\textbf{Regularity condition (Case 3).} $a\,f(\frac nb)$ is simply level 1 of the tree. It must be smaller than level 0. Example $4\,T(n/2)+n^3$:
+\cfig{05_regular}
+\begin{keybox}
+\textbf{Shortcut:} for $f(n)=n^p$ the number is $c=\dfrac{a}{b^p}$.\quad Here $\dfrac{4}{2^3}=\dfrac12$.
+\end{keybox}
+
+\Needspace{13cm}
+\section{Solved problems}
+\problem[11cm]{The three examples of the slides}{Lecture 4 Part IV, slides 18--19}
+\fig{05_slides}
+
+\problem[7.6cm]{Case 1: the leaves win}{exercise deck, Tutorial 5, Trial Exams 1 and 2}
+\fig{05_case1}
+\src{Tutorial 5 prints $n^{0.451}$. The correct value is $\log_2\frac43=0.415$.}
+
+\problem[7.6cm]{Case 2: a tie}{exercise deck, Tutorial 5}
+$f(n)=1$ is $n^0$. And $T(2n/3)$ means $n/b$ with $b=\frac32$.
+
+\fig{05_case2}
+
+\problem[7.6cm]{Case 3: $f(n)$ wins}{exercise deck, Tutorial 5, tutorial notes, Trial Exam 2}
+$n\lg n$ is a little more than $n$, so its arrow stands a little to the right of $n$.
+
+\fig{05_case3}
+
+\problem[12cm]{A tie with an extra $\lg n$}{exercise deck, Ex 5}
+\noindent\begin{minipage}[c]{.5\linewidth}\fig{05_ex5_card}\end{minipage}\hfill
+\begin{minipage}[c]{.46\linewidth}
+$n\lg n$ is more than $n$, but not by a \textbf{power} $n^{\varepsilon}$. So it is \bad{not} Case 3.
+
+It is $n$ times $\lg^1 n$: Case 2 with $k=1$. The answer gets \textbf{one more} $\lg n$.
+
+\src{The exercise deck says ``cannot be applied''. It uses only the basic Case 2 with $k=0$. Lecture 4, slide 16 has the version with $k$.}
+\end{minipage}
+
+\textbf{Why one more $\lg n$?} There are $\lg n$ levels. Each bar is the cost of one level:
+\cfig{05_stairs}
+
+\problem[13cm]{From code to the answer}{Trial Exam 2, Question 2}
+Write the recurrence of \textsf{August(n)} and solve it.
+\begin{code}
+\cl{0}{\kw{AUGUST}$(n)$}{}
+\cl{1}{\kw{if} $n=1$ \kw{then return} 1}{}
+\cl{1}{$temp\leftarrow$ \rd{August$(n/2)$} $+$ \rd{August$(n/2)$}}{2 calls}
+\cl{1}{$temp\leftarrow$ \rd{August$(n/2)$} $+$ \rd{August$(n/2)$}}{2 more calls, together $a=4$. Size $n/2$, so $b=2$}
+\cl{1}{\kw{for} $i=1$ \kw{to} \now{$n\lg n$} \kw{do}}{\now{$n\lg n$ times}}
+\cl{2}{\kw{for} $j=1$ \kw{to} \now{$n$} \kw{do}}{\now{$n$ times each}}
+\cl{3}{$temp\leftarrow temp+i\cdot j$}{\now{together $n\lg n\cdot n=n^2\lg n$ times: this is $f(n)$}}
+\cl{1}{\kw{return} $temp$}{}
+\end{code}
+{\centering\large $T(n)=\rd{4}\,T(n/\rd{2})+\now{$n^2\lg n$}$\par}
+\result{\fig{05_aug_line}\par\vspace{1mm}{\small $f(n)=\Theta(n^2\lg^1 n)$:\enspace\textbf{Case 2}, $k=1$, one more $\lg n$}}{\fig{05_aug_result}}
+
+\problem[13cm]{A square root inside}{tutorial notes 3.6 and 3.7, Trial Exam 2 Q1 A}
+$T(\sqrt n)$ is not $T(n/b)$. But look at the \textbf{exponent}: every square root cuts it in half.
+\cfig{05_chain}
+So count with the exponent $m$ instead of $n$. Write $S(m)$ for $T(2^m)$. At the end put $m=\lg n$ back.
+
+\fig{05_root}
+\src{$\lg n^2=2\lg n=2m$\quad and\quad $\lg\sqrt n=\frac12\lg n=\frac m2$.}
+
+\problem[12cm]{Here the method does not work}{exercise deck Ex 9--12, Tutorial 5}
+\fig{05_no}
+
+\textbf{And the hidden one:} $T(n)=2\,T(n/2)+n/\lg n$ \src{Ex 12}
+\cfig{05_between}
+$n/\lg n$ is smaller than $n$, but bigger than $n^{0.9}$, $n^{0.99}$, $n^{0.999}$, \ldots\ There is no gap $\varepsilon$: \bad{not Case 1}. And it is not equal to $n$ (or $n$ times $\lg^k n$ with $k\ge0$): \bad{not Case 2}. \src{Adding up the levels gives $\Theta(n\lg\lg n)$.}
+
+\problem[13cm]{From the tree to the answer}{Tutorial 5, exam question}
+Given is this tree. (a) Which recurrence is it? (b) How many levels? (c) Solve it \textbf{without} the master method.
+\cfig{05_tree_t5}
+\textbf{(a)} Two children, each of size $n/2$, the root costs $n^3$:\enspace $T(n)=2\,T(n/2)+n^3$.
+
+\textbf{(b)} The size is $n/2^i$ on level $i$. It is 1 when $2^i=n$:\enspace $i=\lg n$.
+
+\textbf{(c)} Add the levels. Each one is $\frac14$ of the one above:
+
+{\centering $T(n)=\displaystyle\sum_{i=0}^{\lg n}n^3\Bigl(\frac14\Bigr)^i=n^3\cdot\frac{1-(\frac14)^{\lg n+1}}{1-\frac14}=\frac43\,n^3-\frac13\,n$\enspace\answer{$T(n)=\Theta(n^3)$}\par}
+\checked{$n=2$:\enspace $T(2)=2\,T(1)+2^3=2+8=10$\enspace and\enspace $\frac43\cdot8-\frac13\cdot2=10$.\enspace Master method: Case 3, $c=\frac2{2^3}=\frac14$.}
+
+\Needspace{17cm}
+\section{Train yourself}
+Cover the right side with your hand. Say the case, then look.
+
+{\centering\fig{05_table}\par}
+
+\Needspace{8cm}
+\begin{trapbox}[Typical mistakes in the exam]
+\begin{itemize}
+\item It is $\log_b a$, not $\log_a b$. For $9\,T(n/3)$: $3^2=9$, so $n^2$.
+\item $T(9n/10)$ means $b=\frac{10}9$, not $\frac9{10}$.
+\item Case 3 without the regularity check loses points.
+\item $n\lg n$ against $n$: no gap $n^{\varepsilon}$, so not Case 3. It is Case 2 with $k=1$.
+\item Check $a\ge1$, $b>1$, $f(n)>0$ \textbf{first}. Sometimes the answer is ``cannot be applied''.
+\end{itemize}
+\end{trapbox}
+
+\begin{sumbox}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\textbf{Compare} & \now{$f(n)$} with \rd{$n^{\log_b a}$} (root with leaves)\\
+\textbf{Case 1} & leaves bigger by a power:\quad $T(n)=\Theta(n^{\log_b a})$\\
+\textbf{Case 2} & same, times $\lg^k n$:\quad $T(n)=\Theta(n^{\log_b a}\lg^{k+1}n)$\\
+\textbf{Case 3} & $f(n)$ bigger by a power, and $a\,f(\frac nb)\le c\,f(n)$ with $c<1$:\quad $T(n)=\Theta(f(n))$\\
+\textbf{$\sqrt n$ inside} & $m=\lg n$, solve $S(m)$, put $m=\lg n$ back\\
+\end{tabularx}
+\end{sumbox}
+\end{document}

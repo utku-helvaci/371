@@ -1,0 +1,40 @@
+\begin{steps}{3}
+\step{Pass $i=1$: smallest of 7, 3, 2, 5}{\begin{tikzpicture}[]
+\path (-.4,-1.45) rectangle (2.56,.85);
+\node[draw=c-read,fill=c-readbg,line width=.7pt,font=\bfseries\small,minimum width=6.4mm,minimum height=6mm,inner sep=0pt] at (0.00,0.00){7};
+\node[draw=c-read,fill=c-readbg,line width=.7pt,font=\bfseries\small,minimum width=6.4mm,minimum height=6mm,inner sep=0pt] at (0.72,0.00){3};
+\node[draw=c-now,fill=c-nowbg,line width=1.4pt,font=\bfseries\small,minimum width=6.4mm,minimum height=6mm,inner sep=0pt] at (1.44,0.00){2};
+\node[draw=c-read,fill=c-readbg,line width=.7pt,font=\bfseries\small,minimum width=6.4mm,minimum height=6mm,inner sep=0pt] at (2.16,0.00){5};
+\draw[{Stealth[length=1.6mm]}-{Stealth[length=1.6mm]},c-now,line width=1.1pt] (0.00,0.34) to[bend left=38] (1.44,0.34);
+\node[draw=c-good,fill=c-goodbg,line width=1pt,font=\bfseries\small,minimum width=6.4mm,minimum height=6mm,inner sep=0pt] at (0.00,-1.10){2};
+\node[draw=c-mute,fill=white,line width=.7pt,font=\bfseries\small,minimum width=6.4mm,minimum height=6mm,inner sep=0pt] at (0.72,-1.10){3};
+\node[draw=c-mute,fill=white,line width=.7pt,font=\bfseries\small,minimum width=6.4mm,minimum height=6mm,inner sep=0pt] at (1.44,-1.10){7};
+\node[draw=c-mute,fill=white,line width=.7pt,font=\bfseries\small,minimum width=6.4mm,minimum height=6mm,inner sep=0pt] at (2.16,-1.10){5};
+\draw[-{Stealth[length=1.5mm]},c-mute,line width=.8pt] (1.08,-.4)--(1.08,-.74);
+\end{tikzpicture}\capt{Smallest: \now{2}. Swap 7 and 2.\\3 comparisons}}
+\step{Pass $i=2$: smallest of 3, 7, 5}{\begin{tikzpicture}[]
+\path (-.4,-1.45) rectangle (2.56,.85);
+\node[draw=c-good,fill=c-goodbg,line width=1pt,font=\bfseries\small,minimum width=6.4mm,minimum height=6mm,inner sep=0pt] at (0.00,0.00){2};
+\node[draw=c-now,fill=c-nowbg,line width=1.4pt,font=\bfseries\small,minimum width=6.4mm,minimum height=6mm,inner sep=0pt] at (0.72,0.00){3};
+\node[draw=c-read,fill=c-readbg,line width=.7pt,font=\bfseries\small,minimum width=6.4mm,minimum height=6mm,inner sep=0pt] at (1.44,0.00){7};
+\node[draw=c-read,fill=c-readbg,line width=.7pt,font=\bfseries\small,minimum width=6.4mm,minimum height=6mm,inner sep=0pt] at (2.16,0.00){5};
+\node[draw=c-good,fill=c-goodbg,line width=1pt,font=\bfseries\small,minimum width=6.4mm,minimum height=6mm,inner sep=0pt] at (0.00,-1.10){2};
+\node[draw=c-good,fill=c-goodbg,line width=1pt,font=\bfseries\small,minimum width=6.4mm,minimum height=6mm,inner sep=0pt] at (0.72,-1.10){3};
+\node[draw=c-mute,fill=white,line width=.7pt,font=\bfseries\small,minimum width=6.4mm,minimum height=6mm,inner sep=0pt] at (1.44,-1.10){7};
+\node[draw=c-mute,fill=white,line width=.7pt,font=\bfseries\small,minimum width=6.4mm,minimum height=6mm,inner sep=0pt] at (2.16,-1.10){5};
+\draw[-{Stealth[length=1.5mm]},c-mute,line width=.8pt] (1.08,-.4)--(1.08,-.74);
+\end{tikzpicture}\capt{Smallest: \now{3}. 3 is already in its place.\\2 comparisons}}
+\step{Pass $i=3$: smallest of 7, 5}{\begin{tikzpicture}[]
+\path (-.4,-1.45) rectangle (2.56,.85);
+\node[draw=c-good,fill=c-goodbg,line width=1pt,font=\bfseries\small,minimum width=6.4mm,minimum height=6mm,inner sep=0pt] at (0.00,0.00){2};
+\node[draw=c-good,fill=c-goodbg,line width=1pt,font=\bfseries\small,minimum width=6.4mm,minimum height=6mm,inner sep=0pt] at (0.72,0.00){3};
+\node[draw=c-read,fill=c-readbg,line width=.7pt,font=\bfseries\small,minimum width=6.4mm,minimum height=6mm,inner sep=0pt] at (1.44,0.00){7};
+\node[draw=c-now,fill=c-nowbg,line width=1.4pt,font=\bfseries\small,minimum width=6.4mm,minimum height=6mm,inner sep=0pt] at (2.16,0.00){5};
+\draw[{Stealth[length=1.6mm]}-{Stealth[length=1.6mm]},c-now,line width=1.1pt] (1.44,0.34) to[bend left=38] (2.16,0.34);
+\node[draw=c-good,fill=c-goodbg,line width=1pt,font=\bfseries\small,minimum width=6.4mm,minimum height=6mm,inner sep=0pt] at (0.00,-1.10){2};
+\node[draw=c-good,fill=c-goodbg,line width=1pt,font=\bfseries\small,minimum width=6.4mm,minimum height=6mm,inner sep=0pt] at (0.72,-1.10){3};
+\node[draw=c-good,fill=c-goodbg,line width=1pt,font=\bfseries\small,minimum width=6.4mm,minimum height=6mm,inner sep=0pt] at (1.44,-1.10){5};
+\node[draw=c-mute,fill=white,line width=.7pt,font=\bfseries\small,minimum width=6.4mm,minimum height=6mm,inner sep=0pt] at (2.16,-1.10){7};
+\draw[-{Stealth[length=1.5mm]},c-mute,line width=.8pt] (1.08,-.4)--(1.08,-.74);
+\end{tikzpicture}\capt{Smallest: \now{5}. Swap 7 and 5.\\1 comparison}}
+\end{steps}%

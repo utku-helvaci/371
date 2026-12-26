@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12 · Greedy algorithms – CMPE371 notes</title>
+<meta name="description" content="CMPE371 Analysis of Algorithms study notes. Greedy algorithms: Activity selection and fractional knapsack, step by step, and why greedy can be wrong.">
+<meta property="og:title" content="12 · Greedy algorithms – CMPE371 notes">
+<meta property="og:description" content="CMPE371 Analysis of Algorithms study notes. Greedy algorithms: Activity selection and fractional knapsack, step by step, and why greedy can be wrong.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314365d'/%3E%3Cg stroke='%23ffffff' stroke-width='4'%3E%3Cpath d='M32 17 17 45M32 17 47 45' stroke='%237ddc9a'/%3E%3C/g%3E%3Ccircle cx='32' cy='17' r='8' fill='%23f59a2f'/%3E%3Ccircle cx='17' cy='46' r='8' fill='white'/%3E%3Ccircle cx='47' cy='46' r='8' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="back" href="../index.html">‹ All topics</a>
+  <span class="title">12 · Greedy algorithms</span>
+  <a class="btn" href="#contents">Contents</a>
+  <a class="btn" href="../12_Greedy/12_Greedy_Lecture_Notes.pdf" download>PDF</a>
+</div></header>
+<div class="intro">
+  <h1>12 · Greedy algorithms</h1>
+  <p>11 pages. On a phone, turn it sideways or pinch to zoom.</p>
+</div>
+<nav class="toc" id="contents" aria-label="Contents">
+  <h2>Contents</h2>
+  <ul>
+    <li class="sec"><a href="#part-1"><span class="n">The idea, and the danger</span><span class="p">1</span></a></li>
+    <li class="sec"><a href="#part-2"><span class="n">Activity selection</span><span class="p">1</span></a></li>
+    <li class="prob"><a href="#problem-12-1"><span class="n">12.1 Ten activities, every step</span><span class="p">2</span></a></li>
+    <li class="prob"><a href="#problem-12-2"><span class="n">12.2 Seven activities</span><span class="p">4</span></a></li>
+    <li class="prob"><a href="#problem-12-3"><span class="n">12.3 Eleven activities</span><span class="p">5</span></a></li>
+    <li class="prob"><a href="#problem-12-4"><span class="n">12.4 Trial Exam 5, Question 1</span><span class="p">6</span></a></li>
+    <li class="sec"><a href="#part-3"><span class="n">Fractional knapsack</span><span class="p">7</span></a></li>
+    <li class="prob"><a href="#problem-12-5"><span class="n">12.5 Three items</span><span class="p">8</span></a></li>
+    <li class="prob"><a href="#problem-12-6"><span class="n">12.6 Five items</span><span class="p">9</span></a></li>
+    <li class="prob"><a href="#problem-12-7"><span class="n">12.7 Trial Exam 5, Question 2</span><span class="p">10</span></a></li>
+    <li class="sec"><a href="#part-4"><span class="n">The same rule fails for 0/1</span><span class="p">10</span></a></li>
+  </ul>
+  <ul class="legend">
+    <li><span class="sw now"></span>now</li>
+    <li><span class="sw old"></span>older value we read</li>
+    <li><span class="sw good"></span>taken, answer</li>
+    <li><span class="sw bad"></span>rejected</li>
+  </ul>
+</nav>
+<main class="pages">
+  <div class="pg" id="p1"><div class="im"><img src="img/12-greedy/p01.webp" width="1401" height="1762" alt="Page 1 of 11: The idea, and the danger; Activity selection" decoding="async"><span class="t" id="part-1" style="top:16.79%"></span><span class="t" id="part-2" style="top:67.42%"></span></div><span class="no" aria-hidden="true">1</span></div>
+  <div class="pg" id="p2"><div class="im"><img src="img/12-greedy/p02.webp" width="1401" height="1827" alt="Page 2 of 11: 12.1 Ten activities, every step" loading="lazy" decoding="async"><span class="t" id="problem-12-1" style="top:49.54%"></span></div><span class="no" aria-hidden="true">2</span></div>
+  <div class="pg" id="p3"><div class="im"><img src="img/12-greedy/p03.webp" width="1401" height="1596" alt="Page 3 of 11" loading="lazy" decoding="async"></div><span class="no" aria-hidden="true">3</span></div>
+  <div class="pg" id="p4"><div class="im"><img src="img/12-greedy/p04.webp" width="1401" height="1661" alt="Page 4 of 11: 12.2 Seven activities" loading="lazy" decoding="async"><span class="t" id="problem-12-2" style="top:0.66%"></span></div><span class="no" aria-hidden="true">4</span></div>
+  <div class="pg" id="p5"><div class="im"><img src="img/12-greedy/p05.webp" width="1401" height="1702" alt="Page 5 of 11: 12.3 Eleven activities" loading="lazy" decoding="async"><span class="t" id="problem-12-3" style="top:0.64%"></span></div><span class="no" aria-hidden="true">5</span></div>
+  <div class="pg" id="p6"><div class="im"><img src="img/12-greedy/p06.webp" width="1401" height="1632" alt="Page 6 of 11: 12.4 Trial Exam 5, Question 1" loading="lazy" decoding="async"><span class="t" id="problem-12-4" style="top:45.94%"></span></div><span class="no" aria-hidden="true">6</span></div>
+  <div class="pg" id="p7"><div class="im"><img src="img/12-greedy/p07.webp" width="1401" height="1857" alt="Page 7 of 11: Fractional knapsack" loading="lazy" decoding="async"><span class="t" id="part-3" style="top:74.96%"></span></div><span class="no" aria-hidden="true">7</span></div>
+  <div class="pg" id="p8"><div class="im"><img src="img/12-greedy/p08.webp" width="1401" height="1444" alt="Page 8 of 11: 12.5 Three items" loading="lazy" decoding="async"><span class="t" id="problem-12-5" style="top:19.17%"></span></div><span class="no" aria-hidden="true">8</span></div>
+  <div class="pg" id="p9"><div class="im"><img src="img/12-greedy/p09.webp" width="1401" height="1295" alt="Page 9 of 11: 12.6 Five items" loading="lazy" decoding="async"><span class="t" id="problem-12-6" style="top:0.85%"></span></div><span class="no" aria-hidden="true">9</span></div>
+  <div class="pg" id="p10"><div class="im"><img src="img/12-greedy/p10.webp" width="1401" height="1691" alt="Page 10 of 11: 12.7 Trial Exam 5, Question 2; The same rule fails for 0/1" loading="lazy" decoding="async"><span class="t" id="problem-12-7" style="top:0.65%"></span><span class="t" id="part-4" style="top:77.17%"></span></div><span class="no" aria-hidden="true">10</span></div>
+  <div class="pg" id="p11"><div class="im"><img src="img/12-greedy/p11.webp" width="1401" height="622" alt="Page 11 of 11" loading="lazy" decoding="async"></div><span class="no" aria-hidden="true">11</span></div>
+</main>
+<nav class="pn" aria-label="Other topics">
+  <a href="11-rod-cutting.html"><small>‹ Previous</small>11 · Rod cutting</a>
+  <a href="../index.html"><small>Back to</small>All topics</a>
+  <a class="next" href="13-graphs-and-bfs.html"><small>Next ›</small>13 · Graphs and breadth-first search (BFS)</a>
+</nav>
+</body>
+</html>

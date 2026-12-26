@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>14 · Depth-first search (DFS) – CMPE371 notes</title>
+<meta name="description" content="CMPE371 Analysis of Algorithms study notes. Depth-first search (DFS): The graph, the stack and the start/finish times drawn at every step.">
+<meta property="og:title" content="14 · Depth-first search (DFS) – CMPE371 notes">
+<meta property="og:description" content="CMPE371 Analysis of Algorithms study notes. Depth-first search (DFS): The graph, the stack and the start/finish times drawn at every step.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314365d'/%3E%3Cg stroke='%23ffffff' stroke-width='4'%3E%3Cpath d='M32 17 17 45M32 17 47 45' stroke='%237ddc9a'/%3E%3C/g%3E%3Ccircle cx='32' cy='17' r='8' fill='%23f59a2f'/%3E%3Ccircle cx='17' cy='46' r='8' fill='white'/%3E%3Ccircle cx='47' cy='46' r='8' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="back" href="../index.html">‹ All topics</a>
+  <span class="title">14 · Depth-first search (DFS)</span>
+  <a class="btn" href="#contents">Contents</a>
+  <a class="btn" href="../14_DFS/14_DFS_Lecture_Notes.pdf" download>PDF</a>
+</div></header>
+<div class="intro">
+  <h1>14 · Depth-first search (DFS)</h1>
+  <p>15 pages. On a phone, turn it sideways or pinch to zoom.</p>
+</div>
+<nav class="toc" id="contents" aria-label="Contents">
+  <h2>Contents</h2>
+  <ul>
+    <li class="sec"><a href="#part-1"><span class="n">The idea</span><span class="p">1</span></a></li>
+    <li class="sec"><a href="#part-2"><span class="n">Words and symbols</span><span class="p">1</span></a></li>
+    <li class="sec"><a href="#part-3"><span class="n">The method</span><span class="p">2</span></a></li>
+    <li class="prob"><a href="#problem-14-1"><span class="n">14.1 Eight vertices, no arrows</span><span class="p">2</span></a></li>
+    <li class="prob"><a href="#problem-14-2"><span class="n">14.2 Ten vertices with arrows: two trees</span><span class="p">5</span></a></li>
+    <li class="prob"><a href="#problem-14-3"><span class="n">14.3 The graph of Lecture 7 Part III</span><span class="p">7</span></a></li>
+    <li class="prob"><a href="#problem-14-4"><span class="n">14.4 Trial Exam 5, Question 4</span><span class="p">9</span></a></li>
+    <li class="prob"><a href="#problem-14-5"><span class="n">14.5 Slide example with a loop, clock starts at 1</span><span class="p">11</span></a></li>
+    <li class="prob"><a href="#problem-14-6"><span class="n">14.6 Exercise of the slides</span><span class="p">12</span></a></li>
+    <li class="sec"><a href="#part-4"><span class="n">What does DFS cost?</span><span class="p">14</span></a></li>
+  </ul>
+  <ul class="legend">
+    <li><span class="sw now"></span>now</li>
+    <li><span class="sw old"></span>older value we read</li>
+    <li><span class="sw good"></span>taken, answer</li>
+    <li><span class="sw bad"></span>rejected</li>
+    <li><span class="sw w"></span>not found yet</li>
+    <li><span class="sw g"></span>found, still open</li>
+    <li><span class="sw b"></span>finished</li>
+  </ul>
+</nav>
+<main class="pages">
+  <div class="pg" id="p1"><div class="im"><img src="img/14-dfs/p01.webp" width="1401" height="1474" alt="Page 1 of 15: The idea; Words and symbols" decoding="async"><span class="t" id="part-1" style="top:20.50%"></span><span class="t" id="part-2" style="top:100.00%"></span></div><span class="no" aria-hidden="true">1</span></div>
+  <div class="pg" id="p2"><div class="im"><img src="img/14-dfs/p02.webp" width="1401" height="1846" alt="Page 2 of 15: The method; 14.1 Eight vertices, no arrows" loading="lazy" decoding="async"><span class="t" id="part-3" style="top:25.08%"></span><span class="t" id="problem-14-1" style="top:72.99%"></span></div><span class="no" aria-hidden="true">2</span></div>
+  <div class="pg" id="p3"><div class="im"><img src="img/14-dfs/p03.webp" width="1401" height="1556" alt="Page 3 of 15" loading="lazy" decoding="async"></div><span class="no" aria-hidden="true">3</span></div>
+  <div class="pg" id="p4"><div class="im"><img src="img/14-dfs/p04.webp" width="1401" height="1588" alt="Page 4 of 15" loading="lazy" decoding="async"></div><span class="no" aria-hidden="true">4</span></div>
+  <div class="pg" id="p5"><div class="im"><img src="img/14-dfs/p05.webp" width="1401" height="1645" alt="Page 5 of 15: 14.2 Ten vertices with arrows: two trees" loading="lazy" decoding="async"><span class="t" id="problem-14-2" style="top:19.44%"></span></div><span class="no" aria-hidden="true">5</span></div>
+  <div class="pg" id="p6"><div class="im"><img src="img/14-dfs/p06.webp" width="1401" height="1520" alt="Page 6 of 15" loading="lazy" decoding="async"></div><span class="no" aria-hidden="true">6</span></div>
+  <div class="pg" id="p7"><div class="im"><img src="img/14-dfs/p07.webp" width="1401" height="1887" alt="Page 7 of 15: 14.3 The graph of Lecture 7 Part III" loading="lazy" decoding="async"><span class="t" id="problem-14-3" style="top:53.05%"></span></div><span class="no" aria-hidden="true">7</span></div>
+  <div class="pg" id="p8"><div class="im"><img src="img/14-dfs/p08.webp" width="1401" height="1878" alt="Page 8 of 15" loading="lazy" decoding="async"></div><span class="no" aria-hidden="true">8</span></div>
+  <div class="pg" id="p9"><div class="im"><img src="img/14-dfs/p09.webp" width="1401" height="1543" alt="Page 9 of 15: 14.4 Trial Exam 5, Question 4" loading="lazy" decoding="async"><span class="t" id="problem-14-4" style="top:49.62%"></span></div><span class="no" aria-hidden="true">9</span></div>
+  <div class="pg" id="p10"><div class="im"><img src="img/14-dfs/p10.webp" width="1401" height="1759" alt="Page 10 of 15" loading="lazy" decoding="async"></div><span class="no" aria-hidden="true">10</span></div>
+  <div class="pg" id="p11"><div class="im"><img src="img/14-dfs/p11.webp" width="1401" height="1597" alt="Page 11 of 15: 14.5 Slide example with a loop, clock starts at 1" loading="lazy" decoding="async"><span class="t" id="problem-14-5" style="top:19.91%"></span></div><span class="no" aria-hidden="true">11</span></div>
+  <div class="pg" id="p12"><div class="im"><img src="img/14-dfs/p12.webp" width="1401" height="1811" alt="Page 12 of 15: 14.6 Exercise of the slides" loading="lazy" decoding="async"><span class="t" id="problem-14-6" style="top:72.70%"></span></div><span class="no" aria-hidden="true">12</span></div>
+  <div class="pg" id="p13"><div class="im"><img src="img/14-dfs/p13.webp" width="1401" height="1621" alt="Page 13 of 15" loading="lazy" decoding="async"></div><span class="no" aria-hidden="true">13</span></div>
+  <div class="pg" id="p14"><div class="im"><img src="img/14-dfs/p14.webp" width="1401" height="1805" alt="Page 14 of 15: What does DFS cost?" loading="lazy" decoding="async"><span class="t" id="part-4" style="top:74.72%"></span></div><span class="no" aria-hidden="true">14</span></div>
+  <div class="pg" id="p15"><div class="im"><img src="img/14-dfs/p15.webp" width="1401" height="1021" alt="Page 15 of 15" loading="lazy" decoding="async"></div><span class="no" aria-hidden="true">15</span></div>
+</main>
+<nav class="pn" aria-label="Other topics">
+  <a href="13-graphs-and-bfs.html"><small>‹ Previous</small>13 · Graphs and breadth-first search (BFS)</a>
+  <a href="../index.html"><small>Back to</small>All topics</a>
+  <a class="next" href="15-minimum-spanning-trees.html"><small>Next ›</small>15 · Minimum spanning trees</a>
+</nav>
+</body>
+</html>

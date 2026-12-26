@@ -1,0 +1,10 @@
+\begin{tikzpicture}[]
+\tikzset{w/.style={font=\footnotesize,align=center,inner sep=1pt}}
+\node[gW](a) at (0,0){A};\node[gW](b) at (1.9,0){B};\draw[ge](a)--(b);\node[w,text=c-name](v) at (-.1,.95){vertex (node)};\draw[-{Stealth[length=1.5mm]},c-name](v)--(a);\node[w,text=c-name](e) at (1.75,.95){edge (link)};\draw[-{Stealth[length=1.5mm]},c-name](e)--(1.05,.08);
+\node[w] at (.95,-.75){\textbf{undirected}\\both ways};
+\node[gW](c) at (4,0){A};\node[gW](d) at (5.9,0){B};\draw[gd](c)--(d);\node[w] at (4.95,-.75){\textbf{directed}\\only from A to B};
+\node[gW](p) at (7.9,-.15){A};\node[gW](q) at (9.4,-.15){B};\node[gW](r) at (8.65,.95){C};\draw[gdnow](p)--(q);\draw[gdnow](q)--(r);\draw[gdnow](r)--(p);
+\node[w] at (8.65,-.85){\textbf{cycle}\\the way comes back};
+\node[gW](x) at (11.4,0){A};\node[gW](y) at (12.8,0){B};\node[gW](z) at (14.2,0){C};\draw[gdnow](x)--(y);\draw[gdnow](y)--(z);
+\node[w] at (12.8,-.75){\textbf{path} of length 2\\length = number of edges};
+\end{tikzpicture}%

@@ -1,0 +1,8 @@
+\begin{tikzpicture}[]
+\draw[draw=c-good,fill=c-goodbg!50,line width=1pt] (0,0) ellipse (1.35 and 1.05);\draw[draw=c-mute,fill=c-soft,line width=1pt] (4.6,0) ellipse (1.35 and 1.05);
+\node[gT,minimum size=4mm](a) at (-.5,.45){};\node[gT,minimum size=4mm](b) at (.55,.25){};\node[gT,minimum size=4mm](c) at (-.1,-.45){};\draw[gtree](a)--(b)--(c);
+\node[gW,minimum size=4mm](d) at (4.1,.5){};\node[gW,minimum size=4mm](e) at (5.1,.1){};\node[gW,minimum size=4mm](f) at (4.2,-.5){};
+\draw[gcut](b)to[bend left=12]node[gw,pos=.62]{8}(d);\draw[gnow](b)--node[gw,pos=.62,text=c-now]{3}(f);\draw[gcut](c)to[bend right=14]node[gw,pos=.62]{6}(f);
+\draw[c-now,dashed,line width=1pt](2.3,1.25)--(2.3,-1.25) node[below,font=\footnotesize]{the cut};
+\node[font=\footnotesize\bfseries,text=c-good] at (0,1.35){in the tree};\node[font=\footnotesize\bfseries,text=c-mute] at (4.6,1.35){not in the tree};
+\end{tikzpicture}%
