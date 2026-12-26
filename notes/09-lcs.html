@@ -20,7 +20,7 @@
 </div></header>
 <div class="intro">
   <h1>9 · Longest common subsequence</h1>
-  <p>6 pages. On a phone, turn it sideways or pinch to zoom.</p>
+  <p>27 pages. On a phone, turn it sideways or pinch to zoom.</p>
 </div>
 <nav class="toc" id="contents" aria-label="Contents">
   <h2>Contents</h2>
@@ -29,10 +29,10 @@
     <li class="sec"><a href="#part-2"><span class="n">The idea: look at the last two letters</span><span class="p">1</span></a></li>
     <li class="prob"><a href="#problem-9-1"><span class="n">9.1 Every box, one by one</span><span class="p">2</span></a></li>
     <li class="prob"><a href="#problem-9-2"><span class="n">9.2 The class example</span><span class="p">3</span></a></li>
-    <li class="prob"><a href="#problem-9-3"><span class="n">9.3 DNA example</span><span class="p">4</span></a></li>
-    <li class="prob"><a href="#problem-9-4"><span class="n">9.4 Two different answers</span><span class="p">4</span></a></li>
-    <li class="prob"><a href="#problem-9-5"><span class="n">9.5 Trial Exam 4, Question 2</span><span class="p">5</span></a></li>
-    <li class="prob"><a href="#problem-9-6"><span class="n">9.6 First example of the slides</span><span class="p">5</span></a></li>
+    <li class="prob"><a href="#problem-9-3"><span class="n">9.3 DNA example</span><span class="p">11</span></a></li>
+    <li class="prob"><a href="#problem-9-4"><span class="n">9.4 Two different answers</span><span class="p">16</span></a></li>
+    <li class="prob"><a href="#problem-9-5"><span class="n">9.5 Trial Exam 4, Question 2</span><span class="p">20</span></a></li>
+    <li class="prob"><a href="#problem-9-6"><span class="n">9.6 First example of the slides</span><span class="p">24</span></a></li>
   </ul>
   <ul class="legend">
     <li><span class="sw now"></span>now</li>
@@ -42,12 +42,33 @@
   </ul>
 </nav>
 <main class="pages">
-  <div class="pg" id="p1"><div class="im"><img src="img/09-lcs/p01.webp" width="1401" height="1811" alt="Page 1 of 6: What is a subsequence?; The idea: look at the last two letters" decoding="async"><span class="t" id="part-1" style="top:15.33%"></span><span class="t" id="part-2" style="top:52.51%"></span></div><span class="no" aria-hidden="true">1</span></div>
-  <div class="pg" id="p2"><div class="im"><img src="img/09-lcs/p02.webp" width="1401" height="1708" alt="Page 2 of 6: 9.1 Every box, one by one" loading="lazy" decoding="async"><span class="t" id="problem-9-1" style="top:36.08%"></span></div><span class="no" aria-hidden="true">2</span></div>
-  <div class="pg" id="p3"><div class="im"><img src="img/09-lcs/p03.webp" width="1401" height="1702" alt="Page 3 of 6: 9.2 The class example" loading="lazy" decoding="async"><span class="t" id="problem-9-2" style="top:45.69%"></span></div><span class="no" aria-hidden="true">3</span></div>
-  <div class="pg" id="p4"><div class="im"><img src="img/09-lcs/p04.webp" width="1401" height="1482" alt="Page 4 of 6: 9.3 DNA example; 9.4 Two different answers" loading="lazy" decoding="async"><span class="t" id="problem-9-3" style="top:0.74%"></span><span class="t" id="problem-9-4" style="top:49.00%"></span></div><span class="no" aria-hidden="true">4</span></div>
-  <div class="pg" id="p5"><div class="im"><img src="img/09-lcs/p05.webp" width="1401" height="1393" alt="Page 5 of 6: 9.5 Trial Exam 4, Question 2; 9.6 First example of the slides" loading="lazy" decoding="async"><span class="t" id="problem-9-5" style="top:0.79%"></span><span class="t" id="problem-9-6" style="top:53.67%"></span></div><span class="no" aria-hidden="true">5</span></div>
-  <div class="pg" id="p6"><div class="im"><img src="img/09-lcs/p06.webp" width="1401" height="622" alt="Page 6 of 6" loading="lazy" decoding="async"></div><span class="no" aria-hidden="true">6</span></div>
+  <div class="pg" id="p1"><div class="im"><img src="img/09-lcs/p01.webp" width="1401" height="1811" alt="Page 1 of 27: What is a subsequence?; The idea: look at the last two letters" decoding="async"><span class="t" id="part-1" style="top:15.33%"></span><span class="t" id="part-2" style="top:52.51%"></span></div><span class="no" aria-hidden="true">1</span></div>
+  <div class="pg" id="p2"><div class="im"><img src="img/09-lcs/p02.webp" width="1401" height="1721" alt="Page 2 of 27: 9.1 Every box, one by one" loading="lazy" decoding="async"><span class="t" id="problem-9-1" style="top:35.80%"></span></div><span class="no" aria-hidden="true">2</span></div>
+  <div class="pg" id="p3"><div class="im"><img src="img/09-lcs/p03.webp" width="1401" height="1881" alt="Page 3 of 27: 9.2 The class example" loading="lazy" decoding="async"><span class="t" id="problem-9-2" style="top:41.57%"></span></div><span class="no" aria-hidden="true">3</span></div>
+  <div class="pg" id="p4"><div class="im"><img src="img/09-lcs/p04.webp" width="1401" height="1783" alt="Page 4 of 27" loading="lazy" decoding="async"></div><span class="no" aria-hidden="true">4</span></div>
+  <div class="pg" id="p5"><div class="im"><img src="img/09-lcs/p05.webp" width="1401" height="1824" alt="Page 5 of 27" loading="lazy" decoding="async"></div><span class="no" aria-hidden="true">5</span></div>
+  <div class="pg" id="p6"><div class="im"><img src="img/09-lcs/p06.webp" width="1401" height="1783" alt="Page 6 of 27" loading="lazy" decoding="async"></div><span class="no" aria-hidden="true">6</span></div>
+  <div class="pg" id="p7"><div class="im"><img src="img/09-lcs/p07.webp" width="1401" height="1783" alt="Page 7 of 27" loading="lazy" decoding="async"></div><span class="no" aria-hidden="true">7</span></div>
+  <div class="pg" id="p8"><div class="im"><img src="img/09-lcs/p08.webp" width="1401" height="1824" alt="Page 8 of 27" loading="lazy" decoding="async"></div><span class="no" aria-hidden="true">8</span></div>
+  <div class="pg" id="p9"><div class="im"><img src="img/09-lcs/p09.webp" width="1401" height="1786" alt="Page 9 of 27" loading="lazy" decoding="async"></div><span class="no" aria-hidden="true">9</span></div>
+  <div class="pg" id="p10"><div class="im"><img src="img/09-lcs/p10.webp" width="1401" height="1265" alt="Page 10 of 27" loading="lazy" decoding="async"></div><span class="no" aria-hidden="true">10</span></div>
+  <div class="pg" id="p11"><div class="im"><img src="img/09-lcs/p11.webp" width="1401" height="1556" alt="Page 11 of 27: 9.3 DNA example" loading="lazy" decoding="async"><span class="t" id="problem-9-3" style="top:0.71%"></span></div><span class="no" aria-hidden="true">11</span></div>
+  <div class="pg" id="p12"><div class="im"><img src="img/09-lcs/p12.webp" width="1401" height="1873" alt="Page 12 of 27" loading="lazy" decoding="async"></div><span class="no" aria-hidden="true">12</span></div>
+  <div class="pg" id="p13"><div class="im"><img src="img/09-lcs/p13.webp" width="1401" height="1873" alt="Page 13 of 27" loading="lazy" decoding="async"></div><span class="no" aria-hidden="true">13</span></div>
+  <div class="pg" id="p14"><div class="im"><img src="img/09-lcs/p14.webp" width="1401" height="1873" alt="Page 14 of 27" loading="lazy" decoding="async"></div><span class="no" aria-hidden="true">14</span></div>
+  <div class="pg" id="p15"><div class="im"><img src="img/09-lcs/p15.webp" width="1401" height="1876" alt="Page 15 of 27" loading="lazy" decoding="async"></div><span class="no" aria-hidden="true">15</span></div>
+  <div class="pg" id="p16"><div class="im"><img src="img/09-lcs/p16.webp" width="1401" height="1699" alt="Page 16 of 27: 9.4 Two different answers" loading="lazy" decoding="async"><span class="t" id="problem-9-4" style="top:64.54%"></span></div><span class="no" aria-hidden="true">16</span></div>
+  <div class="pg" id="p17"><div class="im"><img src="img/09-lcs/p17.webp" width="1401" height="1716" alt="Page 17 of 27" loading="lazy" decoding="async"></div><span class="no" aria-hidden="true">17</span></div>
+  <div class="pg" id="p18"><div class="im"><img src="img/09-lcs/p18.webp" width="1401" height="1716" alt="Page 18 of 27" loading="lazy" decoding="async"></div><span class="no" aria-hidden="true">18</span></div>
+  <div class="pg" id="p19"><div class="im"><img src="img/09-lcs/p19.webp" width="1401" height="1718" alt="Page 19 of 27" loading="lazy" decoding="async"></div><span class="no" aria-hidden="true">19</span></div>
+  <div class="pg" id="p20"><div class="im"><img src="img/09-lcs/p20.webp" width="1401" height="1640" alt="Page 20 of 27: 9.5 Trial Exam 4, Question 2" loading="lazy" decoding="async"><span class="t" id="problem-9-5" style="top:64.29%"></span></div><span class="no" aria-hidden="true">20</span></div>
+  <div class="pg" id="p21"><div class="im"><img src="img/09-lcs/p21.webp" width="1401" height="1634" alt="Page 21 of 27" loading="lazy" decoding="async"></div><span class="no" aria-hidden="true">21</span></div>
+  <div class="pg" id="p22"><div class="im"><img src="img/09-lcs/p22.webp" width="1401" height="1634" alt="Page 22 of 27" loading="lazy" decoding="async"></div><span class="no" aria-hidden="true">22</span></div>
+  <div class="pg" id="p23"><div class="im"><img src="img/09-lcs/p23.webp" width="1401" height="1634" alt="Page 23 of 27" loading="lazy" decoding="async"></div><span class="no" aria-hidden="true">23</span></div>
+  <div class="pg" id="p24"><div class="im"><img src="img/09-lcs/p24.webp" width="1401" height="1675" alt="Page 24 of 27: 9.6 First example of the slides" loading="lazy" decoding="async"><span class="t" id="problem-9-6" style="top:63.23%"></span></div><span class="no" aria-hidden="true">24</span></div>
+  <div class="pg" id="p25"><div class="im"><img src="img/09-lcs/p25.webp" width="1401" height="1854" alt="Page 25 of 27" loading="lazy" decoding="async"></div><span class="no" aria-hidden="true">25</span></div>
+  <div class="pg" id="p26"><div class="im"><img src="img/09-lcs/p26.webp" width="1401" height="1474" alt="Page 26 of 27" loading="lazy" decoding="async"></div><span class="no" aria-hidden="true">26</span></div>
+  <div class="pg" id="p27"><div class="im"><img src="img/09-lcs/p27.webp" width="1401" height="622" alt="Page 27 of 27" loading="lazy" decoding="async"></div><span class="no" aria-hidden="true">27</span></div>
 </main>
 <nav class="pn" aria-label="Other topics">
   <a href="08-matrix-chain.html"><small>‹ Previous</small>8 · Matrix-chain multiplication</a>

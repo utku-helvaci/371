@@ -2,7 +2,7 @@
 \usepackage{cmpe371}
 \begin{document}
 \maketopic{11}{Rod Cutting}{Cut a rod into pieces, so that the pieces bring the most money.}
-  {notebook of 26 December, Exercises L5 (questions 13 and 14), Trial Exam 4}
+  {notebook of 7 and 26 December, Exercises L5 (questions 13 and 14), Trial Exam 4}
 
 \section{The idea}
 A rod of length $L$. A shop pays a price for each piece length. Which cuts are best?
@@ -63,6 +63,8 @@ Prices: length 1 = 2, length 2 = 3, length 3 = 7, length 4 = 8, length 5 = 10.
 \problem[12cm]{Length 10}{notebook, 26 December}
 Prices: 2, 6, 5, 7, 12, 13, 16, 15, 20, 21 for the lengths 1 to 10.
 
+\fig{11_b_steps}
+
 \textbf{All sums in one table.} Column $j$ = rod length. Row $i$ = first piece. Green = the biggest in the column.
 \result{\fig{11_b_table}\par\vspace{3mm}\fig{11_b_vec}\par\vspace{2mm}\fig{11_b_cut}}{\fig{11_b_best}}
 \begin{keybox}
@@ -76,8 +78,16 @@ $L=6$. Prices 1, 2, 3, 5, 6, 6. Find a, b, c, d. Which pieces are best?
 a and c belong to length 4. b and d belong to length 6. You only need these two columns (red frames):
 \result{\fig{11_x_table}\par\vspace{3mm}\fig{11_x_vec}\par\vspace{2mm}\fig{11_x_cut}}{a = 5,\enspace b = 7,\enspace c = 4,\enspace d = 1;\quad pieces 1, 1, 4}
 
+\Needspace{5cm}
+\textbf{All lengths, step by step.} The question needs only two of them. To practise, here is every length:
+
+\fig{11_x_steps}
+
 \problem[12cm]{Trial Exam 4, Question 4}{}
 $L=6$. Prices 5, 7, 8, 11, 13, 16.
+
+\fig{11_t_steps}
+
 \result{\fig{11_t_table}\par\vspace{3mm}\fig{11_t_vec}\par\vspace{2mm}\fig{11_t_cut}}{\fig{11_t_best}}
 Length 1 is very expensive here, so we cut everything into ones.
 
@@ -100,4 +110,18 @@ Length 1 is very expensive here, so we cut everything into ones.
 \textbf{Time, memory} & $\Theta(L^2)$,\quad $\Theta(L)$\\
 \end{tabularx}
 \end{sumbox}
+
+\Needspace{16cm}
+\section{Looking back: when does dynamic programming work?}
+The five problems of the topics 7--11 have one thing in common. \textbf{Their small problems stand in a line, from small to big.} Each new answer uses the old ones.
+\cfig{11_lines}
+
+\textbf{The travelling salesman (topic 6) has no such line.} Three cities. $d_{12}$ = the way from 1 to 2.
+
+\fig{11_tsp}
+
+\begin{keybox}
+No old tour is a part of a new tour, so the old lengths do not help. What now? Topic 12: \textbf{greedy} algorithms. They are fast, but the answer is not always the best one.
+\end{keybox}
+\src{From the notebook, 7 December. There is a DP for the travelling salesman that works with groups of cities, but it needs about $n^2\cdot 2^n$ steps: still very slow.}
 \end{document}

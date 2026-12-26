@@ -2,7 +2,7 @@
 \usepackage{cmpe371}
 \begin{document}
 \maketopic{10}{The 0/1 Knapsack}{Fill the bag with the most valuable items. Take an item completely, or not at all.}
-  {notebook of 26 December, board photos of 8 December, Lecture 5 Part III (slides 33--50), Exercises L5, Trial Exam 4}
+  {notebook of 14 and 26 December, board photos of 8 December, Lecture 5 Part III (slides 33--50), Exercises L5, Trial Exam 4}
 
 \section{The idea}
 A bag with room for size 8. Four items. The number in a box is the \textbf{value}, the width is the \rd{size}.
@@ -75,20 +75,27 @@ Room 12. All sizes are 4 or 8, so gcd = 4 and we need only the rows 0, 4, 8, 12.
 \result{\fig{10_b_table}\par\vspace{2mm}\fig{10_b_bag}}{\fig{10_b_best}}
 \checked{\fig{10_b_check}}
 
-\problem[13cm]{Five items, rows in steps of 10}{board, 8 December}
+\problem[13cm]{Exam question: five items, rows in steps of 10}{board, 8 December; notebook, 14 December}
 Room 70.
 \cfig{10_c_items}
+\fig{10_c_steps}
+
 \result{\fig{10_c_table}\par\vspace{2mm}\fig{10_c_bag}}{\fig{10_c_best}}
 \checked{\fig{10_c_check}}
 
 \problem[11cm]{Slide example 1}{Lecture 5 Part III, slides 40--47}
 Room 5. Sizes 2, 3, 4, 5. Values 3, 4, 5, 6.
+
+\fig{10_s1_steps}
+
 \result{\fig{10_s1_table}\par\vspace{2mm}\fig{10_s1_bag}}{\fig{10_s1_best}}
 \checked{\fig{10_s1_check}}
 
 \problem[13cm]{Slide example 2}{Lecture 5 Part III, slides 48--50}
 Room 25. gcd = 5.
 \cfig{10_s2_items}
+\fig{10_s2_steps}
+
 \result{\fig{10_s2_table}\par\vspace{2mm}\fig{10_s2_bag}}{\fig{10_s2_best}}
 \checked{\fig{10_s2_check}}
 
@@ -111,13 +118,20 @@ Use the formula only for these six boxes (first number = leave, second = take):
 \result{\fig{10_x_table}}{a--f = 50, 55, 55, 60, 60, 60;\quad \fig{10_x_best}}
 \checked{\fig{10_x_check}}
 
+\Needspace{8cm}
+\textbf{The whole table, column by column.} The question needs only six boxes. To practise, here is every column:
+
+\fig{10_x_steps}
+
 \problem[13cm]{Eight items}{Exercises L5, Ex 2}
 Room 50. gcd = 5.
 \cfig{10_x2_items}
+\fig{10_x2_steps}
+
 \result{\fig{10_x2_table}\par\vspace{2mm}\fig{10_x2_bag}}{\fig{10_x2_best}}
 \checked{\fig{10_x2_check}}
 
-\problem[12cm]{Trial Exam 4, Question 3, every step}{}
+\problem[12cm]{Trial Exam 4, Question 3}{}
 Room 80. Sizes 20, 10, 40, 40, 30, 20. Values 100, 200, 50, 150, 300, 250. gcd = 10.
 
 \fig{10_t_steps}
