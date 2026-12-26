@@ -1,0 +1,25 @@
+\begin{tikzpicture}[]
+\node[gW](na) at (0.000,0.968){a};
+\node[gW](nb) at (1.129,1.935){b};
+\node[gW](nc) at (2.903,1.935){c};
+\node[gW](nd) at (4.676,1.935){d};
+\node[gW](ne) at (5.805,0.968){e};
+\node[gW](nf) at (4.676,0.000){f};
+\node[gW](ng) at (2.903,0.000){g};
+\node[gW](nh) at (1.129,0.000){h};
+\node[gN](ni) at (2.177,0.968){i};
+\draw[ge] (nh) -- node[gw,pos=0.5]{1} (ng);
+\draw[ge] (ng) -- node[gw,pos=0.5]{2} (nf);
+\draw[ge] (nc) -- node[gw,pos=0.5,anchor=south east]{2} (ni);
+\draw[ge] (na) -- node[gw,pos=0.5,anchor=north west]{4} (nb);
+\draw[ge] (nc) -- node[gw,pos=0.5]{4} (nf);
+\draw[ge] (ni) -- node[gw,pos=0.5,anchor=north east]{6} (ng);
+\draw[ge] (nc) -- node[gw,pos=0.5]{7} (nd);
+\draw[ge] (ni) -- node[gw,pos=0.5,anchor=south east]{7} (nh);
+\draw[ge] (nb) -- node[gw,pos=0.5]{8} (nc);
+\draw[ge] (na) -- node[gw,pos=0.5,anchor=south west]{8} (nh);
+\draw[ge] (nd) -- node[gw,pos=0.5,anchor=north east]{9} (ne);
+\draw[ge] (ne) -- node[gw,pos=0.5,anchor=north west]{10} (nf);
+\draw[ge] (nb) -- node[gw,pos=0.5]{11} (nh);
+\draw[ge] (nd) -- node[gw,pos=0.5]{14} (nf);
+\end{tikzpicture}%

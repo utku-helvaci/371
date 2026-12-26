@@ -1,0 +1,443 @@
+\begin{steps}{3}
+\step{Time 1: shirt starts}{\begin{tikzpicture}[]
+\node[gW,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nunderwear) at (0.000,3.600){underwear\\[-.6mm]{\normalfont\scriptsize \strut}};
+\node[gW,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nsocks) at (1.950,3.600){socks\\[-.6mm]{\normalfont\scriptsize \strut}};
+\node[gW,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nwatch) at (3.800,3.600){watch\\[-.6mm]{\normalfont\scriptsize \strut}};
+\node[gW,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](npants) at (0.000,2.400){pants\\[-.6mm]{\normalfont\scriptsize \strut}};
+\node[gW,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nshoes) at (1.950,2.400){shoes\\[-.6mm]{\normalfont\scriptsize \strut}};
+\node[gG,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nshirt) at (3.800,2.400){shirt\\[-.6mm]{\normalfont\scriptsize 1/\strut}};
+\node[gW,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nbelt) at (1.100,1.200){belt\\[-.6mm]{\normalfont\scriptsize \strut}};
+\node[gW,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](ntie) at (3.800,1.200){tie\\[-.6mm]{\normalfont\scriptsize \strut}};
+\node[gW,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](njacket) at (2.450,0.000){jacket\\[-.6mm]{\normalfont\scriptsize \strut}};
+\draw[gd] (nunderwear) -- (npants);
+\draw[gd] (nunderwear) -- (nshoes);
+\draw[gd] (nsocks) -- (nshoes);
+\draw[gd] (npants) -- (nshoes);
+\draw[gd] (npants) -- (nbelt);
+\draw[gd] (nshirt) -- (nbelt);
+\draw[gd] (nshirt) -- (ntie);
+\draw[gd] (nbelt) -- (njacket);
+\draw[gd] (ntie) -- (njacket);
+\node[draw=c-now,line width=1.4pt,rounded corners=1.2mm,fit=(nshirt),inner sep=.7mm] {};
+\end{tikzpicture}\par\vspace{.6mm}\begin{tikzpicture}[baseline=-0.6mm]
+\node[anchor=east,font=\footnotesize\bfseries,text=c-mute] at (-.08,0){Stack};
+\node[draw=c-now,line width=1.1pt,fill=c-nowbg,font=\scriptsize\bfseries,minimum width=8.8mm,minimum height=4mm,inner sep=0pt] at (0.463,0){shirt};
+\end{tikzpicture}\capt{Start at shirt.}\capt{\muted{\textbf{List}\enspace\textit{empty}}}}
+\step{Time 2: tie starts}{\begin{tikzpicture}[]
+\node[gW,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nunderwear) at (0.000,3.600){underwear\\[-.6mm]{\normalfont\scriptsize \strut}};
+\node[gW,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nsocks) at (1.950,3.600){socks\\[-.6mm]{\normalfont\scriptsize \strut}};
+\node[gW,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nwatch) at (3.800,3.600){watch\\[-.6mm]{\normalfont\scriptsize \strut}};
+\node[gW,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](npants) at (0.000,2.400){pants\\[-.6mm]{\normalfont\scriptsize \strut}};
+\node[gW,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nshoes) at (1.950,2.400){shoes\\[-.6mm]{\normalfont\scriptsize \strut}};
+\node[gG,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nshirt) at (3.800,2.400){shirt\\[-.6mm]{\normalfont\scriptsize 1/\strut}};
+\node[gW,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nbelt) at (1.100,1.200){belt\\[-.6mm]{\normalfont\scriptsize \strut}};
+\node[gG,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](ntie) at (3.800,1.200){tie\\[-.6mm]{\normalfont\scriptsize 2/\strut}};
+\node[gW,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](njacket) at (2.450,0.000){jacket\\[-.6mm]{\normalfont\scriptsize \strut}};
+\draw[gd] (nunderwear) -- (npants);
+\draw[gd] (nunderwear) -- (nshoes);
+\draw[gd] (nsocks) -- (nshoes);
+\draw[gd] (npants) -- (nshoes);
+\draw[gd] (npants) -- (nbelt);
+\draw[gd] (nshirt) -- (nbelt);
+\draw[gdnow] (nshirt) -- (ntie);
+\draw[gd] (nbelt) -- (njacket);
+\draw[gd] (ntie) -- (njacket);
+\node[draw=c-now,line width=1.4pt,rounded corners=1.2mm,fit=(ntie),inner sep=.7mm] {};
+\end{tikzpicture}\par\vspace{.6mm}\begin{tikzpicture}[baseline=-0.6mm]
+\node[anchor=east,font=\footnotesize\bfseries,text=c-mute] at (-.08,0){Stack};
+\node[draw=c-mute,fill=c-gray!55,font=\scriptsize\bfseries,minimum width=8.8mm,minimum height=4mm,inner sep=0pt] at (0.463,0){shirt};
+\node[draw=c-now,line width=1.1pt,fill=c-nowbg,font=\scriptsize\bfseries,minimum width=5.9mm,minimum height=4mm,inner sep=0pt] at (1.243,0){tie};
+\end{tikzpicture}\capt{shirt $\rightarrow$ tie: white, go in.}\capt{\muted{\textbf{List}\enspace\textit{empty}}}}
+\step{Time 3: jacket starts}{\begin{tikzpicture}[]
+\node[gW,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nunderwear) at (0.000,3.600){underwear\\[-.6mm]{\normalfont\scriptsize \strut}};
+\node[gW,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nsocks) at (1.950,3.600){socks\\[-.6mm]{\normalfont\scriptsize \strut}};
+\node[gW,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nwatch) at (3.800,3.600){watch\\[-.6mm]{\normalfont\scriptsize \strut}};
+\node[gW,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](npants) at (0.000,2.400){pants\\[-.6mm]{\normalfont\scriptsize \strut}};
+\node[gW,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nshoes) at (1.950,2.400){shoes\\[-.6mm]{\normalfont\scriptsize \strut}};
+\node[gG,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nshirt) at (3.800,2.400){shirt\\[-.6mm]{\normalfont\scriptsize 1/\strut}};
+\node[gW,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nbelt) at (1.100,1.200){belt\\[-.6mm]{\normalfont\scriptsize \strut}};
+\node[gG,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](ntie) at (3.800,1.200){tie\\[-.6mm]{\normalfont\scriptsize 2/\strut}};
+\node[gG,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](njacket) at (2.450,0.000){jacket\\[-.6mm]{\normalfont\scriptsize 3/\strut}};
+\draw[gd] (nunderwear) -- (npants);
+\draw[gd] (nunderwear) -- (nshoes);
+\draw[gd] (nsocks) -- (nshoes);
+\draw[gd] (npants) -- (nshoes);
+\draw[gd] (npants) -- (nbelt);
+\draw[gd] (nshirt) -- (nbelt);
+\draw[gdtree] (nshirt) -- (ntie);
+\draw[gd] (nbelt) -- (njacket);
+\draw[gdnow] (ntie) -- (njacket);
+\node[draw=c-now,line width=1.4pt,rounded corners=1.2mm,fit=(njacket),inner sep=.7mm] {};
+\end{tikzpicture}\par\vspace{.6mm}\begin{tikzpicture}[baseline=-0.6mm]
+\node[anchor=east,font=\footnotesize\bfseries,text=c-mute] at (-.08,0){Stack};
+\node[draw=c-mute,fill=c-gray!55,font=\scriptsize\bfseries,minimum width=8.8mm,minimum height=4mm,inner sep=0pt] at (0.463,0){shirt};
+\node[draw=c-mute,fill=c-gray!55,font=\scriptsize\bfseries,minimum width=5.9mm,minimum height=4mm,inner sep=0pt] at (1.243,0){tie};
+\node[draw=c-now,line width=1.1pt,fill=c-nowbg,font=\scriptsize\bfseries,minimum width=10.3mm,minimum height=4mm,inner sep=0pt] at (2.095,0){jacket};
+\end{tikzpicture}\capt{tie $\rightarrow$ jacket: white, go in.}\capt{\muted{\textbf{List}\enspace\textit{empty}}}}
+\step{Time 4: jacket ends}{\begin{tikzpicture}[]
+\node[gW,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nunderwear) at (0.000,3.600){underwear\\[-.6mm]{\normalfont\scriptsize \strut}};
+\node[gW,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nsocks) at (1.950,3.600){socks\\[-.6mm]{\normalfont\scriptsize \strut}};
+\node[gW,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nwatch) at (3.800,3.600){watch\\[-.6mm]{\normalfont\scriptsize \strut}};
+\node[gW,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](npants) at (0.000,2.400){pants\\[-.6mm]{\normalfont\scriptsize \strut}};
+\node[gW,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nshoes) at (1.950,2.400){shoes\\[-.6mm]{\normalfont\scriptsize \strut}};
+\node[gG,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nshirt) at (3.800,2.400){shirt\\[-.6mm]{\normalfont\scriptsize 1/\strut}};
+\node[gW,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nbelt) at (1.100,1.200){belt\\[-.6mm]{\normalfont\scriptsize \strut}};
+\node[gG,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](ntie) at (3.800,1.200){tie\\[-.6mm]{\normalfont\scriptsize 2/\strut}};
+\node[gB,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](njacket) at (2.450,0.000){jacket\\[-.6mm]{\normalfont\scriptsize 3/4\strut}};
+\draw[gd] (nunderwear) -- (npants);
+\draw[gd] (nunderwear) -- (nshoes);
+\draw[gd] (nsocks) -- (nshoes);
+\draw[gd] (npants) -- (nshoes);
+\draw[gd] (npants) -- (nbelt);
+\draw[gd] (nshirt) -- (nbelt);
+\draw[gdtree] (nshirt) -- (ntie);
+\draw[gd] (nbelt) -- (njacket);
+\draw[gdtree] (ntie) -- (njacket);
+\node[draw=c-now,line width=1.4pt,rounded corners=1.2mm,fit=(njacket),inner sep=.7mm] {};
+\end{tikzpicture}\par\vspace{.6mm}\begin{tikzpicture}[baseline=-0.6mm]
+\node[anchor=east,font=\footnotesize\bfseries,text=c-mute] at (-.08,0){Stack};
+\node[draw=c-mute,fill=c-gray!55,font=\scriptsize\bfseries,minimum width=8.8mm,minimum height=4mm,inner sep=0pt] at (0.463,0){shirt};
+\node[draw=c-now,line width=1.1pt,fill=c-nowbg,font=\scriptsize\bfseries,minimum width=5.9mm,minimum height=4mm,inner sep=0pt] at (1.243,0){tie};
+\end{tikzpicture}\capt{\now{jacket} goes to the front of the list.}\capt{\muted{\textbf{List}}\enspace \now{jacket}}}
+\step{Time 5: tie ends}{\begin{tikzpicture}[]
+\node[gW,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nunderwear) at (0.000,3.600){underwear\\[-.6mm]{\normalfont\scriptsize \strut}};
+\node[gW,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nsocks) at (1.950,3.600){socks\\[-.6mm]{\normalfont\scriptsize \strut}};
+\node[gW,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nwatch) at (3.800,3.600){watch\\[-.6mm]{\normalfont\scriptsize \strut}};
+\node[gW,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](npants) at (0.000,2.400){pants\\[-.6mm]{\normalfont\scriptsize \strut}};
+\node[gW,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nshoes) at (1.950,2.400){shoes\\[-.6mm]{\normalfont\scriptsize \strut}};
+\node[gG,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nshirt) at (3.800,2.400){shirt\\[-.6mm]{\normalfont\scriptsize 1/\strut}};
+\node[gW,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nbelt) at (1.100,1.200){belt\\[-.6mm]{\normalfont\scriptsize \strut}};
+\node[gB,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](ntie) at (3.800,1.200){tie\\[-.6mm]{\normalfont\scriptsize 2/5\strut}};
+\node[gB,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](njacket) at (2.450,0.000){jacket\\[-.6mm]{\normalfont\scriptsize 3/4\strut}};
+\draw[gd] (nunderwear) -- (npants);
+\draw[gd] (nunderwear) -- (nshoes);
+\draw[gd] (nsocks) -- (nshoes);
+\draw[gd] (npants) -- (nshoes);
+\draw[gd] (npants) -- (nbelt);
+\draw[gd] (nshirt) -- (nbelt);
+\draw[gdtree] (nshirt) -- (ntie);
+\draw[gd] (nbelt) -- (njacket);
+\draw[gdtree] (ntie) -- (njacket);
+\node[draw=c-now,line width=1.4pt,rounded corners=1.2mm,fit=(ntie),inner sep=.7mm] {};
+\end{tikzpicture}\par\vspace{.6mm}\begin{tikzpicture}[baseline=-0.6mm]
+\node[anchor=east,font=\footnotesize\bfseries,text=c-mute] at (-.08,0){Stack};
+\node[draw=c-now,line width=1.1pt,fill=c-nowbg,font=\scriptsize\bfseries,minimum width=8.8mm,minimum height=4mm,inner sep=0pt] at (0.463,0){shirt};
+\end{tikzpicture}\capt{\now{tie} goes to the front of the list.}\capt{\muted{\textbf{List}}\enspace \now{tie}, jacket}}
+\step{Time 6: belt starts}{\begin{tikzpicture}[]
+\node[gW,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nunderwear) at (0.000,3.600){underwear\\[-.6mm]{\normalfont\scriptsize \strut}};
+\node[gW,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nsocks) at (1.950,3.600){socks\\[-.6mm]{\normalfont\scriptsize \strut}};
+\node[gW,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nwatch) at (3.800,3.600){watch\\[-.6mm]{\normalfont\scriptsize \strut}};
+\node[gW,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](npants) at (0.000,2.400){pants\\[-.6mm]{\normalfont\scriptsize \strut}};
+\node[gW,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nshoes) at (1.950,2.400){shoes\\[-.6mm]{\normalfont\scriptsize \strut}};
+\node[gG,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nshirt) at (3.800,2.400){shirt\\[-.6mm]{\normalfont\scriptsize 1/\strut}};
+\node[gG,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nbelt) at (1.100,1.200){belt\\[-.6mm]{\normalfont\scriptsize 6/\strut}};
+\node[gB,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](ntie) at (3.800,1.200){tie\\[-.6mm]{\normalfont\scriptsize 2/5\strut}};
+\node[gB,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](njacket) at (2.450,0.000){jacket\\[-.6mm]{\normalfont\scriptsize 3/4\strut}};
+\draw[gd] (nunderwear) -- (npants);
+\draw[gd] (nunderwear) -- (nshoes);
+\draw[gd] (nsocks) -- (nshoes);
+\draw[gd] (npants) -- (nshoes);
+\draw[gd] (npants) -- (nbelt);
+\draw[gdnow] (nshirt) -- (nbelt);
+\draw[gdtree] (nshirt) -- (ntie);
+\draw[gd] (nbelt) -- (njacket);
+\draw[gdtree] (ntie) -- (njacket);
+\node[draw=c-now,line width=1.4pt,rounded corners=1.2mm,fit=(nbelt),inner sep=.7mm] {};
+\end{tikzpicture}\par\vspace{.6mm}\begin{tikzpicture}[baseline=-0.6mm]
+\node[anchor=east,font=\footnotesize\bfseries,text=c-mute] at (-.08,0){Stack};
+\node[draw=c-mute,fill=c-gray!55,font=\scriptsize\bfseries,minimum width=8.8mm,minimum height=4mm,inner sep=0pt] at (0.463,0){shirt};
+\node[draw=c-now,line width=1.1pt,fill=c-nowbg,font=\scriptsize\bfseries,minimum width=7.4mm,minimum height=4mm,inner sep=0pt] at (1.315,0){belt};
+\end{tikzpicture}\capt{shirt $\rightarrow$ belt: white, go in.}\capt{\muted{\textbf{List}}\enspace tie, jacket}}
+\step{Time 7: belt ends}{\begin{tikzpicture}[]
+\node[gW,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nunderwear) at (0.000,3.600){underwear\\[-.6mm]{\normalfont\scriptsize \strut}};
+\node[gW,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nsocks) at (1.950,3.600){socks\\[-.6mm]{\normalfont\scriptsize \strut}};
+\node[gW,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nwatch) at (3.800,3.600){watch\\[-.6mm]{\normalfont\scriptsize \strut}};
+\node[gW,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](npants) at (0.000,2.400){pants\\[-.6mm]{\normalfont\scriptsize \strut}};
+\node[gW,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nshoes) at (1.950,2.400){shoes\\[-.6mm]{\normalfont\scriptsize \strut}};
+\node[gG,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nshirt) at (3.800,2.400){shirt\\[-.6mm]{\normalfont\scriptsize 1/\strut}};
+\node[gB,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nbelt) at (1.100,1.200){belt\\[-.6mm]{\normalfont\scriptsize 6/7\strut}};
+\node[gB,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](ntie) at (3.800,1.200){tie\\[-.6mm]{\normalfont\scriptsize 2/5\strut}};
+\node[gB,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](njacket) at (2.450,0.000){jacket\\[-.6mm]{\normalfont\scriptsize 3/4\strut}};
+\draw[gd] (nunderwear) -- (npants);
+\draw[gd] (nunderwear) -- (nshoes);
+\draw[gd] (nsocks) -- (nshoes);
+\draw[gd] (npants) -- (nshoes);
+\draw[gd] (npants) -- (nbelt);
+\draw[gdtree] (nshirt) -- (nbelt);
+\draw[gdtree] (nshirt) -- (ntie);
+\draw[gd] (nbelt) -- (njacket);
+\draw[gdtree] (ntie) -- (njacket);
+\node[draw=c-now,line width=1.4pt,rounded corners=1.2mm,fit=(nbelt),inner sep=.7mm] {};
+\end{tikzpicture}\par\vspace{.6mm}\begin{tikzpicture}[baseline=-0.6mm]
+\node[anchor=east,font=\footnotesize\bfseries,text=c-mute] at (-.08,0){Stack};
+\node[draw=c-now,line width=1.1pt,fill=c-nowbg,font=\scriptsize\bfseries,minimum width=8.8mm,minimum height=4mm,inner sep=0pt] at (0.463,0){shirt};
+\end{tikzpicture}\capt{\now{belt} goes to the front of the list.}\capt{\muted{\textbf{List}}\enspace \now{belt}, tie, jacket}}
+\step{Time 8: shirt ends}{\begin{tikzpicture}[]
+\node[gW,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nunderwear) at (0.000,3.600){underwear\\[-.6mm]{\normalfont\scriptsize \strut}};
+\node[gW,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nsocks) at (1.950,3.600){socks\\[-.6mm]{\normalfont\scriptsize \strut}};
+\node[gW,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nwatch) at (3.800,3.600){watch\\[-.6mm]{\normalfont\scriptsize \strut}};
+\node[gW,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](npants) at (0.000,2.400){pants\\[-.6mm]{\normalfont\scriptsize \strut}};
+\node[gW,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nshoes) at (1.950,2.400){shoes\\[-.6mm]{\normalfont\scriptsize \strut}};
+\node[gB,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nshirt) at (3.800,2.400){shirt\\[-.6mm]{\normalfont\scriptsize 1/8\strut}};
+\node[gB,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nbelt) at (1.100,1.200){belt\\[-.6mm]{\normalfont\scriptsize 6/7\strut}};
+\node[gB,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](ntie) at (3.800,1.200){tie\\[-.6mm]{\normalfont\scriptsize 2/5\strut}};
+\node[gB,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](njacket) at (2.450,0.000){jacket\\[-.6mm]{\normalfont\scriptsize 3/4\strut}};
+\draw[gd] (nunderwear) -- (npants);
+\draw[gd] (nunderwear) -- (nshoes);
+\draw[gd] (nsocks) -- (nshoes);
+\draw[gd] (npants) -- (nshoes);
+\draw[gd] (npants) -- (nbelt);
+\draw[gdtree] (nshirt) -- (nbelt);
+\draw[gdtree] (nshirt) -- (ntie);
+\draw[gd] (nbelt) -- (njacket);
+\draw[gdtree] (ntie) -- (njacket);
+\node[draw=c-now,line width=1.4pt,rounded corners=1.2mm,fit=(nshirt),inner sep=.7mm] {};
+\end{tikzpicture}\par\vspace{.6mm}\begin{tikzpicture}[baseline=-0.6mm]
+\node[anchor=east,font=\footnotesize\bfseries,text=c-mute] at (-.08,0){Stack};
+\node[anchor=west,font=\footnotesize\itshape,text=c-mute,inner sep=1pt] at (0,0){empty};
+\end{tikzpicture}\capt{\now{shirt} goes to the front of the list.}\capt{\muted{\textbf{List}}\enspace \now{shirt}, belt, tie, jacket}}
+\step{Time 9: watch starts}{\begin{tikzpicture}[]
+\node[gW,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nunderwear) at (0.000,3.600){underwear\\[-.6mm]{\normalfont\scriptsize \strut}};
+\node[gW,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nsocks) at (1.950,3.600){socks\\[-.6mm]{\normalfont\scriptsize \strut}};
+\node[gG,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nwatch) at (3.800,3.600){watch\\[-.6mm]{\normalfont\scriptsize 9/\strut}};
+\node[gW,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](npants) at (0.000,2.400){pants\\[-.6mm]{\normalfont\scriptsize \strut}};
+\node[gW,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nshoes) at (1.950,2.400){shoes\\[-.6mm]{\normalfont\scriptsize \strut}};
+\node[gB,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nshirt) at (3.800,2.400){shirt\\[-.6mm]{\normalfont\scriptsize 1/8\strut}};
+\node[gB,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nbelt) at (1.100,1.200){belt\\[-.6mm]{\normalfont\scriptsize 6/7\strut}};
+\node[gB,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](ntie) at (3.800,1.200){tie\\[-.6mm]{\normalfont\scriptsize 2/5\strut}};
+\node[gB,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](njacket) at (2.450,0.000){jacket\\[-.6mm]{\normalfont\scriptsize 3/4\strut}};
+\draw[gd] (nunderwear) -- (npants);
+\draw[gd] (nunderwear) -- (nshoes);
+\draw[gd] (nsocks) -- (nshoes);
+\draw[gd] (npants) -- (nshoes);
+\draw[gd] (npants) -- (nbelt);
+\draw[gdtree] (nshirt) -- (nbelt);
+\draw[gdtree] (nshirt) -- (ntie);
+\draw[gd] (nbelt) -- (njacket);
+\draw[gdtree] (ntie) -- (njacket);
+\node[draw=c-now,line width=1.4pt,rounded corners=1.2mm,fit=(nwatch),inner sep=.7mm] {};
+\end{tikzpicture}\par\vspace{.6mm}\begin{tikzpicture}[baseline=-0.6mm]
+\node[anchor=east,font=\footnotesize\bfseries,text=c-mute] at (-.08,0){Stack};
+\node[draw=c-now,line width=1.1pt,fill=c-nowbg,font=\scriptsize\bfseries,minimum width=8.8mm,minimum height=4mm,inner sep=0pt] at (0.463,0){watch};
+\end{tikzpicture}\capt{watch is white: new tree.}\capt{\muted{\textbf{List}}\enspace shirt, belt, tie, jacket}}
+\step{Time 10: watch ends}{\begin{tikzpicture}[]
+\node[gW,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nunderwear) at (0.000,3.600){underwear\\[-.6mm]{\normalfont\scriptsize \strut}};
+\node[gW,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nsocks) at (1.950,3.600){socks\\[-.6mm]{\normalfont\scriptsize \strut}};
+\node[gB,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nwatch) at (3.800,3.600){watch\\[-.6mm]{\normalfont\scriptsize 9/10\strut}};
+\node[gW,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](npants) at (0.000,2.400){pants\\[-.6mm]{\normalfont\scriptsize \strut}};
+\node[gW,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nshoes) at (1.950,2.400){shoes\\[-.6mm]{\normalfont\scriptsize \strut}};
+\node[gB,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nshirt) at (3.800,2.400){shirt\\[-.6mm]{\normalfont\scriptsize 1/8\strut}};
+\node[gB,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nbelt) at (1.100,1.200){belt\\[-.6mm]{\normalfont\scriptsize 6/7\strut}};
+\node[gB,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](ntie) at (3.800,1.200){tie\\[-.6mm]{\normalfont\scriptsize 2/5\strut}};
+\node[gB,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](njacket) at (2.450,0.000){jacket\\[-.6mm]{\normalfont\scriptsize 3/4\strut}};
+\draw[gd] (nunderwear) -- (npants);
+\draw[gd] (nunderwear) -- (nshoes);
+\draw[gd] (nsocks) -- (nshoes);
+\draw[gd] (npants) -- (nshoes);
+\draw[gd] (npants) -- (nbelt);
+\draw[gdtree] (nshirt) -- (nbelt);
+\draw[gdtree] (nshirt) -- (ntie);
+\draw[gd] (nbelt) -- (njacket);
+\draw[gdtree] (ntie) -- (njacket);
+\node[draw=c-now,line width=1.4pt,rounded corners=1.2mm,fit=(nwatch),inner sep=.7mm] {};
+\end{tikzpicture}\par\vspace{.6mm}\begin{tikzpicture}[baseline=-0.6mm]
+\node[anchor=east,font=\footnotesize\bfseries,text=c-mute] at (-.08,0){Stack};
+\node[anchor=west,font=\footnotesize\itshape,text=c-mute,inner sep=1pt] at (0,0){empty};
+\end{tikzpicture}\capt{\now{watch} goes to the front of the list.}\capt{\muted{\textbf{List}}\enspace \now{watch}, shirt, belt, tie, jacket}}
+\step{Time 11: underwear starts}{\begin{tikzpicture}[]
+\node[gG,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nunderwear) at (0.000,3.600){underwear\\[-.6mm]{\normalfont\scriptsize 11/\strut}};
+\node[gW,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nsocks) at (1.950,3.600){socks\\[-.6mm]{\normalfont\scriptsize \strut}};
+\node[gB,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nwatch) at (3.800,3.600){watch\\[-.6mm]{\normalfont\scriptsize 9/10\strut}};
+\node[gW,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](npants) at (0.000,2.400){pants\\[-.6mm]{\normalfont\scriptsize \strut}};
+\node[gW,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nshoes) at (1.950,2.400){shoes\\[-.6mm]{\normalfont\scriptsize \strut}};
+\node[gB,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nshirt) at (3.800,2.400){shirt\\[-.6mm]{\normalfont\scriptsize 1/8\strut}};
+\node[gB,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nbelt) at (1.100,1.200){belt\\[-.6mm]{\normalfont\scriptsize 6/7\strut}};
+\node[gB,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](ntie) at (3.800,1.200){tie\\[-.6mm]{\normalfont\scriptsize 2/5\strut}};
+\node[gB,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](njacket) at (2.450,0.000){jacket\\[-.6mm]{\normalfont\scriptsize 3/4\strut}};
+\draw[gd] (nunderwear) -- (npants);
+\draw[gd] (nunderwear) -- (nshoes);
+\draw[gd] (nsocks) -- (nshoes);
+\draw[gd] (npants) -- (nshoes);
+\draw[gd] (npants) -- (nbelt);
+\draw[gdtree] (nshirt) -- (nbelt);
+\draw[gdtree] (nshirt) -- (ntie);
+\draw[gd] (nbelt) -- (njacket);
+\draw[gdtree] (ntie) -- (njacket);
+\node[draw=c-now,line width=1.4pt,rounded corners=1.2mm,fit=(nunderwear),inner sep=.7mm] {};
+\end{tikzpicture}\par\vspace{.6mm}\begin{tikzpicture}[baseline=-0.6mm]
+\node[anchor=east,font=\footnotesize\bfseries,text=c-mute] at (-.08,0){Stack};
+\node[draw=c-now,line width=1.1pt,fill=c-nowbg,font=\scriptsize\bfseries,minimum width=14.6mm,minimum height=4mm,inner sep=0pt] at (0.752,0){underwear};
+\end{tikzpicture}\capt{underwear is white: new tree.}\capt{\muted{\textbf{List}}\enspace watch, shirt, belt, tie, jacket}}
+\step{Time 12: pants starts}{\begin{tikzpicture}[]
+\node[gG,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nunderwear) at (0.000,3.600){underwear\\[-.6mm]{\normalfont\scriptsize 11/\strut}};
+\node[gW,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nsocks) at (1.950,3.600){socks\\[-.6mm]{\normalfont\scriptsize \strut}};
+\node[gB,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nwatch) at (3.800,3.600){watch\\[-.6mm]{\normalfont\scriptsize 9/10\strut}};
+\node[gG,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](npants) at (0.000,2.400){pants\\[-.6mm]{\normalfont\scriptsize 12/\strut}};
+\node[gW,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nshoes) at (1.950,2.400){shoes\\[-.6mm]{\normalfont\scriptsize \strut}};
+\node[gB,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nshirt) at (3.800,2.400){shirt\\[-.6mm]{\normalfont\scriptsize 1/8\strut}};
+\node[gB,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nbelt) at (1.100,1.200){belt\\[-.6mm]{\normalfont\scriptsize 6/7\strut}};
+\node[gB,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](ntie) at (3.800,1.200){tie\\[-.6mm]{\normalfont\scriptsize 2/5\strut}};
+\node[gB,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](njacket) at (2.450,0.000){jacket\\[-.6mm]{\normalfont\scriptsize 3/4\strut}};
+\draw[gdnow] (nunderwear) -- (npants);
+\draw[gd] (nunderwear) -- (nshoes);
+\draw[gd] (nsocks) -- (nshoes);
+\draw[gd] (npants) -- (nshoes);
+\draw[gd] (npants) -- (nbelt);
+\draw[gdtree] (nshirt) -- (nbelt);
+\draw[gdtree] (nshirt) -- (ntie);
+\draw[gd] (nbelt) -- (njacket);
+\draw[gdtree] (ntie) -- (njacket);
+\node[draw=c-now,line width=1.4pt,rounded corners=1.2mm,fit=(npants),inner sep=.7mm] {};
+\end{tikzpicture}\par\vspace{.6mm}\begin{tikzpicture}[baseline=-0.6mm]
+\node[anchor=east,font=\footnotesize\bfseries,text=c-mute] at (-.08,0){Stack};
+\node[draw=c-mute,fill=c-gray!55,font=\scriptsize\bfseries,minimum width=14.6mm,minimum height=4mm,inner sep=0pt] at (0.752,0){underwear};
+\node[draw=c-now,line width=1.1pt,fill=c-nowbg,font=\scriptsize\bfseries,minimum width=8.8mm,minimum height=4mm,inner sep=0pt] at (1.967,0){pants};
+\end{tikzpicture}\capt{underwear $\rightarrow$ pants: white, go in.}\capt{\muted{\textbf{List}}\enspace watch, shirt, belt, tie, jacket}}
+\step{Time 13: shoes starts}{\begin{tikzpicture}[]
+\node[gG,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nunderwear) at (0.000,3.600){underwear\\[-.6mm]{\normalfont\scriptsize 11/\strut}};
+\node[gW,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nsocks) at (1.950,3.600){socks\\[-.6mm]{\normalfont\scriptsize \strut}};
+\node[gB,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nwatch) at (3.800,3.600){watch\\[-.6mm]{\normalfont\scriptsize 9/10\strut}};
+\node[gG,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](npants) at (0.000,2.400){pants\\[-.6mm]{\normalfont\scriptsize 12/\strut}};
+\node[gG,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nshoes) at (1.950,2.400){shoes\\[-.6mm]{\normalfont\scriptsize 13/\strut}};
+\node[gB,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nshirt) at (3.800,2.400){shirt\\[-.6mm]{\normalfont\scriptsize 1/8\strut}};
+\node[gB,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nbelt) at (1.100,1.200){belt\\[-.6mm]{\normalfont\scriptsize 6/7\strut}};
+\node[gB,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](ntie) at (3.800,1.200){tie\\[-.6mm]{\normalfont\scriptsize 2/5\strut}};
+\node[gB,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](njacket) at (2.450,0.000){jacket\\[-.6mm]{\normalfont\scriptsize 3/4\strut}};
+\draw[gdtree] (nunderwear) -- (npants);
+\draw[gd] (nunderwear) -- (nshoes);
+\draw[gd] (nsocks) -- (nshoes);
+\draw[gdnow] (npants) -- (nshoes);
+\draw[gd] (npants) -- (nbelt);
+\draw[gdtree] (nshirt) -- (nbelt);
+\draw[gdtree] (nshirt) -- (ntie);
+\draw[gd] (nbelt) -- (njacket);
+\draw[gdtree] (ntie) -- (njacket);
+\node[draw=c-now,line width=1.4pt,rounded corners=1.2mm,fit=(nshoes),inner sep=.7mm] {};
+\end{tikzpicture}\par\vspace{.6mm}\begin{tikzpicture}[baseline=-0.6mm]
+\node[anchor=east,font=\footnotesize\bfseries,text=c-mute] at (-.08,0){Stack};
+\node[draw=c-mute,fill=c-gray!55,font=\scriptsize\bfseries,minimum width=14.6mm,minimum height=4mm,inner sep=0pt] at (0.752,0){underwear};
+\node[draw=c-mute,fill=c-gray!55,font=\scriptsize\bfseries,minimum width=8.8mm,minimum height=4mm,inner sep=0pt] at (1.967,0){pants};
+\node[draw=c-now,line width=1.1pt,fill=c-nowbg,font=\scriptsize\bfseries,minimum width=8.8mm,minimum height=4mm,inner sep=0pt] at (2.892,0){shoes};
+\end{tikzpicture}\capt{pants $\rightarrow$ shoes: white, go in.}\capt{\muted{\textbf{List}}\enspace watch, shirt, belt, tie, jacket}}
+\step{Time 14: shoes ends}{\begin{tikzpicture}[]
+\node[gG,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nunderwear) at (0.000,3.600){underwear\\[-.6mm]{\normalfont\scriptsize 11/\strut}};
+\node[gW,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nsocks) at (1.950,3.600){socks\\[-.6mm]{\normalfont\scriptsize \strut}};
+\node[gB,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nwatch) at (3.800,3.600){watch\\[-.6mm]{\normalfont\scriptsize 9/10\strut}};
+\node[gG,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](npants) at (0.000,2.400){pants\\[-.6mm]{\normalfont\scriptsize 12/\strut}};
+\node[gB,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nshoes) at (1.950,2.400){shoes\\[-.6mm]{\normalfont\scriptsize 13/14\strut}};
+\node[gB,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nshirt) at (3.800,2.400){shirt\\[-.6mm]{\normalfont\scriptsize 1/8\strut}};
+\node[gB,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nbelt) at (1.100,1.200){belt\\[-.6mm]{\normalfont\scriptsize 6/7\strut}};
+\node[gB,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](ntie) at (3.800,1.200){tie\\[-.6mm]{\normalfont\scriptsize 2/5\strut}};
+\node[gB,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](njacket) at (2.450,0.000){jacket\\[-.6mm]{\normalfont\scriptsize 3/4\strut}};
+\draw[gdtree] (nunderwear) -- (npants);
+\draw[gd] (nunderwear) -- (nshoes);
+\draw[gd] (nsocks) -- (nshoes);
+\draw[gdtree] (npants) -- (nshoes);
+\draw[gd] (npants) -- (nbelt);
+\draw[gdtree] (nshirt) -- (nbelt);
+\draw[gdtree] (nshirt) -- (ntie);
+\draw[gd] (nbelt) -- (njacket);
+\draw[gdtree] (ntie) -- (njacket);
+\node[draw=c-now,line width=1.4pt,rounded corners=1.2mm,fit=(nshoes),inner sep=.7mm] {};
+\end{tikzpicture}\par\vspace{.6mm}\begin{tikzpicture}[baseline=-0.6mm]
+\node[anchor=east,font=\footnotesize\bfseries,text=c-mute] at (-.08,0){Stack};
+\node[draw=c-mute,fill=c-gray!55,font=\scriptsize\bfseries,minimum width=14.6mm,minimum height=4mm,inner sep=0pt] at (0.752,0){underwear};
+\node[draw=c-now,line width=1.1pt,fill=c-nowbg,font=\scriptsize\bfseries,minimum width=8.8mm,minimum height=4mm,inner sep=0pt] at (1.967,0){pants};
+\end{tikzpicture}\capt{\now{shoes} goes to the front of the list.}\capt{\muted{\textbf{List}}\enspace \now{shoes}, watch, shirt, belt, tie, jacket}}
+\step{Time 15: pants ends}{\begin{tikzpicture}[]
+\node[gG,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nunderwear) at (0.000,3.600){underwear\\[-.6mm]{\normalfont\scriptsize 11/\strut}};
+\node[gW,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nsocks) at (1.950,3.600){socks\\[-.6mm]{\normalfont\scriptsize \strut}};
+\node[gB,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nwatch) at (3.800,3.600){watch\\[-.6mm]{\normalfont\scriptsize 9/10\strut}};
+\node[gB,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](npants) at (0.000,2.400){pants\\[-.6mm]{\normalfont\scriptsize 12/15\strut}};
+\node[gB,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nshoes) at (1.950,2.400){shoes\\[-.6mm]{\normalfont\scriptsize 13/14\strut}};
+\node[gB,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nshirt) at (3.800,2.400){shirt\\[-.6mm]{\normalfont\scriptsize 1/8\strut}};
+\node[gB,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nbelt) at (1.100,1.200){belt\\[-.6mm]{\normalfont\scriptsize 6/7\strut}};
+\node[gB,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](ntie) at (3.800,1.200){tie\\[-.6mm]{\normalfont\scriptsize 2/5\strut}};
+\node[gB,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](njacket) at (2.450,0.000){jacket\\[-.6mm]{\normalfont\scriptsize 3/4\strut}};
+\draw[gdtree] (nunderwear) -- (npants);
+\draw[gd] (nunderwear) -- (nshoes);
+\draw[gd] (nsocks) -- (nshoes);
+\draw[gdtree] (npants) -- (nshoes);
+\draw[gd] (npants) -- (nbelt);
+\draw[gdtree] (nshirt) -- (nbelt);
+\draw[gdtree] (nshirt) -- (ntie);
+\draw[gd] (nbelt) -- (njacket);
+\draw[gdtree] (ntie) -- (njacket);
+\node[draw=c-now,line width=1.4pt,rounded corners=1.2mm,fit=(npants),inner sep=.7mm] {};
+\end{tikzpicture}\par\vspace{.6mm}\begin{tikzpicture}[baseline=-0.6mm]
+\node[anchor=east,font=\footnotesize\bfseries,text=c-mute] at (-.08,0){Stack};
+\node[draw=c-now,line width=1.1pt,fill=c-nowbg,font=\scriptsize\bfseries,minimum width=14.6mm,minimum height=4mm,inner sep=0pt] at (0.752,0){underwear};
+\end{tikzpicture}\capt{\now{pants} goes to the front of the list.}\capt{\muted{\textbf{List}}\enspace \now{pants}, shoes, watch, shirt, belt, tie, jacket}}
+\step{Time 16: underwear ends}{\begin{tikzpicture}[]
+\node[gB,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nunderwear) at (0.000,3.600){underwear\\[-.6mm]{\normalfont\scriptsize 11/16\strut}};
+\node[gW,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nsocks) at (1.950,3.600){socks\\[-.6mm]{\normalfont\scriptsize \strut}};
+\node[gB,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nwatch) at (3.800,3.600){watch\\[-.6mm]{\normalfont\scriptsize 9/10\strut}};
+\node[gB,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](npants) at (0.000,2.400){pants\\[-.6mm]{\normalfont\scriptsize 12/15\strut}};
+\node[gB,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nshoes) at (1.950,2.400){shoes\\[-.6mm]{\normalfont\scriptsize 13/14\strut}};
+\node[gB,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nshirt) at (3.800,2.400){shirt\\[-.6mm]{\normalfont\scriptsize 1/8\strut}};
+\node[gB,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nbelt) at (1.100,1.200){belt\\[-.6mm]{\normalfont\scriptsize 6/7\strut}};
+\node[gB,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](ntie) at (3.800,1.200){tie\\[-.6mm]{\normalfont\scriptsize 2/5\strut}};
+\node[gB,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](njacket) at (2.450,0.000){jacket\\[-.6mm]{\normalfont\scriptsize 3/4\strut}};
+\draw[gdtree] (nunderwear) -- (npants);
+\draw[gd] (nunderwear) -- (nshoes);
+\draw[gd] (nsocks) -- (nshoes);
+\draw[gdtree] (npants) -- (nshoes);
+\draw[gd] (npants) -- (nbelt);
+\draw[gdtree] (nshirt) -- (nbelt);
+\draw[gdtree] (nshirt) -- (ntie);
+\draw[gd] (nbelt) -- (njacket);
+\draw[gdtree] (ntie) -- (njacket);
+\node[draw=c-now,line width=1.4pt,rounded corners=1.2mm,fit=(nunderwear),inner sep=.7mm] {};
+\end{tikzpicture}\par\vspace{.6mm}\begin{tikzpicture}[baseline=-0.6mm]
+\node[anchor=east,font=\footnotesize\bfseries,text=c-mute] at (-.08,0){Stack};
+\node[anchor=west,font=\footnotesize\itshape,text=c-mute,inner sep=1pt] at (0,0){empty};
+\end{tikzpicture}\capt{\now{underwear} goes to the front of the list.}\capt{\muted{\textbf{List}}\enspace \now{underwear}, pants, shoes, watch, shirt, belt, tie, jacket}}
+\step{Time 17: socks starts}{\begin{tikzpicture}[]
+\node[gB,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nunderwear) at (0.000,3.600){underwear\\[-.6mm]{\normalfont\scriptsize 11/16\strut}};
+\node[gG,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nsocks) at (1.950,3.600){socks\\[-.6mm]{\normalfont\scriptsize 17/\strut}};
+\node[gB,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nwatch) at (3.800,3.600){watch\\[-.6mm]{\normalfont\scriptsize 9/10\strut}};
+\node[gB,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](npants) at (0.000,2.400){pants\\[-.6mm]{\normalfont\scriptsize 12/15\strut}};
+\node[gB,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nshoes) at (1.950,2.400){shoes\\[-.6mm]{\normalfont\scriptsize 13/14\strut}};
+\node[gB,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nshirt) at (3.800,2.400){shirt\\[-.6mm]{\normalfont\scriptsize 1/8\strut}};
+\node[gB,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nbelt) at (1.100,1.200){belt\\[-.6mm]{\normalfont\scriptsize 6/7\strut}};
+\node[gB,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](ntie) at (3.800,1.200){tie\\[-.6mm]{\normalfont\scriptsize 2/5\strut}};
+\node[gB,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](njacket) at (2.450,0.000){jacket\\[-.6mm]{\normalfont\scriptsize 3/4\strut}};
+\draw[gdtree] (nunderwear) -- (npants);
+\draw[gd] (nunderwear) -- (nshoes);
+\draw[gd] (nsocks) -- (nshoes);
+\draw[gdtree] (npants) -- (nshoes);
+\draw[gd] (npants) -- (nbelt);
+\draw[gdtree] (nshirt) -- (nbelt);
+\draw[gdtree] (nshirt) -- (ntie);
+\draw[gd] (nbelt) -- (njacket);
+\draw[gdtree] (ntie) -- (njacket);
+\node[draw=c-now,line width=1.4pt,rounded corners=1.2mm,fit=(nsocks),inner sep=.7mm] {};
+\end{tikzpicture}\par\vspace{.6mm}\begin{tikzpicture}[baseline=-0.6mm]
+\node[anchor=east,font=\footnotesize\bfseries,text=c-mute] at (-.08,0){Stack};
+\node[draw=c-now,line width=1.1pt,fill=c-nowbg,font=\scriptsize\bfseries,minimum width=8.8mm,minimum height=4mm,inner sep=0pt] at (0.463,0){socks};
+\end{tikzpicture}\capt{socks is white: new tree.}\capt{\muted{\textbf{List}}\enspace underwear, pants, shoes, watch, shirt, belt, tie, jacket}}
+\step{Time 18: socks ends}{\begin{tikzpicture}[]
+\node[gB,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nunderwear) at (0.000,3.600){underwear\\[-.6mm]{\normalfont\scriptsize 11/16\strut}};
+\node[gB,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nsocks) at (1.950,3.600){socks\\[-.6mm]{\normalfont\scriptsize 17/18\strut}};
+\node[gB,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nwatch) at (3.800,3.600){watch\\[-.6mm]{\normalfont\scriptsize 9/10\strut}};
+\node[gB,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](npants) at (0.000,2.400){pants\\[-.6mm]{\normalfont\scriptsize 12/15\strut}};
+\node[gB,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nshoes) at (1.950,2.400){shoes\\[-.6mm]{\normalfont\scriptsize 13/14\strut}};
+\node[gB,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nshirt) at (3.800,2.400){shirt\\[-.6mm]{\normalfont\scriptsize 1/8\strut}};
+\node[gB,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](nbelt) at (1.100,1.200){belt\\[-.6mm]{\normalfont\scriptsize 6/7\strut}};
+\node[gB,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](ntie) at (3.800,1.200){tie\\[-.6mm]{\normalfont\scriptsize 2/5\strut}};
+\node[gB,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center,minimum height=7.6mm](njacket) at (2.450,0.000){jacket\\[-.6mm]{\normalfont\scriptsize 3/4\strut}};
+\draw[gdtree] (nunderwear) -- (npants);
+\draw[gd] (nunderwear) -- (nshoes);
+\draw[gd] (nsocks) -- (nshoes);
+\draw[gdtree] (npants) -- (nshoes);
+\draw[gd] (npants) -- (nbelt);
+\draw[gdtree] (nshirt) -- (nbelt);
+\draw[gdtree] (nshirt) -- (ntie);
+\draw[gd] (nbelt) -- (njacket);
+\draw[gdtree] (ntie) -- (njacket);
+\node[draw=c-now,line width=1.4pt,rounded corners=1.2mm,fit=(nsocks),inner sep=.7mm] {};
+\end{tikzpicture}\par\vspace{.6mm}\begin{tikzpicture}[baseline=-0.6mm]
+\node[anchor=east,font=\footnotesize\bfseries,text=c-mute] at (-.08,0){Stack};
+\node[anchor=west,font=\footnotesize\itshape,text=c-mute,inner sep=1pt] at (0,0){empty};
+\end{tikzpicture}\capt{\now{socks} goes to the front of the list.}\capt{\muted{\textbf{List}}\enspace \now{socks}, underwear, pants, shoes, watch, shirt, belt, tie, jacket}}
+\end{steps}%

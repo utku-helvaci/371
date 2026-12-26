@@ -1,0 +1,8 @@
+\begin{tikzpicture}[]
+\node[gv,fill=c-badbg,draw=c-bad](nA) at (0.000,0.000){A};
+\node[gv,fill=c-badbg,draw=c-bad](nB) at (1.600,1.100){B};
+\node[gv,fill=c-badbg,draw=c-bad](nC) at (3.200,0.000){C};
+\draw[gtree,draw=c-bad,-{Stealth[length=2.3mm,width=2.1mm]}] (nA) -- node[gw,pos=0.5]{1} (nB);
+\draw[gtree,draw=c-bad,-{Stealth[length=2.3mm,width=2.1mm]}] (nB) -- node[gw,pos=0.5]{\textminus{}3} (nC);
+\draw[gtree,draw=c-bad,-{Stealth[length=2.3mm,width=2.1mm]}] (nC) -- node[gw,pos=0.5]{1} (nA);
+\end{tikzpicture}%

@@ -1,0 +1,116 @@
+\begin{steps}{4}
+\step{Start: count}{\begin{tikzpicture}[]
+\node[gG](nu) at (0.000,1.056){u};
+\node[gW](nv) at (1.320,1.056){v};
+\node[gG](nw) at (2.640,1.056){w};
+\node[gW](nx) at (0.000,0.000){x};
+\node[gW](ny) at (1.320,0.000){y};
+\node[gW](nz) at (2.640,0.000){z};
+\path (-0.33,-0.68) (2.97,1.74);
+\draw[gd] (nu) --  (nv);
+\draw[gd] (nu) --  (nx);
+\draw[gd] (nv) --  (ny);
+\draw[gd] (ny) --  (nx);
+\draw[gd] (nx) --  (nv);
+\draw[gd] (nw) --  (ny);
+\draw[gd] (nw) --  (nz);
+\draw[gd] (nz) to[out=40,in=-40,looseness=6]  (nz);
+\node[gl,above=1.15mm of nu]{0};
+\node[gl,above=1.15mm of nv]{2};
+\node[gl,above=1.15mm of nw]{0};
+\node[gl,below=1.15mm of nx]{2};
+\node[gl,below=1.15mm of ny]{2};
+\node[gl,below=1.15mm of nz]{2};
+\end{tikzpicture}\par\vspace{.6mm}\begin{tikzpicture}[baseline=-0.6mm]
+\node[anchor=east,font=\footnotesize\bfseries,text=c-mute] at (-0.08,0){Ready};
+\node[draw=c-now,line width=1.1pt,fill=c-nowbg,font=\bfseries\footnotesize,minimum size=4mm,inner sep=0pt] at (0.22,0){u};
+\node[draw=c-now,line width=1.1pt,fill=c-nowbg,font=\bfseries\footnotesize,minimum size=4mm,inner sep=0pt] at (0.66,0){w};
+\end{tikzpicture}\par\vspace{.8mm}\begin{tikzpicture}[baseline=-0.6mm]
+\node[anchor=east,font=\footnotesize\bfseries,text=c-mute] at (-0.08,0){List};
+\node[anchor=west,font=\footnotesize\itshape,text=c-mute,inner sep=1pt] at (0.00,0){empty};
+\end{tikzpicture}\capt{u and w have 0: ready.}}
+\step{Step 1: take u}{\begin{tikzpicture}[]
+\node[gN](nu) at (0.000,1.056){u};
+\node[gW](nv) at (1.320,1.056){v};
+\node[gG](nw) at (2.640,1.056){w};
+\node[gW](nx) at (0.000,0.000){x};
+\node[gW](ny) at (1.320,0.000){y};
+\node[gW](nz) at (2.640,0.000){z};
+\path (-0.33,-0.68) (2.97,1.74);
+\draw[gdnow] (nu) --  (nv);
+\draw[gdnow] (nu) --  (nx);
+\draw[gd] (nv) --  (ny);
+\draw[gd] (ny) --  (nx);
+\draw[gd] (nx) --  (nv);
+\draw[gd] (nw) --  (ny);
+\draw[gd] (nw) --  (nz);
+\draw[gd] (nz) to[out=40,in=-40,looseness=6]  (nz);
+\node[gl,above=1.15mm of nv]{\now{1}};
+\node[gl,above=1.15mm of nw]{0};
+\node[gl,below=1.15mm of nx]{\now{1}};
+\node[gl,below=1.15mm of ny]{2};
+\node[gl,below=1.15mm of nz]{2};
+\end{tikzpicture}\par\vspace{.6mm}\begin{tikzpicture}[baseline=-0.6mm]
+\node[anchor=east,font=\footnotesize\bfseries,text=c-mute] at (-0.08,0){Ready};
+\node[draw=c-mute,fill=c-gray!55,font=\bfseries\footnotesize,minimum size=4mm,inner sep=0pt] at (0.22,0){w};
+\end{tikzpicture}\par\vspace{.8mm}\begin{tikzpicture}[baseline=-0.6mm]
+\node[anchor=east,font=\footnotesize\bfseries,text=c-mute] at (-0.08,0){List};
+\node[draw=c-now,line width=1.1pt,fill=c-nowbg,font=\bfseries\footnotesize,minimum size=4mm,inner sep=0pt] at (0.22,0){u};
+\end{tikzpicture}\capt{\mbox{v: 2$\,\to\,$1}, \mbox{x: 2$\,\to\,$1}.}}
+\step{Step 2: take w}{\begin{tikzpicture}[]
+\node[gR](nu) at (0.000,1.056){u};
+\node[gW](nv) at (1.320,1.056){v};
+\node[gN](nw) at (2.640,1.056){w};
+\node[gW](nx) at (0.000,0.000){x};
+\node[gW](ny) at (1.320,0.000){y};
+\node[gW](nz) at (2.640,0.000){z};
+\path (-0.33,-0.68) (2.97,1.74);
+\draw[gd,draw=c-line,dashed] (nu) --  (nv);
+\draw[gd,draw=c-line,dashed] (nu) --  (nx);
+\draw[gd] (nv) --  (ny);
+\draw[gd] (ny) --  (nx);
+\draw[gd] (nx) --  (nv);
+\draw[gdnow] (nw) --  (ny);
+\draw[gdnow] (nw) --  (nz);
+\draw[gd] (nz) to[out=40,in=-40,looseness=6]  (nz);
+\node[gl,above=1.15mm of nv]{1};
+\node[gl,below=1.15mm of nx]{1};
+\node[gl,below=1.15mm of ny]{\now{1}};
+\node[gl,below=1.15mm of nz]{\now{1}};
+\end{tikzpicture}\par\vspace{.6mm}\begin{tikzpicture}[baseline=-0.6mm]
+\node[anchor=east,font=\footnotesize\bfseries,text=c-mute] at (-0.08,0){Ready};
+\node[anchor=west,font=\footnotesize\itshape,text=c-mute,inner sep=1pt] at (0.00,0){empty};
+\end{tikzpicture}\par\vspace{.8mm}\begin{tikzpicture}[baseline=-0.6mm]
+\node[anchor=east,font=\footnotesize\bfseries,text=c-mute] at (-0.08,0){List};
+\node[draw=c-mute,fill=c-gray!55,font=\bfseries\footnotesize,minimum size=4mm,inner sep=0pt] at (0.22,0){u};
+\node[draw=c-now,line width=1.1pt,fill=c-nowbg,font=\bfseries\footnotesize,minimum size=4mm,inner sep=0pt] at (0.66,0){w};
+\end{tikzpicture}\capt{\mbox{y: 2$\,\to\,$1}, \mbox{z: 2$\,\to\,$1}.}}
+\step{Stop}{\begin{tikzpicture}[]
+\node[gR](nu) at (0.000,1.056){u};
+\node[gv,fill=c-badbg,draw=c-bad](nv) at (1.320,1.056){v};
+\node[gR](nw) at (2.640,1.056){w};
+\node[gv,fill=c-badbg,draw=c-bad](nx) at (0.000,0.000){x};
+\node[gv,fill=c-badbg,draw=c-bad](ny) at (1.320,0.000){y};
+\node[gv,fill=c-badbg,draw=c-bad](nz) at (2.640,0.000){z};
+\path (-0.33,-0.68) (2.97,1.74);
+\draw[gd,draw=c-line,dashed] (nu) --  (nv);
+\draw[gd,draw=c-line,dashed] (nu) --  (nx);
+\draw[gdtree,draw=c-bad] (nv) --  (ny);
+\draw[gdtree,draw=c-bad] (ny) --  (nx);
+\draw[gdtree,draw=c-bad] (nx) --  (nv);
+\draw[gd,draw=c-line,dashed] (nw) --  (ny);
+\draw[gd,draw=c-line,dashed] (nw) --  (nz);
+\draw[gdtree,draw=c-bad] (nz) to[out=40,in=-40,looseness=6]  (nz);
+\node[gl,above=1.15mm of nv]{\bad{1}};
+\node[gl,below=1.15mm of nx]{\bad{1}};
+\node[gl,below=1.15mm of ny]{\bad{1}};
+\node[gl,below=1.15mm of nz]{\bad{1}};
+\end{tikzpicture}\par\vspace{.6mm}\begin{tikzpicture}[baseline=-0.6mm]
+\node[anchor=east,font=\footnotesize\bfseries,text=c-mute] at (-0.08,0){Ready};
+\node[anchor=west,font=\footnotesize\itshape,text=c-mute,inner sep=1pt] at (0.00,0){empty};
+\end{tikzpicture}\par\vspace{.8mm}\begin{tikzpicture}[baseline=-0.6mm]
+\node[anchor=east,font=\footnotesize\bfseries,text=c-mute] at (-0.08,0){List};
+\node[draw=c-mute,fill=c-gray!55,font=\bfseries\footnotesize,minimum size=4mm,inner sep=0pt] at (0.22,0){u};
+\node[draw=c-mute,fill=c-gray!55,font=\bfseries\footnotesize,minimum size=4mm,inner sep=0pt] at (0.66,0){w};
+\end{tikzpicture}\capt{Nobody is ready, but 4 vertices are left. \bad{There is a cycle.}}}
+\end{steps}%

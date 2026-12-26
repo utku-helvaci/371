@@ -1,0 +1,35 @@
+\begin{tikzpicture}[]
+\node[gT](na) at (0.000,0.936){a};
+\node[gT](nb) at (1.092,1.872){b};
+\node[gT](nc) at (2.808,1.872){c};
+\node[gT](nd) at (4.524,1.872){d};
+\node[gT](ne) at (5.616,0.936){e};
+\node[gT](nf) at (4.524,0.000){f};
+\node[gT](ng) at (2.808,0.000){g};
+\node[gT](nh) at (1.092,0.000){h};
+\node[gT](ni) at (2.106,0.936){i};
+\path (-0.33,-0.68) (5.95,2.55);
+\draw[gdfade] (ng) -- node[gw,pos=0.5]{1} (nh);
+\draw[gtree,-{Stealth[length=2.3mm,width=2.1mm]}] (nf) -- node[gw,pos=0.5]{2} (ng);
+\draw[gtree,-{Stealth[length=2.3mm,width=2.1mm]}] (nc) -- node[gw,pos=0.5,anchor=south east]{2} (ni);
+\draw[gtree,-{Stealth[length=2.3mm,width=2.1mm]}] (na) -- node[gw,pos=0.5,anchor=north west]{4} (nb);
+\draw[gtree,-{Stealth[length=2.3mm,width=2.1mm]}] (nc) -- node[gw,pos=0.5]{4} (nf);
+\draw[gdfade] (ng) -- node[gw,pos=0.5,anchor=north east]{6} (ni);
+\draw[gtree,-{Stealth[length=2.3mm,width=2.1mm]}] (nc) -- node[gw,pos=0.5]{7} (nd);
+\draw[gdfade] (nh) -- node[gw,pos=0.5,anchor=south east]{7} (ni);
+\draw[gtree,-{Stealth[length=2.3mm,width=2.1mm]}] (nb) -- node[gw,pos=0.5]{8} (nc);
+\draw[gtree,-{Stealth[length=2.3mm,width=2.1mm]}] (na) -- node[gw,pos=0.5,anchor=south west]{8} (nh);
+\draw[gtree,-{Stealth[length=2.3mm,width=2.1mm]}] (nd) -- node[gw,pos=0.5,anchor=north east]{9} (ne);
+\draw[gdfade] (ne) -- node[gw,pos=0.5,anchor=north west]{10} (nf);
+\draw[gdfade] (nb) -- node[gw,pos=0.5]{11} (nh);
+\draw[gdfade] (nd) -- node[gw,pos=0.5]{14} (nf);
+\node[gl,above=1.15mm of na]{0};
+\node[gl,above=1.15mm of nb]{4};
+\node[gl,above=1.15mm of nc]{12};
+\node[gl,above=1.15mm of nd]{19};
+\node[gl,above=1.15mm of ne]{28};
+\node[gl,below=1.15mm of nf]{16};
+\node[gl,below=1.15mm of ng]{18};
+\node[gl,below=1.15mm of nh]{8};
+\node[gl,right=1.15mm of ni]{14};
+\end{tikzpicture}%

@@ -1,0 +1,10 @@
+\begin{tikzpicture}[]
+\node[gT](ns) at (0.000,0.000){s};
+\node[gT](na) at (1.235,1.140){a};
+\node[gT](nb) at (3.040,1.140){b};
+\node[gT](ng) at (4.275,0.000){g};
+\draw[gdfade] (ns) -- node[gw,pos=0.5]{10} (ng);
+\draw[gdtree] (ns) -- node[gw,pos=0.5]{3} (na);
+\draw[gdtree] (na) -- node[gw,pos=0.5]{2} (nb);
+\draw[gdtree] (nb) -- node[gw,pos=0.5]{3} (ng);
+\end{tikzpicture}%

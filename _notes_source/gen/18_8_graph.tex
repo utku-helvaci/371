@@ -1,0 +1,19 @@
+\begin{tikzpicture}[]
+\node[gW](nr) at (0.000,0.000){r};
+\node[gN](ns) at (1.950,0.000){s};
+\node[gW](nt) at (3.900,0.000){t};
+\node[gW](nx) at (5.850,0.000){x};
+\node[gW](ny) at (7.800,0.000){y};
+\node[gW](nz) at (9.750,0.000){z};
+\path (-0.33,-2.11) rectangle (10.08,1.04);
+\draw[gd] (nr) -- node[gw,pos=0.5]{5} (ns);
+\draw[gd] (nr) to[bend left=48] node[gw,pos=0.5]{3} (nt);
+\draw[gd] (ns) -- node[gw,pos=0.5]{2} (nt);
+\draw[gd] (ns) to[bend left=48] node[gw,pos=0.5]{6} (nx);
+\draw[gd] (nt) -- node[gw,pos=0.5]{7} (nx);
+\draw[gd,overlay] (nt) to[bend right=55,looseness=1.35] node[gw,pos=0.5]{4} (ny);
+\draw[gd,overlay] (nt) to[bend right=65,looseness=1.2] node[gw,pos=0.5]{2} (nz);
+\draw[gd] (nx) -- node[gw,pos=0.5]{\textminus{}1} (ny);
+\draw[gd] (nx) to[bend left=48] node[gw,pos=0.5]{1} (nz);
+\draw[gd] (ny) -- node[gw,pos=0.5]{\textminus{}2} (nz);
+\end{tikzpicture}%

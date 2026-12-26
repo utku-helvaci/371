@@ -1,0 +1,332 @@
+\documentclass[11pt]{article}
+\usepackage{cmpe371}
+\begin{document}
+\maketopic{18}{Shortest Paths}{Every edge has a length. Which way is the shortest?}
+  {the study book (chapter 31), the well-known examples of the textbook \emph{Introduction to Algorithms} (CLRS), and the graph of Lecture 7 Part II. No slide and no class photo shows this topic.}
+
+\section{The idea}
+The number on an edge is its length (or price, or time). The length of a way = the sum of its numbers.
+
+\noindent\side{.49}{\bad{Fewest edges:} 1 edge, length 10}{\fig{18_idea_few}}\hfill
+\side{.49}{\boldmath\good{Shortest way:} $3+2+3=8$}{\fig{18_idea_short}}
+
+\vspace{1mm}
+BFS (topic 13) counts only edges. It does not see the numbers, so we need new methods.
+
+\section{Words and symbols}
+\begin{itemize}
+\item $s$ = the start.\quad $w(u,v)$ = the number on the edge from $u$ to $v$ (\textbf{weight}).
+\item $d(v)$ = the shortest length to $v$ \textbf{so far}. At first $d(s)=0$, all others $\infty$ (not reached yet).
+\item $\pi(v)$ = \textbf{parent}: the vertex before $v$ on this way. Follow the parents back to $s$, and you have the way.
+\end{itemize}
+
+All methods use the same small step, \textbf{relax}: is it better to go over $u$?
+
+\begin{formulabox}[Relax the edge from u to v]
+\vspace{1mm}
+{\centering\large $d(v)\;=\;\min\{\;\squig[.45cm][-8mm][3cm]{d(v)}{the old value}\;,\;\;\squig[.45cm][6mm][4.6cm]{d(u)+w(u,v)}{first to $u$, then over the edge}\;\}$\par}
+\vspace{2mm}
+\noindent\side{.49}{\boldmath\good{Better:} $5+3=8<10$. Write 8, parent u}{\fig{18_relax_yes}}\hfill
+\side{.49}{\boldmath\bad{Not better:} $5+3=8>7$. Change nothing}{\fig{18_relax_no}}
+\end{formulabox}
+
+\noindent\begin{minipage}[c]{.62\linewidth}\raggedright
+\textbf{Negative weights} are possible (you get money back). But a \bad{\mbox{negative cycle}} is a problem. One round here costs \mbox{$1-3+1=-1$}. Two rounds cost $-2$, three rounds $-3$, and so on. There is \textbf{no} shortest way.
+\end{minipage}\hfill
+\begin{minipage}[c]{.34\linewidth}\centering\fig{18_negcycle}\end{minipage}
+
+\Needspace{6.5cm}
+\section{Which method do I need?}
+\cfig{18_which}
+
+\begin{keybox}
+\textbf{The pictures of this topic.} Small number at a vertex = $d$. \good{Green vertex} = finished. \now{Orange} = now, or a better value. \rd{Blue edge} = we looked, nothing changed. Dashed green edge = the best way so far.
+\end{keybox}
+
+\section{Dijkstra: always finish the nearest vertex}
+\begin{methodbox}[Dijkstra in four lines]
+\begin{enumerate}[label=\textcolor{c-good}{\textbf{\arabic*.}}]
+\item $d(s)=0$, all others $\infty$. All vertices are open.
+\item Take the open vertex with the \now{smallest} $d$. It is \good{finished}: its $d$ is final.
+\item Relax all its edges to open vertices.
+\item Repeat 2 and 3 until every vertex is finished.
+\end{enumerate}
+\textbf{Only if no weight is negative.}
+\end{methodbox}
+
+\begin{code}
+\cl{0}{\kw{DIJKSTRA}$(G,w,s)$}{all weights $\ge0$}
+\cl{1}{\kw{for} each vertex $v$:\enspace $d(v)=\infty$;\enspace $\pi(v)$ = null}{}
+\cl{1}{$d(s)=0$;\enspace $Q$ = all vertices}{$Q$ = the open vertices}
+\cl{1}{\kw{while} $Q$ is not empty:}{}
+\cl{2}{$u$ = \kw{EXTRACT\_MIN}$(Q)$}{the open vertex with the smallest $d$}
+\cl{2}{\kw{for} each $v$ in Adj$(u)$:}{its neighbours}
+\cl{3}{\kw{if} $d(u)+w(u,v)<d(v)$:\enspace $d(v)=d(u)+w(u,v)$;\enspace $\pi(v)=u$}{relax}
+\end{code}
+\begin{keybox}
+\textbf{Time:} $O(|V|^2)$ with a simple list, $O((|V|+|E|)\lg|V|)$ with a heap.\\
+\textbf{Why is the nearest open vertex finished?} Any other way to it goes through another open vertex first. That one is already as far away or farther, and the rest of the way cannot make the sum smaller.
+\end{keybox}
+
+\problem[11cm]{Five vertices with arrows, every step}{textbook example (CLRS)}
+Start at s.
+\cfig{18_1_graph}
+\fig{18_1_steps}
+
+\Needspace{7cm}
+\textbf{The same as a table, as in an exam.} \good{Green} = the vertex we take. \now{Orange} = a better value.\\
+The small letter is the parent.
+\cfig{18_1_table}
+
+\Needspace{7cm}
+\noindent\side{.49}{All shortest ways together: a tree}{\fig{18_1_result}}\hfill
+\side{.49}{From s to x: follow the parents back}{\fig{18_1_route}}
+
+\vspace{1mm}
+{\centering\answer{\fig{18_1_dist};\quad to x: \fig{18_1_way}}\par}
+
+\problem[12cm]{Nine vertices, no arrows}{study book, Example 31.3; graph of Problem 15.2}
+Start at a. Without arrows we may use every edge in both directions.
+\cfig{18_2_graph}
+\fig{18_2_steps}
+
+\cfig{18_2_table}
+
+\Needspace{6.5cm}
+\noindent\side{.49}{All shortest ways from a}{\fig{18_2_result}}\hfill
+\side{.49}{\boldmath From a to e: $8+1+2+10=21$}{\fig{18_2_route}}
+
+\vspace{1mm}
+{\centering\answer{\fig{18_2_dist}}\par}
+
+\begin{keybox}
+\textbf{This is not the minimum spanning tree} of Problem 15.2. That tree has the smallest \textbf{total} (37). This tree has the total 42, but every way \textbf{from a} is as short as possible.
+\end{keybox}
+
+\problem[12cm]{The same graph, start at i}{study book, Exercise 31.1}
+Which vertex is finished last?
+
+\fig{18_3_steps}
+
+\cfig{18_3_table}
+
+{\centering\answer{e is the last one, $d(\mathrm e)=16$:\enspace \fig{18_3_way}}\par}
+
+\problem[8cm]{Dijkstra is wrong with a negative weight}{study book, section 31.5}
+Start at s. The edge from b to a has the weight $-2$.
+
+\fig{18_4_steps}
+
+Dijkstra never opens a finished vertex again. So with negative weights use Bellman--Ford.
+
+\section{Bellman--Ford: all edges, again and again}
+\begin{methodbox}[Bellman--Ford in four lines]
+\begin{enumerate}[label=\textcolor{c-good}{\textbf{\arabic*.}}]
+\item $d(s)=0$, all others $\infty$. Write a list of all edges. Any order is fine.
+\item \textbf{One pass} = relax every edge of the list once.
+\item Make $|V|-1$ passes. If a pass changes nothing, you may stop.
+\item \textbf{Check:} make one more pass. Something still gets better? Then there is a \bad{negative cycle}.
+\end{enumerate}
+\end{methodbox}
+
+\begin{code}
+\cl{0}{\kw{BELLMAN\_FORD}$(G,w,s)$}{negative weights are allowed}
+\cl{1}{\kw{for} each vertex $v$:\enspace $d(v)=\infty$;\enspace $\pi(v)$ = null}{}
+\cl{1}{$d(s)=0$}{}
+\cl{1}{\kw{for} $i=1$ \kw{to} $|V|-1$:}{the passes}
+\cl{2}{\kw{for} each edge $(u,v)$:}{}
+\cl{3}{\kw{if} $d(u)+w(u,v)<d(v)$:\enspace $d(v)=d(u)+w(u,v)$;\enspace $\pi(v)=u$}{relax}
+\cl{1}{\kw{for} each edge $(u,v)$:}{the check}
+\cl{2}{\kw{if} $d(u)+w(u,v)<d(v)$:\enspace \kw{return} false}{negative cycle}
+\cl{1}{\kw{return} true}{all distances are right}
+\end{code}
+\begin{keybox}
+\textbf{Time} $\Theta(|V|\cdot|E|)$: slower than Dijkstra.\\
+\textbf{Why $|V|-1$ passes?} A shortest way has at most $|V|-1$ edges. Each pass makes at least one more edge of it right.
+\end{keybox}
+
+\problem[11cm]{Five vertices, every edge}{study book, Example 31.1}
+Start at s. Order of the edges: s$\to$u, s$\to$v, u$\to$w, v$\to$u, w$\to$x, v$\to$x, x$\to$w.
+\cfig{18_5_graph}
+\steprow{Pass 1: all seven edges}
+\fig{18_5_steps1}
+
+\steprow{Pass 2: all seven edges again}
+\fig{18_5_steps2}
+
+\Needspace{6.4cm}
+\textbf{Pass 3 changes nothing, so we may stop.} All calculations in one table (orange = better):
+\cfig{18_5_table}
+
+\Needspace{6cm}
+All shortest ways from s:
+\result{\fig{18_5_result}}{\fig{18_5_dist}}
+
+\problem[11cm]{The edges of s come last}{textbook example (CLRS)}
+Order: t$\to$x, t$\to$y, t$\to$z, x$\to$t, y$\to$x, y$\to$z, z$\to$x, z$\to$s, s$\to$t, s$\to$y. This is a bad order: at first t, x, y, z are all $\infty$, so pass 1 can only use the last two edges.
+\cfig{18_6_graph}
+
+\textbf{Only these seven steps change something:}
+
+\fig{18_6_steps}
+
+\Needspace{7.4cm}
+\textbf{All calculations.} Pass 5 is the check. It changes nothing, so there is no negative cycle.
+\cfig{18_6_table}
+
+\Needspace{6cm}
+All shortest ways from s:
+\result{\fig{18_6_result}}{\fig{18_6_dist}}
+
+\problem[13cm]{A negative cycle}{study book, after Example 31.1}
+The graph of Problem 18.5 with one more edge: x$\to$v with $-8$. It comes last in the list.
+
+\noindent\begin{minipage}[c]{.46\linewidth}\centering\fig{18_7_graph}\end{minipage}\hfill
+\begin{minipage}[c]{.5\linewidth}
+The \bad{red cycle} has the length\par
+\vspace{1mm}{\centering\boldmath\mbox{$-3-2+3-8=$ \bad{$-10$}.}\par}\vspace{1mm}
+So every round makes the values smaller. There are $|V|=5$ vertices, so after 4 passes the values should be final.
+\end{minipage}
+
+\fig{18_7_steps}
+
+\Needspace{7cm}
+\textbf{All calculations.} There is orange in every pass, also in pass 5:
+\cfig{18_7_table}
+
+{\centering\answer{there is a negative cycle, so there are no shortest ways}\par}
+
+\section{No cycle? Then one pass is enough}
+\begin{methodbox}[Shortest paths in a DAG]
+\begin{enumerate}[label=\textcolor{c-good}{\textbf{\arabic*.}}]
+\item Write the vertices in topological order (topic 17).
+\item $d(s)=0$, all others $\infty$.
+\item Go through the line from left to right. Relax all arrows of each vertex.
+\end{enumerate}
+When we come to a vertex, all ways into it are done. So its $d$ is final. Negative weights are fine: without a cycle there is no negative cycle.\quad \textbf{Time} $\Theta(|V|+|E|)$.
+\end{methodbox}
+
+\problem[10cm]{Six vertices in a line}{textbook example (CLRS)}
+Start at s. The order r, s, t, x, y, z is already topological: all arrows point to the right.
+\cfig{18_8_graph}
+\fig{18_8_steps}
+
+\Needspace{6cm}
+\cfig{18_8_table}
+\result{\fig{18_8_result}}{\fig{18_8_dist}}
+r stands before s, so we cannot reach it.
+
+\problem[12cm]{Nine vertices with arrows}{study book, Example 31.2}
+The graph of Problem 18.2, but every edge now has an arrow from the earlier to the later letter. So the alphabet is a topological order. Start at a.
+\cfig{18_9_graph}
+\fig{18_9_steps}
+
+\Needspace{10cm}
+\cfig{18_9_table}
+\result{\fig{18_9_result}}{\fig{18_9_dist}}
+Some ways are longer than in Problem 18.2 (e: 28, not 21). The arrows forbid the way h$\to$g.
+
+\section{All pairs: Floyd--Warshall}
+Now we want the shortest way from \textbf{every} vertex to \textbf{every} vertex. This is dynamic programming. In round $k$ the ways may also stop at vertex $k$.
+
+\begin{formulabox}
+\vspace{1mm}
+{\centering\large $\squig[.45cm][-9mm][4.2cm]{d^{(k)}_{ij}}{shortest way from $i$ to $j$, stops only at $1,\ldots,k$}\;=\;\min\{\;\squig[.45cm][-1mm][2.4cm]{d^{(k-1)}_{ij}}{not over $k$: the old value}\;,\;\;\squig[.45cm][9mm][4.4cm]{d^{(k-1)}_{ik}+d^{(k-1)}_{kj}}{over $k$: first from $i$ to $k$, then from $k$ to $j$}\;\}$\par}
+\vspace{2mm}
+\end{formulabox}
+
+\begin{methodbox}
+\begin{enumerate}[label=\textcolor{c-good}{\textbf{\arabic*.}}]
+\item Table $D^{(0)}$: row = from, column = to. An edge: its weight. No edge: $\infty$. Diagonal: 0.
+\item Round $k$: mark row $k$ and column $k$ \rd{blue}. They do not change in this round.
+\item For every other box: \rd{blue value in its row} + \rd{blue value in its column}. Smaller than the box? \now{Write the sum.}
+\item Do this for $k=1,2,\ldots,n$.
+\end{enumerate}
+A negative number on the diagonal at the end = a negative cycle.
+\end{methodbox}
+
+\begin{code}
+\cl{0}{\kw{FLOYD\_WARSHALL}$(W,n)$}{$W$ = the weights}
+\cl{1}{$D=W$}{}
+\cl{1}{\kw{for} $k=1$ \kw{to} $n$:}{the new stop}
+\cl{2}{\kw{for} $i=1$ \kw{to} $n$:\enspace \kw{for} $j=1$ \kw{to} $n$:}{every pair}
+\cl{3}{\kw{if} $D[i,k]+D[k,j]<D[i,j]$:\enspace $D[i,j]=D[i,k]+D[k,j]$}{shorter over $k$}
+\cl{1}{\kw{return} $D$}{}
+\end{code}
+\begin{keybox}
+\textbf{Time} $\Theta(n^3)$: three loops.\quad \textbf{Memory} $\Theta(n^2)$: the table.
+\end{keybox}
+
+\problem[11cm]{Four vertices, every round}{study book, Example 31.4}
+Left: the new stop $k$. Blue arrows go into it, orange arrows go out. Middle: all pairs that can go over $k$.
+
+\fig{18_10_steps}
+
+\Needspace{10cm}
+\textbf{And the way itself?} A second table $P$: $P[i,j]$ = the vertex before $j$ on the way from $i$. When the way over $k$ wins, copy $P[i,j]=P[k,j]$.
+
+\vspace{1mm}
+\noindent\side{.3}{Lengths}{\fig{18_10_D}}\hfill
+\side{.3}{Vertex before the last one}{\fig{18_10_P}}\hfill
+\side{.36}{\boldmath From 1 to 3: $3+1-5=-1$}{\fig{18_10_way}}
+
+\vspace{1.5mm}
+Read row 1 of $P$ backwards from 3: \quad $P[1,3]=4$,\quad $P[1,4]=2$,\quad $P[1,2]=1$.
+
+\vspace{1mm}
+{\centering\answer{shortest way from 1 to 3: 1$\to$2$\to$4$\to$3, length $-1$}\par}
+
+\problem[11cm]{Five vertices}{textbook example (CLRS)}
+\cfig{18_11_graph}
+\fig{18_11_steps}
+
+\Needspace{6cm}
+\noindent\side{.49}{Lengths}{\fig{18_11_D}}\hfill
+\side{.49}{Vertex before the last one}{\fig{18_11_P}}
+
+\vspace{2mm}
+Example, from 1 to 3:\quad $P[1,3]=4$,\quad $P[1,4]=5$,\quad $P[1,5]=1$.\quad So 1$\to$5$\to$4$\to$3, length $-4+6-5=-3$.
+
+\problem[9cm]{Who can reach whom? (Warshall)}{study book, Example 31.5}
+Only yes (1) or no (0). \textbf{Rule in round $k$:} from $i$ to $k$ is 1 \textbf{and} from $k$ to $j$ is 1? Then write 1 for $i$ to $j$.
+
+\fig{18_12_steps}
+
+{\centering\answer{3 can reach 1, 2 and 4. Nobody can reach 3.}\par}
+
+\section{All methods together}
+\begin{keybox}\centering
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Method} & \textbf{From where?} & \textbf{Weights} & \textbf{Time}\\\midrule
+BFS (topic 13) & one start & none, every edge counts 1 & $\Theta(|V|+|E|)$\\
+DAG, one pass & one start & any, but no cycles & $\Theta(|V|+|E|)$\\
+Dijkstra & one start & no negative weights & $O((|V|+|E|)\lg|V|)$ with a heap\\
+Bellman--Ford & one start & any; finds negative cycles & $\Theta(|V|\cdot|E|)$\\
+Floyd--Warshall & all pairs & any, but no negative cycle & $\Theta(|V|^3)$\\
+Warshall & all pairs & none: only yes or no & $\Theta(|V|^3)$\\\bottomrule
+\end{tabular}
+\end{keybox}
+
+\Needspace{12cm}
+\begin{trapbox}[Typical mistakes in the exam]
+\begin{itemize}
+\item Dijkstra: take the smallest $d$ of \textbf{all} open vertices, not only of the last neighbours.
+\item Dijkstra compares the whole way $d(u)+w(u,v)$. Prim (topic 15) compares only $w(u,v)$.
+\item A value is final when the vertex is \textbf{taken}, not when it is reached for the first time.
+\item Bellman--Ford: a new value counts at once, also for the next edge of the same pass.
+\item Floyd--Warshall: finish round $k$ for all pairs before you start round $k+1$.
+\end{itemize}
+\end{trapbox}
+
+\begin{sumbox}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\textbf{Relax} & $d(v)=\min\{d(v),\;d(u)+w(u,v)\}$; better: parent $\pi(v)=u$\\
+\textbf{Dijkstra} & finish the nearest open vertex, relax its edges. Weights $\ge0$\\
+\textbf{Bellman--Ford} & relax all edges, $|V|-1$ times. One more pass finds a negative cycle\\
+\textbf{DAG} & topological order, then one pass\\
+\textbf{Floyd--Warshall} & for each stop $k$ and each pair: $D[i,j]=\min\{D[i,j],\;D[i,k]+D[k,j]\}$\\
+\textbf{The way} & follow the parents back\\
+\end{tabularx}
+\end{sumbox}
+\end{document}

@@ -1,0 +1,11 @@
+\begin{tikzpicture}[]
+\node[draw=c-ink,fill=white,line width=.7pt,circle,minimum size=3.6mm,inner sep=0pt](ne) at (0.00,0.00){};
+\node[draw=c-bad,fill=c-badbg,line width=1pt,rounded corners=.7mm,minimum size=5.4mm,inner sep=0pt,font=\bfseries\footnotesize](n0e) at (-0.47,-0.80){p};
+\node[draw=c-ink,fill=white,line width=.7pt,circle,minimum size=3.6mm,inner sep=0pt](n1e) at (0.47,-0.80){};
+\node[draw=c-good,fill=c-goodbg,line width=1pt,rounded corners=.7mm,minimum size=5.4mm,inner sep=0pt,font=\bfseries\footnotesize](n01e) at (0.00,-1.60){q};
+\node[draw=c-good,fill=c-goodbg,line width=1pt,rounded corners=.7mm,minimum size=5.4mm,inner sep=0pt,font=\bfseries\footnotesize](n11e) at (0.95,-1.60){r};
+\draw[ge] (ne) -- node[pos=.5,anchor=south east,inner sep=.7pt,font=\bfseries\footnotesize]{0} (n0e);
+\draw[ge] (ne) -- node[pos=.5,anchor=south west,inner sep=.7pt,font=\bfseries\footnotesize]{1} (n1e);
+\draw[gbad,solid] (n0e) -- node[pos=.5,anchor=south west,inner sep=.7pt,font=\bfseries\footnotesize]{1} (n01e);
+\draw[ge] (n1e) -- node[pos=.5,anchor=south west,inner sep=.7pt,font=\bfseries\footnotesize]{1} (n11e);
+\end{tikzpicture}%

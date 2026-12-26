@@ -1,0 +1,17 @@
+\begin{tikzpicture}[]
+\tikzset{w/.style={font=\footnotesize,align=center,inner sep=1pt}}
+\node[draw=c-good,fill=c-goodbg,line width=1pt,circle,minimum size=4mm,inner sep=0pt,font=\bfseries\scriptsize](r0) at (1.125,0.000){};
+\node[draw=c-good,fill=c-goodbg,line width=1pt,rounded corners=.7mm,minimum width=6.2mm,minimum height=5.2mm,inner sep=0pt,align=center,font=\footnotesize](r1) at (0.000,-1.150){\textbf{A}};
+\node[draw=c-ink,fill=white,line width=.7pt,circle,minimum size=4mm,inner sep=0pt,font=\bfseries\scriptsize](r2) at (2.250,-1.150){};
+\node[draw=c-good,fill=c-goodbg,line width=1pt,rounded corners=.7mm,minimum width=6.2mm,minimum height=5.2mm,inner sep=0pt,align=center,font=\footnotesize](r3) at (1.500,-2.300){\textbf{B}};
+\node[draw=c-good,fill=c-goodbg,line width=1pt,rounded corners=.7mm,minimum width=6.2mm,minimum height=5.2mm,inner sep=0pt,align=center,font=\footnotesize](r4) at (3.000,-2.300){\textbf{N}};
+\draw[gtree] (r0) -- node[pos=.5,anchor=south east,inner sep=.7pt,font=\bfseries\footnotesize,text=c-ink]{0} (r1);
+\draw[gtree] (r0) -- node[pos=.5,anchor=south west,inner sep=.7pt,font=\bfseries\footnotesize,text=c-ink]{1} (r2);
+\draw[gtree] (r2) -- node[pos=.5,anchor=south east,inner sep=.7pt,font=\bfseries\footnotesize,text=c-ink]{0} (r3);
+\draw[gtree] (r2) -- node[pos=.5,anchor=south west,inner sep=.7pt,font=\bfseries\footnotesize,text=c-ink]{1} (r4);
+\draw[-{Stealth[length=1.5mm]},c-name] (-1.9,.55) node[w,left,text=c-name]{\textbf{root}: start here} to[bend left=12] (.85,.1);
+\draw[-{Stealth[length=1.5mm]},c-name] (-1.9,-.45) node[w,left,text=c-name]{\textbf{left} = 0} to (.2,-.55);
+\draw[-{Stealth[length=1.5mm]},c-name] (4.0,-.45) node[w,right,text=c-name]{\textbf{right} = 1} to (2.05,-.55);
+\draw[-{Stealth[length=1.5mm]},c-name] (4.0,-1.55) node[w,right,text=c-name,align=left]{\textbf{leaf}: a letter} to[bend left=8] (3.45,-2.05);
+\node[w,anchor=west,align=left] at (-4.75,-2.0){\textbf{Code} of a letter = the bits on\\the way down. N: right, right = \good{11}};
+\end{tikzpicture}%

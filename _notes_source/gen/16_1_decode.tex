@@ -1,0 +1,293 @@
+\begin{steps}{3}
+\step{Bit 1: 1}{\begin{tikzpicture}[]
+\node[draw=c-now,fill=c-nowbg,line width=1.2pt,minimum width=3.7mm,minimum height=4.4mm,inner sep=0pt,font=\footnotesize\bfseries] at (0.200,0){1};
+\node[draw=c-ink,fill=white,line width=.7pt,minimum width=3.7mm,minimum height=4.4mm,inner sep=0pt,font=\footnotesize] at (0.600,0){1};
+\node[draw=c-ink,fill=white,line width=.7pt,minimum width=3.7mm,minimum height=4.4mm,inner sep=0pt,font=\footnotesize] at (1.000,0){1};
+\node[draw=c-ink,fill=white,line width=.7pt,minimum width=3.7mm,minimum height=4.4mm,inner sep=0pt,font=\footnotesize] at (1.400,0){1};
+\node[draw=c-ink,fill=white,line width=.7pt,minimum width=3.7mm,minimum height=4.4mm,inner sep=0pt,font=\footnotesize] at (1.800,0){0};
+\node[draw=c-ink,fill=white,line width=.7pt,minimum width=3.7mm,minimum height=4.4mm,inner sep=0pt,font=\footnotesize] at (2.200,0){1};
+\node[draw=c-ink,fill=white,line width=.7pt,minimum width=3.7mm,minimum height=4.4mm,inner sep=0pt,font=\footnotesize] at (2.600,0){1};
+\node[draw=c-ink,fill=white,line width=.7pt,minimum width=3.7mm,minimum height=4.4mm,inner sep=0pt,font=\footnotesize] at (3.000,0){1};
+\node[draw=c-ink,fill=white,line width=.7pt,minimum width=3.7mm,minimum height=4.4mm,inner sep=0pt,font=\footnotesize] at (3.400,0){0};
+\path (0,.25) rectangle (3.60,-.7);
+\end{tikzpicture}\par\vspace{1.2mm}\begin{tikzpicture}[]
+\node[draw=c-now,fill=c-nowbg,line width=1.2pt,circle,minimum size=4mm,inner sep=0pt,font=\bfseries\scriptsize](r0) at (0.919,0.000){};
+\node[draw=c-mute,fill=c-soft,line width=.6pt,rounded corners=.7mm,minimum width=6.2mm,minimum height=5.2mm,inner sep=0pt,align=center,font=\footnotesize](r1) at (0.000,-0.780){\textbf{a}};
+\node[draw=c-now,fill=c-nowbg,line width=1.2pt,circle,minimum size=4mm,inner sep=0pt,font=\bfseries\scriptsize](r2) at (1.837,-0.780){};
+\node[draw=c-now,line width=1.4pt,circle,minimum size=6.2mm,inner sep=0pt] at (r2){};
+\node[draw=c-mute,fill=c-soft,line width=.6pt,rounded corners=.7mm,minimum width=6.2mm,minimum height=5.2mm,inner sep=0pt,align=center,font=\footnotesize](r3) at (0.980,-1.560){\textbf{e}};
+\node[draw=c-ink,fill=white,line width=.7pt,circle,minimum size=4mm,inner sep=0pt,font=\bfseries\scriptsize](r4) at (2.695,-1.560){};
+\node[draw=c-mute,fill=c-soft,line width=.6pt,rounded corners=.7mm,minimum width=6.2mm,minimum height=5.2mm,inner sep=0pt,align=center,font=\footnotesize](r5) at (1.960,-2.340){\textbf{d}};
+\node[draw=c-ink,fill=white,line width=.7pt,circle,minimum size=4mm,inner sep=0pt,font=\bfseries\scriptsize](r6) at (3.430,-2.340){};
+\node[draw=c-mute,fill=c-soft,line width=.6pt,rounded corners=.7mm,minimum width=6.2mm,minimum height=5.2mm,inner sep=0pt,align=center,font=\footnotesize](r7) at (2.940,-3.120){\textbf{b}};
+\node[draw=c-mute,fill=c-soft,line width=.6pt,rounded corners=.7mm,minimum width=6.2mm,minimum height=5.2mm,inner sep=0pt,align=center,font=\footnotesize](r8) at (3.920,-3.120){\textbf{c}};
+\draw[ge] (r0) -- node[pos=.5,anchor=south east,inner sep=.7pt,font=\bfseries\footnotesize,text=c-ink]{0} (r1);
+\draw[gnow] (r0) -- node[pos=.5,anchor=south west,inner sep=.7pt,font=\bfseries\footnotesize,text=c-now]{1} (r2);
+\draw[ge] (r2) -- node[pos=.5,anchor=south east,inner sep=.7pt,font=\bfseries\footnotesize,text=c-ink]{0} (r3);
+\draw[ge] (r2) -- node[pos=.5,anchor=south west,inner sep=.7pt,font=\bfseries\footnotesize,text=c-ink]{1} (r4);
+\draw[ge] (r4) -- node[pos=.5,anchor=south east,inner sep=.7pt,font=\bfseries\footnotesize,text=c-ink]{0} (r5);
+\draw[ge] (r4) -- node[pos=.5,anchor=south west,inner sep=.7pt,font=\bfseries\footnotesize,text=c-ink]{1} (r6);
+\draw[ge] (r6) -- node[pos=.5,anchor=south east,inner sep=.7pt,font=\bfseries\footnotesize,text=c-ink]{0} (r7);
+\draw[ge] (r6) -- node[pos=.5,anchor=south west,inner sep=.7pt,font=\bfseries\footnotesize,text=c-ink]{1} (r8);
+\end{tikzpicture}\capt{Go right. No letter yet.}}
+\step{Bit 2: 1}{\begin{tikzpicture}[]
+\node[draw=c-mute,fill=c-soft,line width=.6pt,minimum width=3.7mm,minimum height=4.4mm,inner sep=0pt,font=\footnotesize] at (0.200,0){1};
+\node[draw=c-now,fill=c-nowbg,line width=1.2pt,minimum width=3.7mm,minimum height=4.4mm,inner sep=0pt,font=\footnotesize\bfseries] at (0.600,0){1};
+\node[draw=c-ink,fill=white,line width=.7pt,minimum width=3.7mm,minimum height=4.4mm,inner sep=0pt,font=\footnotesize] at (1.000,0){1};
+\node[draw=c-ink,fill=white,line width=.7pt,minimum width=3.7mm,minimum height=4.4mm,inner sep=0pt,font=\footnotesize] at (1.400,0){1};
+\node[draw=c-ink,fill=white,line width=.7pt,minimum width=3.7mm,minimum height=4.4mm,inner sep=0pt,font=\footnotesize] at (1.800,0){0};
+\node[draw=c-ink,fill=white,line width=.7pt,minimum width=3.7mm,minimum height=4.4mm,inner sep=0pt,font=\footnotesize] at (2.200,0){1};
+\node[draw=c-ink,fill=white,line width=.7pt,minimum width=3.7mm,minimum height=4.4mm,inner sep=0pt,font=\footnotesize] at (2.600,0){1};
+\node[draw=c-ink,fill=white,line width=.7pt,minimum width=3.7mm,minimum height=4.4mm,inner sep=0pt,font=\footnotesize] at (3.000,0){1};
+\node[draw=c-ink,fill=white,line width=.7pt,minimum width=3.7mm,minimum height=4.4mm,inner sep=0pt,font=\footnotesize] at (3.400,0){0};
+\path (0,.25) rectangle (3.60,-.7);
+\end{tikzpicture}\par\vspace{1.2mm}\begin{tikzpicture}[]
+\node[draw=c-now,fill=c-nowbg,line width=1.2pt,circle,minimum size=4mm,inner sep=0pt,font=\bfseries\scriptsize](r0) at (0.919,0.000){};
+\node[draw=c-mute,fill=c-soft,line width=.6pt,rounded corners=.7mm,minimum width=6.2mm,minimum height=5.2mm,inner sep=0pt,align=center,font=\footnotesize](r1) at (0.000,-0.780){\textbf{a}};
+\node[draw=c-now,fill=c-nowbg,line width=1.2pt,circle,minimum size=4mm,inner sep=0pt,font=\bfseries\scriptsize](r2) at (1.837,-0.780){};
+\node[draw=c-mute,fill=c-soft,line width=.6pt,rounded corners=.7mm,minimum width=6.2mm,minimum height=5.2mm,inner sep=0pt,align=center,font=\footnotesize](r3) at (0.980,-1.560){\textbf{e}};
+\node[draw=c-now,fill=c-nowbg,line width=1.2pt,circle,minimum size=4mm,inner sep=0pt,font=\bfseries\scriptsize](r4) at (2.695,-1.560){};
+\node[draw=c-now,line width=1.4pt,circle,minimum size=6.2mm,inner sep=0pt] at (r4){};
+\node[draw=c-mute,fill=c-soft,line width=.6pt,rounded corners=.7mm,minimum width=6.2mm,minimum height=5.2mm,inner sep=0pt,align=center,font=\footnotesize](r5) at (1.960,-2.340){\textbf{d}};
+\node[draw=c-ink,fill=white,line width=.7pt,circle,minimum size=4mm,inner sep=0pt,font=\bfseries\scriptsize](r6) at (3.430,-2.340){};
+\node[draw=c-mute,fill=c-soft,line width=.6pt,rounded corners=.7mm,minimum width=6.2mm,minimum height=5.2mm,inner sep=0pt,align=center,font=\footnotesize](r7) at (2.940,-3.120){\textbf{b}};
+\node[draw=c-mute,fill=c-soft,line width=.6pt,rounded corners=.7mm,minimum width=6.2mm,minimum height=5.2mm,inner sep=0pt,align=center,font=\footnotesize](r8) at (3.920,-3.120){\textbf{c}};
+\draw[ge] (r0) -- node[pos=.5,anchor=south east,inner sep=.7pt,font=\bfseries\footnotesize,text=c-ink]{0} (r1);
+\draw[gnow] (r0) -- node[pos=.5,anchor=south west,inner sep=.7pt,font=\bfseries\footnotesize,text=c-now]{1} (r2);
+\draw[ge] (r2) -- node[pos=.5,anchor=south east,inner sep=.7pt,font=\bfseries\footnotesize,text=c-ink]{0} (r3);
+\draw[gnow] (r2) -- node[pos=.5,anchor=south west,inner sep=.7pt,font=\bfseries\footnotesize,text=c-now]{1} (r4);
+\draw[ge] (r4) -- node[pos=.5,anchor=south east,inner sep=.7pt,font=\bfseries\footnotesize,text=c-ink]{0} (r5);
+\draw[ge] (r4) -- node[pos=.5,anchor=south west,inner sep=.7pt,font=\bfseries\footnotesize,text=c-ink]{1} (r6);
+\draw[ge] (r6) -- node[pos=.5,anchor=south east,inner sep=.7pt,font=\bfseries\footnotesize,text=c-ink]{0} (r7);
+\draw[ge] (r6) -- node[pos=.5,anchor=south west,inner sep=.7pt,font=\bfseries\footnotesize,text=c-ink]{1} (r8);
+\end{tikzpicture}\capt{Go right. No letter yet.}}
+\step{Bit 3: 1}{\begin{tikzpicture}[]
+\node[draw=c-mute,fill=c-soft,line width=.6pt,minimum width=3.7mm,minimum height=4.4mm,inner sep=0pt,font=\footnotesize] at (0.200,0){1};
+\node[draw=c-mute,fill=c-soft,line width=.6pt,minimum width=3.7mm,minimum height=4.4mm,inner sep=0pt,font=\footnotesize] at (0.600,0){1};
+\node[draw=c-now,fill=c-nowbg,line width=1.2pt,minimum width=3.7mm,minimum height=4.4mm,inner sep=0pt,font=\footnotesize\bfseries] at (1.000,0){1};
+\node[draw=c-ink,fill=white,line width=.7pt,minimum width=3.7mm,minimum height=4.4mm,inner sep=0pt,font=\footnotesize] at (1.400,0){1};
+\node[draw=c-ink,fill=white,line width=.7pt,minimum width=3.7mm,minimum height=4.4mm,inner sep=0pt,font=\footnotesize] at (1.800,0){0};
+\node[draw=c-ink,fill=white,line width=.7pt,minimum width=3.7mm,minimum height=4.4mm,inner sep=0pt,font=\footnotesize] at (2.200,0){1};
+\node[draw=c-ink,fill=white,line width=.7pt,minimum width=3.7mm,minimum height=4.4mm,inner sep=0pt,font=\footnotesize] at (2.600,0){1};
+\node[draw=c-ink,fill=white,line width=.7pt,minimum width=3.7mm,minimum height=4.4mm,inner sep=0pt,font=\footnotesize] at (3.000,0){1};
+\node[draw=c-ink,fill=white,line width=.7pt,minimum width=3.7mm,minimum height=4.4mm,inner sep=0pt,font=\footnotesize] at (3.400,0){0};
+\path (0,.25) rectangle (3.60,-.7);
+\end{tikzpicture}\par\vspace{1.2mm}\begin{tikzpicture}[]
+\node[draw=c-now,fill=c-nowbg,line width=1.2pt,circle,minimum size=4mm,inner sep=0pt,font=\bfseries\scriptsize](r0) at (0.919,0.000){};
+\node[draw=c-mute,fill=c-soft,line width=.6pt,rounded corners=.7mm,minimum width=6.2mm,minimum height=5.2mm,inner sep=0pt,align=center,font=\footnotesize](r1) at (0.000,-0.780){\textbf{a}};
+\node[draw=c-now,fill=c-nowbg,line width=1.2pt,circle,minimum size=4mm,inner sep=0pt,font=\bfseries\scriptsize](r2) at (1.837,-0.780){};
+\node[draw=c-mute,fill=c-soft,line width=.6pt,rounded corners=.7mm,minimum width=6.2mm,minimum height=5.2mm,inner sep=0pt,align=center,font=\footnotesize](r3) at (0.980,-1.560){\textbf{e}};
+\node[draw=c-now,fill=c-nowbg,line width=1.2pt,circle,minimum size=4mm,inner sep=0pt,font=\bfseries\scriptsize](r4) at (2.695,-1.560){};
+\node[draw=c-mute,fill=c-soft,line width=.6pt,rounded corners=.7mm,minimum width=6.2mm,minimum height=5.2mm,inner sep=0pt,align=center,font=\footnotesize](r5) at (1.960,-2.340){\textbf{d}};
+\node[draw=c-now,fill=c-nowbg,line width=1.2pt,circle,minimum size=4mm,inner sep=0pt,font=\bfseries\scriptsize](r6) at (3.430,-2.340){};
+\node[draw=c-now,line width=1.4pt,circle,minimum size=6.2mm,inner sep=0pt] at (r6){};
+\node[draw=c-mute,fill=c-soft,line width=.6pt,rounded corners=.7mm,minimum width=6.2mm,minimum height=5.2mm,inner sep=0pt,align=center,font=\footnotesize](r7) at (2.940,-3.120){\textbf{b}};
+\node[draw=c-mute,fill=c-soft,line width=.6pt,rounded corners=.7mm,minimum width=6.2mm,minimum height=5.2mm,inner sep=0pt,align=center,font=\footnotesize](r8) at (3.920,-3.120){\textbf{c}};
+\draw[ge] (r0) -- node[pos=.5,anchor=south east,inner sep=.7pt,font=\bfseries\footnotesize,text=c-ink]{0} (r1);
+\draw[gnow] (r0) -- node[pos=.5,anchor=south west,inner sep=.7pt,font=\bfseries\footnotesize,text=c-now]{1} (r2);
+\draw[ge] (r2) -- node[pos=.5,anchor=south east,inner sep=.7pt,font=\bfseries\footnotesize,text=c-ink]{0} (r3);
+\draw[gnow] (r2) -- node[pos=.5,anchor=south west,inner sep=.7pt,font=\bfseries\footnotesize,text=c-now]{1} (r4);
+\draw[ge] (r4) -- node[pos=.5,anchor=south east,inner sep=.7pt,font=\bfseries\footnotesize,text=c-ink]{0} (r5);
+\draw[gnow] (r4) -- node[pos=.5,anchor=south west,inner sep=.7pt,font=\bfseries\footnotesize,text=c-now]{1} (r6);
+\draw[ge] (r6) -- node[pos=.5,anchor=south east,inner sep=.7pt,font=\bfseries\footnotesize,text=c-ink]{0} (r7);
+\draw[ge] (r6) -- node[pos=.5,anchor=south west,inner sep=.7pt,font=\bfseries\footnotesize,text=c-ink]{1} (r8);
+\end{tikzpicture}\capt{Go right. No letter yet.}}
+\step{Bit 4: 1}{\begin{tikzpicture}[]
+\node[draw=c-mute,fill=c-soft,line width=.6pt,minimum width=3.7mm,minimum height=4.4mm,inner sep=0pt,font=\footnotesize] at (0.200,0){1};
+\node[draw=c-mute,fill=c-soft,line width=.6pt,minimum width=3.7mm,minimum height=4.4mm,inner sep=0pt,font=\footnotesize] at (0.600,0){1};
+\node[draw=c-mute,fill=c-soft,line width=.6pt,minimum width=3.7mm,minimum height=4.4mm,inner sep=0pt,font=\footnotesize] at (1.000,0){1};
+\node[draw=c-now,fill=c-nowbg,line width=1.2pt,minimum width=3.7mm,minimum height=4.4mm,inner sep=0pt,font=\footnotesize\bfseries] at (1.400,0){1};
+\node[draw=c-ink,fill=white,line width=.7pt,minimum width=3.7mm,minimum height=4.4mm,inner sep=0pt,font=\footnotesize] at (1.800,0){0};
+\node[draw=c-ink,fill=white,line width=.7pt,minimum width=3.7mm,minimum height=4.4mm,inner sep=0pt,font=\footnotesize] at (2.200,0){1};
+\node[draw=c-ink,fill=white,line width=.7pt,minimum width=3.7mm,minimum height=4.4mm,inner sep=0pt,font=\footnotesize] at (2.600,0){1};
+\node[draw=c-ink,fill=white,line width=.7pt,minimum width=3.7mm,minimum height=4.4mm,inner sep=0pt,font=\footnotesize] at (3.000,0){1};
+\node[draw=c-ink,fill=white,line width=.7pt,minimum width=3.7mm,minimum height=4.4mm,inner sep=0pt,font=\footnotesize] at (3.400,0){0};
+\node[draw=c-good,fill=c-goodbg,line width=1pt,rounded corners=.5mm,minimum width=15.5mm,minimum height=4.2mm,inner sep=0pt,font=\bfseries\footnotesize] at (0.800,-.47){c};
+\path (0,.25) rectangle (3.60,-.7);
+\end{tikzpicture}\par\vspace{1.2mm}\begin{tikzpicture}[]
+\node[draw=c-now,fill=c-nowbg,line width=1.2pt,circle,minimum size=4mm,inner sep=0pt,font=\bfseries\scriptsize](r0) at (0.919,0.000){};
+\node[draw=c-mute,fill=c-soft,line width=.6pt,rounded corners=.7mm,minimum width=6.2mm,minimum height=5.2mm,inner sep=0pt,align=center,font=\footnotesize](r1) at (0.000,-0.780){\textbf{a}};
+\node[draw=c-now,fill=c-nowbg,line width=1.2pt,circle,minimum size=4mm,inner sep=0pt,font=\bfseries\scriptsize](r2) at (1.837,-0.780){};
+\node[draw=c-mute,fill=c-soft,line width=.6pt,rounded corners=.7mm,minimum width=6.2mm,minimum height=5.2mm,inner sep=0pt,align=center,font=\footnotesize](r3) at (0.980,-1.560){\textbf{e}};
+\node[draw=c-now,fill=c-nowbg,line width=1.2pt,circle,minimum size=4mm,inner sep=0pt,font=\bfseries\scriptsize](r4) at (2.695,-1.560){};
+\node[draw=c-mute,fill=c-soft,line width=.6pt,rounded corners=.7mm,minimum width=6.2mm,minimum height=5.2mm,inner sep=0pt,align=center,font=\footnotesize](r5) at (1.960,-2.340){\textbf{d}};
+\node[draw=c-now,fill=c-nowbg,line width=1.2pt,circle,minimum size=4mm,inner sep=0pt,font=\bfseries\scriptsize](r6) at (3.430,-2.340){};
+\node[draw=c-mute,fill=c-soft,line width=.6pt,rounded corners=.7mm,minimum width=6.2mm,minimum height=5.2mm,inner sep=0pt,align=center,font=\footnotesize](r7) at (2.940,-3.120){\textbf{b}};
+\node[draw=c-good,fill=c-goodbg,line width=1pt,rounded corners=.7mm,minimum width=6.2mm,minimum height=5.2mm,inner sep=0pt,align=center,font=\footnotesize](r8) at (3.920,-3.120){\textbf{c}};
+\node[draw=c-now,line width=1.4pt,circle,minimum size=9.6mm,inner sep=0pt] at (r8){};
+\draw[ge] (r0) -- node[pos=.5,anchor=south east,inner sep=.7pt,font=\bfseries\footnotesize,text=c-ink]{0} (r1);
+\draw[gnow] (r0) -- node[pos=.5,anchor=south west,inner sep=.7pt,font=\bfseries\footnotesize,text=c-now]{1} (r2);
+\draw[ge] (r2) -- node[pos=.5,anchor=south east,inner sep=.7pt,font=\bfseries\footnotesize,text=c-ink]{0} (r3);
+\draw[gnow] (r2) -- node[pos=.5,anchor=south west,inner sep=.7pt,font=\bfseries\footnotesize,text=c-now]{1} (r4);
+\draw[ge] (r4) -- node[pos=.5,anchor=south east,inner sep=.7pt,font=\bfseries\footnotesize,text=c-ink]{0} (r5);
+\draw[gnow] (r4) -- node[pos=.5,anchor=south west,inner sep=.7pt,font=\bfseries\footnotesize,text=c-now]{1} (r6);
+\draw[ge] (r6) -- node[pos=.5,anchor=south east,inner sep=.7pt,font=\bfseries\footnotesize,text=c-ink]{0} (r7);
+\draw[gnow] (r6) -- node[pos=.5,anchor=south west,inner sep=.7pt,font=\bfseries\footnotesize,text=c-now]{1} (r8);
+\end{tikzpicture}\capt{Right to a leaf: \good{c}. Back to the root.}}
+\step{Bit 5: 0}{\begin{tikzpicture}[]
+\node[draw=c-mute,fill=c-soft,line width=.6pt,minimum width=3.7mm,minimum height=4.4mm,inner sep=0pt,font=\footnotesize] at (0.200,0){1};
+\node[draw=c-mute,fill=c-soft,line width=.6pt,minimum width=3.7mm,minimum height=4.4mm,inner sep=0pt,font=\footnotesize] at (0.600,0){1};
+\node[draw=c-mute,fill=c-soft,line width=.6pt,minimum width=3.7mm,minimum height=4.4mm,inner sep=0pt,font=\footnotesize] at (1.000,0){1};
+\node[draw=c-mute,fill=c-soft,line width=.6pt,minimum width=3.7mm,minimum height=4.4mm,inner sep=0pt,font=\footnotesize] at (1.400,0){1};
+\node[draw=c-now,fill=c-nowbg,line width=1.2pt,minimum width=3.7mm,minimum height=4.4mm,inner sep=0pt,font=\footnotesize\bfseries] at (1.800,0){0};
+\node[draw=c-ink,fill=white,line width=.7pt,minimum width=3.7mm,minimum height=4.4mm,inner sep=0pt,font=\footnotesize] at (2.200,0){1};
+\node[draw=c-ink,fill=white,line width=.7pt,minimum width=3.7mm,minimum height=4.4mm,inner sep=0pt,font=\footnotesize] at (2.600,0){1};
+\node[draw=c-ink,fill=white,line width=.7pt,minimum width=3.7mm,minimum height=4.4mm,inner sep=0pt,font=\footnotesize] at (3.000,0){1};
+\node[draw=c-ink,fill=white,line width=.7pt,minimum width=3.7mm,minimum height=4.4mm,inner sep=0pt,font=\footnotesize] at (3.400,0){0};
+\node[draw=c-good,fill=c-goodbg,line width=1pt,rounded corners=.5mm,minimum width=15.5mm,minimum height=4.2mm,inner sep=0pt,font=\bfseries\footnotesize] at (0.800,-.47){c};
+\node[draw=c-good,fill=c-goodbg,line width=1pt,rounded corners=.5mm,minimum width=3.5mm,minimum height=4.2mm,inner sep=0pt,font=\bfseries\footnotesize] at (1.800,-.47){a};
+\path (0,.25) rectangle (3.60,-.7);
+\end{tikzpicture}\par\vspace{1.2mm}\begin{tikzpicture}[]
+\node[draw=c-now,fill=c-nowbg,line width=1.2pt,circle,minimum size=4mm,inner sep=0pt,font=\bfseries\scriptsize](r0) at (0.919,0.000){};
+\node[draw=c-good,fill=c-goodbg,line width=1pt,rounded corners=.7mm,minimum width=6.2mm,minimum height=5.2mm,inner sep=0pt,align=center,font=\footnotesize](r1) at (0.000,-0.780){\textbf{a}};
+\node[draw=c-now,line width=1.4pt,circle,minimum size=9.6mm,inner sep=0pt] at (r1){};
+\node[draw=c-ink,fill=white,line width=.7pt,circle,minimum size=4mm,inner sep=0pt,font=\bfseries\scriptsize](r2) at (1.837,-0.780){};
+\node[draw=c-mute,fill=c-soft,line width=.6pt,rounded corners=.7mm,minimum width=6.2mm,minimum height=5.2mm,inner sep=0pt,align=center,font=\footnotesize](r3) at (0.980,-1.560){\textbf{e}};
+\node[draw=c-ink,fill=white,line width=.7pt,circle,minimum size=4mm,inner sep=0pt,font=\bfseries\scriptsize](r4) at (2.695,-1.560){};
+\node[draw=c-mute,fill=c-soft,line width=.6pt,rounded corners=.7mm,minimum width=6.2mm,minimum height=5.2mm,inner sep=0pt,align=center,font=\footnotesize](r5) at (1.960,-2.340){\textbf{d}};
+\node[draw=c-ink,fill=white,line width=.7pt,circle,minimum size=4mm,inner sep=0pt,font=\bfseries\scriptsize](r6) at (3.430,-2.340){};
+\node[draw=c-mute,fill=c-soft,line width=.6pt,rounded corners=.7mm,minimum width=6.2mm,minimum height=5.2mm,inner sep=0pt,align=center,font=\footnotesize](r7) at (2.940,-3.120){\textbf{b}};
+\node[draw=c-mute,fill=c-soft,line width=.6pt,rounded corners=.7mm,minimum width=6.2mm,minimum height=5.2mm,inner sep=0pt,align=center,font=\footnotesize](r8) at (3.920,-3.120){\textbf{c}};
+\draw[gnow] (r0) -- node[pos=.5,anchor=south east,inner sep=.7pt,font=\bfseries\footnotesize,text=c-now]{0} (r1);
+\draw[ge] (r0) -- node[pos=.5,anchor=south west,inner sep=.7pt,font=\bfseries\footnotesize,text=c-ink]{1} (r2);
+\draw[ge] (r2) -- node[pos=.5,anchor=south east,inner sep=.7pt,font=\bfseries\footnotesize,text=c-ink]{0} (r3);
+\draw[ge] (r2) -- node[pos=.5,anchor=south west,inner sep=.7pt,font=\bfseries\footnotesize,text=c-ink]{1} (r4);
+\draw[ge] (r4) -- node[pos=.5,anchor=south east,inner sep=.7pt,font=\bfseries\footnotesize,text=c-ink]{0} (r5);
+\draw[ge] (r4) -- node[pos=.5,anchor=south west,inner sep=.7pt,font=\bfseries\footnotesize,text=c-ink]{1} (r6);
+\draw[ge] (r6) -- node[pos=.5,anchor=south east,inner sep=.7pt,font=\bfseries\footnotesize,text=c-ink]{0} (r7);
+\draw[ge] (r6) -- node[pos=.5,anchor=south west,inner sep=.7pt,font=\bfseries\footnotesize,text=c-ink]{1} (r8);
+\end{tikzpicture}\capt{Left to a leaf: \good{a}. Back to the root.}}
+\step{Bit 6: 1}{\begin{tikzpicture}[]
+\node[draw=c-mute,fill=c-soft,line width=.6pt,minimum width=3.7mm,minimum height=4.4mm,inner sep=0pt,font=\footnotesize] at (0.200,0){1};
+\node[draw=c-mute,fill=c-soft,line width=.6pt,minimum width=3.7mm,minimum height=4.4mm,inner sep=0pt,font=\footnotesize] at (0.600,0){1};
+\node[draw=c-mute,fill=c-soft,line width=.6pt,minimum width=3.7mm,minimum height=4.4mm,inner sep=0pt,font=\footnotesize] at (1.000,0){1};
+\node[draw=c-mute,fill=c-soft,line width=.6pt,minimum width=3.7mm,minimum height=4.4mm,inner sep=0pt,font=\footnotesize] at (1.400,0){1};
+\node[draw=c-mute,fill=c-soft,line width=.6pt,minimum width=3.7mm,minimum height=4.4mm,inner sep=0pt,font=\footnotesize] at (1.800,0){0};
+\node[draw=c-now,fill=c-nowbg,line width=1.2pt,minimum width=3.7mm,minimum height=4.4mm,inner sep=0pt,font=\footnotesize\bfseries] at (2.200,0){1};
+\node[draw=c-ink,fill=white,line width=.7pt,minimum width=3.7mm,minimum height=4.4mm,inner sep=0pt,font=\footnotesize] at (2.600,0){1};
+\node[draw=c-ink,fill=white,line width=.7pt,minimum width=3.7mm,minimum height=4.4mm,inner sep=0pt,font=\footnotesize] at (3.000,0){1};
+\node[draw=c-ink,fill=white,line width=.7pt,minimum width=3.7mm,minimum height=4.4mm,inner sep=0pt,font=\footnotesize] at (3.400,0){0};
+\node[draw=c-good,fill=c-goodbg,line width=1pt,rounded corners=.5mm,minimum width=15.5mm,minimum height=4.2mm,inner sep=0pt,font=\bfseries\footnotesize] at (0.800,-.47){c};
+\node[draw=c-good,fill=c-goodbg,line width=1pt,rounded corners=.5mm,minimum width=3.5mm,minimum height=4.2mm,inner sep=0pt,font=\bfseries\footnotesize] at (1.800,-.47){a};
+\path (0,.25) rectangle (3.60,-.7);
+\end{tikzpicture}\par\vspace{1.2mm}\begin{tikzpicture}[]
+\node[draw=c-now,fill=c-nowbg,line width=1.2pt,circle,minimum size=4mm,inner sep=0pt,font=\bfseries\scriptsize](r0) at (0.919,0.000){};
+\node[draw=c-mute,fill=c-soft,line width=.6pt,rounded corners=.7mm,minimum width=6.2mm,minimum height=5.2mm,inner sep=0pt,align=center,font=\footnotesize](r1) at (0.000,-0.780){\textbf{a}};
+\node[draw=c-now,fill=c-nowbg,line width=1.2pt,circle,minimum size=4mm,inner sep=0pt,font=\bfseries\scriptsize](r2) at (1.837,-0.780){};
+\node[draw=c-now,line width=1.4pt,circle,minimum size=6.2mm,inner sep=0pt] at (r2){};
+\node[draw=c-mute,fill=c-soft,line width=.6pt,rounded corners=.7mm,minimum width=6.2mm,minimum height=5.2mm,inner sep=0pt,align=center,font=\footnotesize](r3) at (0.980,-1.560){\textbf{e}};
+\node[draw=c-ink,fill=white,line width=.7pt,circle,minimum size=4mm,inner sep=0pt,font=\bfseries\scriptsize](r4) at (2.695,-1.560){};
+\node[draw=c-mute,fill=c-soft,line width=.6pt,rounded corners=.7mm,minimum width=6.2mm,minimum height=5.2mm,inner sep=0pt,align=center,font=\footnotesize](r5) at (1.960,-2.340){\textbf{d}};
+\node[draw=c-ink,fill=white,line width=.7pt,circle,minimum size=4mm,inner sep=0pt,font=\bfseries\scriptsize](r6) at (3.430,-2.340){};
+\node[draw=c-mute,fill=c-soft,line width=.6pt,rounded corners=.7mm,minimum width=6.2mm,minimum height=5.2mm,inner sep=0pt,align=center,font=\footnotesize](r7) at (2.940,-3.120){\textbf{b}};
+\node[draw=c-mute,fill=c-soft,line width=.6pt,rounded corners=.7mm,minimum width=6.2mm,minimum height=5.2mm,inner sep=0pt,align=center,font=\footnotesize](r8) at (3.920,-3.120){\textbf{c}};
+\draw[ge] (r0) -- node[pos=.5,anchor=south east,inner sep=.7pt,font=\bfseries\footnotesize,text=c-ink]{0} (r1);
+\draw[gnow] (r0) -- node[pos=.5,anchor=south west,inner sep=.7pt,font=\bfseries\footnotesize,text=c-now]{1} (r2);
+\draw[ge] (r2) -- node[pos=.5,anchor=south east,inner sep=.7pt,font=\bfseries\footnotesize,text=c-ink]{0} (r3);
+\draw[ge] (r2) -- node[pos=.5,anchor=south west,inner sep=.7pt,font=\bfseries\footnotesize,text=c-ink]{1} (r4);
+\draw[ge] (r4) -- node[pos=.5,anchor=south east,inner sep=.7pt,font=\bfseries\footnotesize,text=c-ink]{0} (r5);
+\draw[ge] (r4) -- node[pos=.5,anchor=south west,inner sep=.7pt,font=\bfseries\footnotesize,text=c-ink]{1} (r6);
+\draw[ge] (r6) -- node[pos=.5,anchor=south east,inner sep=.7pt,font=\bfseries\footnotesize,text=c-ink]{0} (r7);
+\draw[ge] (r6) -- node[pos=.5,anchor=south west,inner sep=.7pt,font=\bfseries\footnotesize,text=c-ink]{1} (r8);
+\end{tikzpicture}\capt{Go right. No letter yet.}}
+\step{Bit 7: 1}{\begin{tikzpicture}[]
+\node[draw=c-mute,fill=c-soft,line width=.6pt,minimum width=3.7mm,minimum height=4.4mm,inner sep=0pt,font=\footnotesize] at (0.200,0){1};
+\node[draw=c-mute,fill=c-soft,line width=.6pt,minimum width=3.7mm,minimum height=4.4mm,inner sep=0pt,font=\footnotesize] at (0.600,0){1};
+\node[draw=c-mute,fill=c-soft,line width=.6pt,minimum width=3.7mm,minimum height=4.4mm,inner sep=0pt,font=\footnotesize] at (1.000,0){1};
+\node[draw=c-mute,fill=c-soft,line width=.6pt,minimum width=3.7mm,minimum height=4.4mm,inner sep=0pt,font=\footnotesize] at (1.400,0){1};
+\node[draw=c-mute,fill=c-soft,line width=.6pt,minimum width=3.7mm,minimum height=4.4mm,inner sep=0pt,font=\footnotesize] at (1.800,0){0};
+\node[draw=c-mute,fill=c-soft,line width=.6pt,minimum width=3.7mm,minimum height=4.4mm,inner sep=0pt,font=\footnotesize] at (2.200,0){1};
+\node[draw=c-now,fill=c-nowbg,line width=1.2pt,minimum width=3.7mm,minimum height=4.4mm,inner sep=0pt,font=\footnotesize\bfseries] at (2.600,0){1};
+\node[draw=c-ink,fill=white,line width=.7pt,minimum width=3.7mm,minimum height=4.4mm,inner sep=0pt,font=\footnotesize] at (3.000,0){1};
+\node[draw=c-ink,fill=white,line width=.7pt,minimum width=3.7mm,minimum height=4.4mm,inner sep=0pt,font=\footnotesize] at (3.400,0){0};
+\node[draw=c-good,fill=c-goodbg,line width=1pt,rounded corners=.5mm,minimum width=15.5mm,minimum height=4.2mm,inner sep=0pt,font=\bfseries\footnotesize] at (0.800,-.47){c};
+\node[draw=c-good,fill=c-goodbg,line width=1pt,rounded corners=.5mm,minimum width=3.5mm,minimum height=4.2mm,inner sep=0pt,font=\bfseries\footnotesize] at (1.800,-.47){a};
+\path (0,.25) rectangle (3.60,-.7);
+\end{tikzpicture}\par\vspace{1.2mm}\begin{tikzpicture}[]
+\node[draw=c-now,fill=c-nowbg,line width=1.2pt,circle,minimum size=4mm,inner sep=0pt,font=\bfseries\scriptsize](r0) at (0.919,0.000){};
+\node[draw=c-mute,fill=c-soft,line width=.6pt,rounded corners=.7mm,minimum width=6.2mm,minimum height=5.2mm,inner sep=0pt,align=center,font=\footnotesize](r1) at (0.000,-0.780){\textbf{a}};
+\node[draw=c-now,fill=c-nowbg,line width=1.2pt,circle,minimum size=4mm,inner sep=0pt,font=\bfseries\scriptsize](r2) at (1.837,-0.780){};
+\node[draw=c-mute,fill=c-soft,line width=.6pt,rounded corners=.7mm,minimum width=6.2mm,minimum height=5.2mm,inner sep=0pt,align=center,font=\footnotesize](r3) at (0.980,-1.560){\textbf{e}};
+\node[draw=c-now,fill=c-nowbg,line width=1.2pt,circle,minimum size=4mm,inner sep=0pt,font=\bfseries\scriptsize](r4) at (2.695,-1.560){};
+\node[draw=c-now,line width=1.4pt,circle,minimum size=6.2mm,inner sep=0pt] at (r4){};
+\node[draw=c-mute,fill=c-soft,line width=.6pt,rounded corners=.7mm,minimum width=6.2mm,minimum height=5.2mm,inner sep=0pt,align=center,font=\footnotesize](r5) at (1.960,-2.340){\textbf{d}};
+\node[draw=c-ink,fill=white,line width=.7pt,circle,minimum size=4mm,inner sep=0pt,font=\bfseries\scriptsize](r6) at (3.430,-2.340){};
+\node[draw=c-mute,fill=c-soft,line width=.6pt,rounded corners=.7mm,minimum width=6.2mm,minimum height=5.2mm,inner sep=0pt,align=center,font=\footnotesize](r7) at (2.940,-3.120){\textbf{b}};
+\node[draw=c-mute,fill=c-soft,line width=.6pt,rounded corners=.7mm,minimum width=6.2mm,minimum height=5.2mm,inner sep=0pt,align=center,font=\footnotesize](r8) at (3.920,-3.120){\textbf{c}};
+\draw[ge] (r0) -- node[pos=.5,anchor=south east,inner sep=.7pt,font=\bfseries\footnotesize,text=c-ink]{0} (r1);
+\draw[gnow] (r0) -- node[pos=.5,anchor=south west,inner sep=.7pt,font=\bfseries\footnotesize,text=c-now]{1} (r2);
+\draw[ge] (r2) -- node[pos=.5,anchor=south east,inner sep=.7pt,font=\bfseries\footnotesize,text=c-ink]{0} (r3);
+\draw[gnow] (r2) -- node[pos=.5,anchor=south west,inner sep=.7pt,font=\bfseries\footnotesize,text=c-now]{1} (r4);
+\draw[ge] (r4) -- node[pos=.5,anchor=south east,inner sep=.7pt,font=\bfseries\footnotesize,text=c-ink]{0} (r5);
+\draw[ge] (r4) -- node[pos=.5,anchor=south west,inner sep=.7pt,font=\bfseries\footnotesize,text=c-ink]{1} (r6);
+\draw[ge] (r6) -- node[pos=.5,anchor=south east,inner sep=.7pt,font=\bfseries\footnotesize,text=c-ink]{0} (r7);
+\draw[ge] (r6) -- node[pos=.5,anchor=south west,inner sep=.7pt,font=\bfseries\footnotesize,text=c-ink]{1} (r8);
+\end{tikzpicture}\capt{Go right. No letter yet.}}
+\step{Bit 8: 1}{\begin{tikzpicture}[]
+\node[draw=c-mute,fill=c-soft,line width=.6pt,minimum width=3.7mm,minimum height=4.4mm,inner sep=0pt,font=\footnotesize] at (0.200,0){1};
+\node[draw=c-mute,fill=c-soft,line width=.6pt,minimum width=3.7mm,minimum height=4.4mm,inner sep=0pt,font=\footnotesize] at (0.600,0){1};
+\node[draw=c-mute,fill=c-soft,line width=.6pt,minimum width=3.7mm,minimum height=4.4mm,inner sep=0pt,font=\footnotesize] at (1.000,0){1};
+\node[draw=c-mute,fill=c-soft,line width=.6pt,minimum width=3.7mm,minimum height=4.4mm,inner sep=0pt,font=\footnotesize] at (1.400,0){1};
+\node[draw=c-mute,fill=c-soft,line width=.6pt,minimum width=3.7mm,minimum height=4.4mm,inner sep=0pt,font=\footnotesize] at (1.800,0){0};
+\node[draw=c-mute,fill=c-soft,line width=.6pt,minimum width=3.7mm,minimum height=4.4mm,inner sep=0pt,font=\footnotesize] at (2.200,0){1};
+\node[draw=c-mute,fill=c-soft,line width=.6pt,minimum width=3.7mm,minimum height=4.4mm,inner sep=0pt,font=\footnotesize] at (2.600,0){1};
+\node[draw=c-now,fill=c-nowbg,line width=1.2pt,minimum width=3.7mm,minimum height=4.4mm,inner sep=0pt,font=\footnotesize\bfseries] at (3.000,0){1};
+\node[draw=c-ink,fill=white,line width=.7pt,minimum width=3.7mm,minimum height=4.4mm,inner sep=0pt,font=\footnotesize] at (3.400,0){0};
+\node[draw=c-good,fill=c-goodbg,line width=1pt,rounded corners=.5mm,minimum width=15.5mm,minimum height=4.2mm,inner sep=0pt,font=\bfseries\footnotesize] at (0.800,-.47){c};
+\node[draw=c-good,fill=c-goodbg,line width=1pt,rounded corners=.5mm,minimum width=3.5mm,minimum height=4.2mm,inner sep=0pt,font=\bfseries\footnotesize] at (1.800,-.47){a};
+\path (0,.25) rectangle (3.60,-.7);
+\end{tikzpicture}\par\vspace{1.2mm}\begin{tikzpicture}[]
+\node[draw=c-now,fill=c-nowbg,line width=1.2pt,circle,minimum size=4mm,inner sep=0pt,font=\bfseries\scriptsize](r0) at (0.919,0.000){};
+\node[draw=c-mute,fill=c-soft,line width=.6pt,rounded corners=.7mm,minimum width=6.2mm,minimum height=5.2mm,inner sep=0pt,align=center,font=\footnotesize](r1) at (0.000,-0.780){\textbf{a}};
+\node[draw=c-now,fill=c-nowbg,line width=1.2pt,circle,minimum size=4mm,inner sep=0pt,font=\bfseries\scriptsize](r2) at (1.837,-0.780){};
+\node[draw=c-mute,fill=c-soft,line width=.6pt,rounded corners=.7mm,minimum width=6.2mm,minimum height=5.2mm,inner sep=0pt,align=center,font=\footnotesize](r3) at (0.980,-1.560){\textbf{e}};
+\node[draw=c-now,fill=c-nowbg,line width=1.2pt,circle,minimum size=4mm,inner sep=0pt,font=\bfseries\scriptsize](r4) at (2.695,-1.560){};
+\node[draw=c-mute,fill=c-soft,line width=.6pt,rounded corners=.7mm,minimum width=6.2mm,minimum height=5.2mm,inner sep=0pt,align=center,font=\footnotesize](r5) at (1.960,-2.340){\textbf{d}};
+\node[draw=c-now,fill=c-nowbg,line width=1.2pt,circle,minimum size=4mm,inner sep=0pt,font=\bfseries\scriptsize](r6) at (3.430,-2.340){};
+\node[draw=c-now,line width=1.4pt,circle,minimum size=6.2mm,inner sep=0pt] at (r6){};
+\node[draw=c-mute,fill=c-soft,line width=.6pt,rounded corners=.7mm,minimum width=6.2mm,minimum height=5.2mm,inner sep=0pt,align=center,font=\footnotesize](r7) at (2.940,-3.120){\textbf{b}};
+\node[draw=c-mute,fill=c-soft,line width=.6pt,rounded corners=.7mm,minimum width=6.2mm,minimum height=5.2mm,inner sep=0pt,align=center,font=\footnotesize](r8) at (3.920,-3.120){\textbf{c}};
+\draw[ge] (r0) -- node[pos=.5,anchor=south east,inner sep=.7pt,font=\bfseries\footnotesize,text=c-ink]{0} (r1);
+\draw[gnow] (r0) -- node[pos=.5,anchor=south west,inner sep=.7pt,font=\bfseries\footnotesize,text=c-now]{1} (r2);
+\draw[ge] (r2) -- node[pos=.5,anchor=south east,inner sep=.7pt,font=\bfseries\footnotesize,text=c-ink]{0} (r3);
+\draw[gnow] (r2) -- node[pos=.5,anchor=south west,inner sep=.7pt,font=\bfseries\footnotesize,text=c-now]{1} (r4);
+\draw[ge] (r4) -- node[pos=.5,anchor=south east,inner sep=.7pt,font=\bfseries\footnotesize,text=c-ink]{0} (r5);
+\draw[gnow] (r4) -- node[pos=.5,anchor=south west,inner sep=.7pt,font=\bfseries\footnotesize,text=c-now]{1} (r6);
+\draw[ge] (r6) -- node[pos=.5,anchor=south east,inner sep=.7pt,font=\bfseries\footnotesize,text=c-ink]{0} (r7);
+\draw[ge] (r6) -- node[pos=.5,anchor=south west,inner sep=.7pt,font=\bfseries\footnotesize,text=c-ink]{1} (r8);
+\end{tikzpicture}\capt{Go right. No letter yet.}}
+\step{Bit 9: 0}{\begin{tikzpicture}[]
+\node[draw=c-mute,fill=c-soft,line width=.6pt,minimum width=3.7mm,minimum height=4.4mm,inner sep=0pt,font=\footnotesize] at (0.200,0){1};
+\node[draw=c-mute,fill=c-soft,line width=.6pt,minimum width=3.7mm,minimum height=4.4mm,inner sep=0pt,font=\footnotesize] at (0.600,0){1};
+\node[draw=c-mute,fill=c-soft,line width=.6pt,minimum width=3.7mm,minimum height=4.4mm,inner sep=0pt,font=\footnotesize] at (1.000,0){1};
+\node[draw=c-mute,fill=c-soft,line width=.6pt,minimum width=3.7mm,minimum height=4.4mm,inner sep=0pt,font=\footnotesize] at (1.400,0){1};
+\node[draw=c-mute,fill=c-soft,line width=.6pt,minimum width=3.7mm,minimum height=4.4mm,inner sep=0pt,font=\footnotesize] at (1.800,0){0};
+\node[draw=c-mute,fill=c-soft,line width=.6pt,minimum width=3.7mm,minimum height=4.4mm,inner sep=0pt,font=\footnotesize] at (2.200,0){1};
+\node[draw=c-mute,fill=c-soft,line width=.6pt,minimum width=3.7mm,minimum height=4.4mm,inner sep=0pt,font=\footnotesize] at (2.600,0){1};
+\node[draw=c-mute,fill=c-soft,line width=.6pt,minimum width=3.7mm,minimum height=4.4mm,inner sep=0pt,font=\footnotesize] at (3.000,0){1};
+\node[draw=c-now,fill=c-nowbg,line width=1.2pt,minimum width=3.7mm,minimum height=4.4mm,inner sep=0pt,font=\footnotesize\bfseries] at (3.400,0){0};
+\node[draw=c-good,fill=c-goodbg,line width=1pt,rounded corners=.5mm,minimum width=15.5mm,minimum height=4.2mm,inner sep=0pt,font=\bfseries\footnotesize] at (0.800,-.47){c};
+\node[draw=c-good,fill=c-goodbg,line width=1pt,rounded corners=.5mm,minimum width=3.5mm,minimum height=4.2mm,inner sep=0pt,font=\bfseries\footnotesize] at (1.800,-.47){a};
+\node[draw=c-good,fill=c-goodbg,line width=1pt,rounded corners=.5mm,minimum width=15.5mm,minimum height=4.2mm,inner sep=0pt,font=\bfseries\footnotesize] at (2.800,-.47){b};
+\path (0,.25) rectangle (3.60,-.7);
+\end{tikzpicture}\par\vspace{1.2mm}\begin{tikzpicture}[]
+\node[draw=c-now,fill=c-nowbg,line width=1.2pt,circle,minimum size=4mm,inner sep=0pt,font=\bfseries\scriptsize](r0) at (0.919,0.000){};
+\node[draw=c-mute,fill=c-soft,line width=.6pt,rounded corners=.7mm,minimum width=6.2mm,minimum height=5.2mm,inner sep=0pt,align=center,font=\footnotesize](r1) at (0.000,-0.780){\textbf{a}};
+\node[draw=c-now,fill=c-nowbg,line width=1.2pt,circle,minimum size=4mm,inner sep=0pt,font=\bfseries\scriptsize](r2) at (1.837,-0.780){};
+\node[draw=c-mute,fill=c-soft,line width=.6pt,rounded corners=.7mm,minimum width=6.2mm,minimum height=5.2mm,inner sep=0pt,align=center,font=\footnotesize](r3) at (0.980,-1.560){\textbf{e}};
+\node[draw=c-now,fill=c-nowbg,line width=1.2pt,circle,minimum size=4mm,inner sep=0pt,font=\bfseries\scriptsize](r4) at (2.695,-1.560){};
+\node[draw=c-mute,fill=c-soft,line width=.6pt,rounded corners=.7mm,minimum width=6.2mm,minimum height=5.2mm,inner sep=0pt,align=center,font=\footnotesize](r5) at (1.960,-2.340){\textbf{d}};
+\node[draw=c-now,fill=c-nowbg,line width=1.2pt,circle,minimum size=4mm,inner sep=0pt,font=\bfseries\scriptsize](r6) at (3.430,-2.340){};
+\node[draw=c-good,fill=c-goodbg,line width=1pt,rounded corners=.7mm,minimum width=6.2mm,minimum height=5.2mm,inner sep=0pt,align=center,font=\footnotesize](r7) at (2.940,-3.120){\textbf{b}};
+\node[draw=c-now,line width=1.4pt,circle,minimum size=9.6mm,inner sep=0pt] at (r7){};
+\node[draw=c-mute,fill=c-soft,line width=.6pt,rounded corners=.7mm,minimum width=6.2mm,minimum height=5.2mm,inner sep=0pt,align=center,font=\footnotesize](r8) at (3.920,-3.120){\textbf{c}};
+\draw[ge] (r0) -- node[pos=.5,anchor=south east,inner sep=.7pt,font=\bfseries\footnotesize,text=c-ink]{0} (r1);
+\draw[gnow] (r0) -- node[pos=.5,anchor=south west,inner sep=.7pt,font=\bfseries\footnotesize,text=c-now]{1} (r2);
+\draw[ge] (r2) -- node[pos=.5,anchor=south east,inner sep=.7pt,font=\bfseries\footnotesize,text=c-ink]{0} (r3);
+\draw[gnow] (r2) -- node[pos=.5,anchor=south west,inner sep=.7pt,font=\bfseries\footnotesize,text=c-now]{1} (r4);
+\draw[ge] (r4) -- node[pos=.5,anchor=south east,inner sep=.7pt,font=\bfseries\footnotesize,text=c-ink]{0} (r5);
+\draw[gnow] (r4) -- node[pos=.5,anchor=south west,inner sep=.7pt,font=\bfseries\footnotesize,text=c-now]{1} (r6);
+\draw[gnow] (r6) -- node[pos=.5,anchor=south east,inner sep=.7pt,font=\bfseries\footnotesize,text=c-now]{0} (r7);
+\draw[ge] (r6) -- node[pos=.5,anchor=south west,inner sep=.7pt,font=\bfseries\footnotesize,text=c-ink]{1} (r8);
+\end{tikzpicture}\capt{Left to a leaf: \good{b}. Back to the root.}}
+\end{steps}%

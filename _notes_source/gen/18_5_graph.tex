@@ -1,0 +1,14 @@
+\begin{tikzpicture}[]
+\node[gN](ns) at (0.000,1.320){s};
+\node[gW](nu) at (2.280,2.640){u};
+\node[gW](nv) at (2.280,0.000){v};
+\node[gW](nw) at (5.160,2.640){w};
+\node[gW](nx) at (5.160,0.000){x};
+\draw[gd] (ns) -- node[gw,pos=0.5]{4} (nu);
+\draw[gd] (ns) -- node[gw,pos=0.5]{5} (nv);
+\draw[gd] (nu) -- node[gw,pos=0.5]{\textminus{}2} (nw);
+\draw[gd] (nv) -- node[gw,pos=0.5]{\textminus{}3} (nu);
+\draw[gd] (nw) to[bend left=14] node[gw,pos=0.5]{3} (nx);
+\draw[gd] (nv) -- node[gw,pos=0.5]{6} (nx);
+\draw[gd] (nx) to[bend left=14] node[gw,pos=0.5]{1} (nw);
+\end{tikzpicture}%

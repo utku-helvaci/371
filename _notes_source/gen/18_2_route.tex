@@ -1,0 +1,35 @@
+\begin{tikzpicture}[]
+\node[gN](na) at (0.000,0.929){a};
+\node[gW](nb) at (1.084,1.858){b};
+\node[gW](nc) at (2.786,1.858){c};
+\node[gW](nd) at (4.489,1.858){d};
+\node[gN](ne) at (5.573,0.929){e};
+\node[gN](nf) at (4.489,0.000){f};
+\node[gN](ng) at (2.786,0.000){g};
+\node[gN](nh) at (1.084,0.000){h};
+\node[gW](ni) at (2.090,0.929){i};
+\path (-0.33,-0.68) (5.90,2.54);
+\draw[gnow] (nh) -- node[gw,pos=0.5]{1} (ng);
+\draw[gnow] (ng) -- node[gw,pos=0.5]{2} (nf);
+\draw[gfade] (nc) -- node[gw,pos=0.5,anchor=south east]{2} (ni);
+\draw[gfade] (na) -- node[gw,pos=0.5,anchor=north west]{4} (nb);
+\draw[gfade] (nc) -- node[gw,pos=0.5]{4} (nf);
+\draw[gfade] (ni) -- node[gw,pos=0.5,anchor=north east]{6} (ng);
+\draw[gfade] (nc) -- node[gw,pos=0.5]{7} (nd);
+\draw[gfade] (ni) -- node[gw,pos=0.5,anchor=south east]{7} (nh);
+\draw[gfade] (nb) -- node[gw,pos=0.5]{8} (nc);
+\draw[gnow] (na) -- node[gw,pos=0.5,anchor=south west]{8} (nh);
+\draw[gfade] (nd) -- node[gw,pos=0.5,anchor=north east]{9} (ne);
+\draw[gnow] (ne) -- node[gw,pos=0.5,anchor=north west]{10} (nf);
+\draw[gfade] (nb) -- node[gw,pos=0.5]{11} (nh);
+\draw[gfade] (nd) -- node[gw,pos=0.5]{14} (nf);
+\node[gl,above=1.15mm of na]{0};
+\node[gl,above=1.15mm of nb]{4};
+\node[gl,above=1.15mm of nc]{12};
+\node[gl,above=1.15mm of nd]{19};
+\node[gl,above=1.15mm of ne]{21};
+\node[gl,below=1.15mm of nf]{11};
+\node[gl,below=1.15mm of ng]{9};
+\node[gl,below=1.15mm of nh]{8};
+\node[gl,right=1.15mm of ni]{14};
+\end{tikzpicture}%

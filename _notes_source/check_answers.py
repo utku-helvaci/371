@@ -243,6 +243,140 @@ for g, best in [(da.MST_K, 50), (da.MST_S1, 37), (da.MST_S2, 51), (da.MST_P1, 42
     for s in V:
         ok(al.prim(V, g["edges"], s)["total"] == best, f"Prim from {s}")
 
+
+# ------------------------------------------------------------------ Huffman codes
+def huf_brute(w):
+    """Cheapest binary tree over the weights w: try every way to split them into two groups."""
+    n, best = len(w), {}
+    for m in sorted(range(1, 2 ** n), key=lambda q: bin(q).count("1")):
+        idx = [i for i in range(n) if m >> i & 1]
+        if len(idx) == 1:
+            best[m] = 0
+            continue
+        sub, low = (m - 1) & m, INF
+        while sub:
+            low = min(low, best[sub] + best[m ^ sub])
+            sub = (sub - 1) & m
+        best[m] = low + sum(w[i] for i in idx)
+    return best[2 ** n - 1]
+
+
+def prefix_free(words):
+    return not any(a != b and b.startswith(a) for a in words for b in words)
+
+
+def counted(text):
+    return [(a, text.count(a)) for a in dict.fromkeys(text)]
+
+
+for freq, bits, fixed, code, joins in [
+        (da.HUF_1, 213, 300, dict(a="0", e="10", d="110", b="1110", c="1111"), [19, 34, 60, 100]),
+        (da.HUF_2, 224, 300, dict(a="0", c="100", b="101", f="1100", e="1101", d="111"), [14, 25, 30, 55, 100]),
+        (da.HUF_3, 175, 225, None, [10, 19, 26, 45, 75]),
+        (counted(da.HUF_0), 9, 12, dict(A="0", B="10", N="11"), [3, 6]),
+        (counted(da.HUF_4), 21, 22, dict(S="0", M="100", P="101", I="11"), [3, 7, 11])]:
+    r = al.huffman(freq)
+    ok(r["bits"] == bits == huf_brute([c for _, c in freq]) and r["fixed"] == fixed, f"Huffman {freq}: {r['bits']} of {r['fixed']}")
+    ok([q["z"]["w"] for q in r["steps"]] == joins and sum(joins) == bits, "Huffman: the joined numbers add up to the bits")
+    ok(prefix_free(r["code"].values()) and sum(2 ** -len(c) for c in r["code"].values()) == 1, "Huffman code is a full prefix code")
+    ok(code is None or r["code"] == code, f"Huffman code {r['code']}")
+ok({a: len(c) for a, c in al.huffman(da.HUF_3)["code"].items()} == dict(f=1, c=3, d=3, e=3, a=4, b=4), "Huffman, Exercise 24.1: code lengths")
+r = al.huffman(da.HUF_1)
+ok(al.decode(r["root"], da.HUF_1_BITS)["out"] == "cab" and "".join(r["code"][q] for q in "cab") == da.HUF_1_BITS, "Huffman decoding")
+ok(prefix_free(["0", "10", "110", "111"]) and not prefix_free(["0", "01", "11"]) and not prefix_free(["0", "01", "10"]), "prefix codes")
+
+
+def readings(bits, code):
+    """All ways to cut the bits into code words."""
+    if not bits:
+        return [""]
+    return [a + rest for a, c in code.items() if bits.startswith(c) for rest in readings(bits[len(c):], code)]
+
+
+ok(sorted(readings("010", dict(A="0", B="01", C="10"))) == ["AC", "BA"], "010 can be read in two ways")
+
+# ------------------------------------------------------------------ topological sort
+r = al.topo_dfs(adj(da.TOPO_1), sorted(da.TOPO_1["pos"]))
+ok(times(r) == dict(A=(1, 8), B=(9, 14), C=(2, 7), D=(10, 13), E=(3, 6), F=(11, 12), G=(4, 5)) and "".join(r["order"]) == "BDFACEG", "topological sort, Example 29.5")
+k = al.kahn(adj(da.TOPO_1))
+ok("".join(k["order"]) == "ABCDEFG" and k["order"] == list(nx.lexicographical_topological_sort(nxg(da.TOPO_1))), "topological sort by in-degree")
+c_adj = al.adjacency(da.TOPO_C_ORDER, da.TOPO_C["edges"], True)
+rc = al.topo_dfs(c_adj, da.TOPO_C_ORDER)
+ok(rc["order"] == ["socks", "underwear", "pants", "shoes", "watch", "shirt", "belt", "tie", "jacket"], f"getting dressed {rc['order']}")
+ok(times(rc) == dict(shirt=(1, 8), tie=(2, 5), jacket=(3, 4), belt=(6, 7), watch=(9, 10), underwear=(11, 16), pants=(12, 15), shoes=(13, 14), socks=(17, 18)), "getting dressed, times")
+for g, order in [(da.TOPO_1, r["order"]), (da.TOPO_1, k["order"]), (da.TOPO_C, rc["order"]), (da.TOPO_C, al.kahn(adj(da.TOPO_C))["order"])]:
+    ok(all(order.index(u) < order.index(v) for u, v, _ in g["edges"]) and sorted(order) == sorted(g["pos"]), f"topological order {order}")
+ok(sorted("".join(q) for q in nx.all_topological_sorts(nxg(da.TOPO_N))) == ["".join(q) for q in al.all_orders(adj(da.TOPO_N))] == ["ABCD", "ABDC", "BACD", "BADC", "BDAC"], "all orders")
+k = al.kahn(adj(da.DFS_S1))
+ok(not k["ok"] and k["order"] == ["u", "w"] and not nx.is_directed_acyclic_graph(nxg(da.DFS_S1)), "a cycle: no topological order")
+
+
+# ------------------------------------------------------------------ shortest paths
+def sp_brute(g, s):
+    """Shortest distance by trying every path without a repeated vertex."""
+    out, best = {}, {v: INF for v in g["pos"]}
+    for u, v, w in al.arcs(g):
+        out.setdefault(u, []).append((v, w))
+
+    def go(v, d, seen):
+        best[v] = min(best[v], d)
+        for x, w in out.get(v, []):
+            if x not in seen:
+                go(x, d + w, seen | {x})
+
+    go(s, 0, {s})
+    return best
+
+
+def tree_ok(g, r, s):
+    """Following the parents back gives a path with exactly the distance d."""
+    w = {(u, v): q for u, v, q in al.arcs(g)}
+    for v in r["d"]:
+        if r["d"][v] < INF:
+            x, tot = v, 0
+            while x != s:
+                tot, x = tot + w[r["pi"][x], x], r["pi"][x]
+            if tot != r["d"][v]:
+                return False
+    return True
+
+
+D = lambda text: {q.split(":")[0]: float(q.split(":")[1]) for q in text.split()}
+for g, s, key, order in [(da.SP_1, "s", D("s:0 y:5 z:7 t:8 x:9"), "syztx"),
+                         (da.SP_2, "a", D("a:0 b:4 c:12 d:19 e:21 f:11 g:9 h:8 i:14"), "abhgfcide"),
+                         (da.SP_2, "i", D("i:0 c:2 f:6 g:6 h:7 d:9 b:10 a:14 e:16"), "icfghdbae")]:
+    r = al.dijkstra(g, s)
+    ok(r["d"] == key == sp_brute(g, s) == dict(nx.single_source_dijkstra_path_length(nxg(g), s)), f"Dijkstra from {s}: {r['d']}")
+    ok("".join(r["order"]) == order and tree_ok(g, r, s), f"Dijkstra order from {s}: {r['order']}")
+r = al.dijkstra(da.SP_NEG, "s")
+ok(r["d"]["c"] == 3 and sp_brute(da.SP_NEG, "s")["c"] == 2, "Dijkstra is wrong with a negative edge: 3 instead of 2")
+for g, key, rows in [(da.BF_1, D("s:0 u:2 v:5 w:0 x:3"), {1: D("s:0 u:2 v:5 w:2 x:5"), 2: D("s:0 u:2 v:5 w:0 x:3")}),
+                     (da.BF_2, D("s:0 t:2 x:4 y:7 z:-2"), {1: D(f"s:0 t:6 x:inf y:7 z:inf"), 2: D("s:0 t:6 x:4 y:7 z:2"), 3: D("s:0 t:2 x:4 y:7 z:2"), 4: D("s:0 t:2 x:4 y:7 z:-2")})]:
+    r = al.bellman_ford(g, "s")
+    ok(r["d"] == key == sp_brute(g, "s") == dict(nx.single_source_bellman_ford_path_length(nxg(g), "s")) and not r["cycle"], f"Bellman-Ford {r['d']}")
+    ok(all(r["passes"][i - 1]["d"] == v for i, v in rows.items()) and tree_ok(g, r, "s"), "Bellman-Ford, values after each pass")
+ok(al.bellman_ford(da.BF_1N, "s")["cycle"] and nx.negative_edge_cycle(nxg(da.BF_1N)) and -3 - 2 + 3 - 8 == -10, "Bellman-Ford finds the negative cycle")
+for g, s, order, key in [(da.DAG_1, "s", "rstxyz", D("r:inf s:0 t:2 x:6 y:5 z:3")), (da.DAG_2, "a", "abcdefghi", D("a:0 b:4 c:12 d:19 e:28 f:16 g:18 h:8 i:14"))]:
+    r = al.dag_paths(g, s, list(order))
+    ok(r["d"] == key == sp_brute(g, s) and tree_ok(g, r, s), f"DAG shortest paths {r['d']}")
+    ok(all(order.index(u) < order.index(v) for u, v, _ in g["edges"]), "DAG order")
+M = lambda text: [[float(q) for q in line.split()] for line in text.split("/")]
+for g, key in [(da.FW_1, M("0 3 -1 4/3 0 -4 1/7 4 0 5/2 -1 -5 0")),
+               (da.FW_2, M("0 1 -3 2 -4/3 0 -4 1 -1/7 4 0 5 3/2 -1 -5 0 -2/8 5 1 6 0"))]:
+    r = al.floyd_warshall(g)
+    ok([[r["D"][i, j] for j in r["V"]] for i in r["V"]] == key, f"Floyd-Warshall {r['D']}")
+    truth = nx.floyd_warshall(nxg(g))
+    w = {(u, v): q for u, v, q in g["edges"]}
+    for i in r["V"]:
+        ok({j: r["D"][i, j] for j in r["V"]} == sp_brute(g, i) == dict(truth[i]), f"Floyd-Warshall row {i}")
+        for j in r["V"]:
+            q = al.fw_path(r, i, j)
+            ok(sum(w[a, b] for a, b in zip(q, q[1:])) == r["D"][i, j], f"Floyd-Warshall path {q}")
+ok(al.fw_path(al.floyd_warshall(da.FW_1), "1", "3") == ["1", "2", "4", "3"], "Floyd-Warshall path 1 to 3")
+r = al.warshall(da.WAR_1)
+ok(["".join(str(r["R"][i, j]) for j in r["V"]) for i in r["V"]] == ["0101", "0101", "1101", "0101"], "Warshall")
+ok({k for k, v in r["R"].items() if v} == set(nx.transitive_closure(nxg(da.WAR_1), reflexive=False).edges()), "Warshall vs networkx")
+
 # greedy trap (Lecture 6, slide 9)
 trap = {"S": dict(A=1, B=10, C=100), "A": dict(D=2, E=1), "B": dict(F=100, G=100), "C": dict(H=200, I=20), "D": dict(T=2000),
         "E": dict(T=1000), "F": dict(T=500), "G": dict(T=200), "H": dict(T=1), "I": dict(T=5), "T": dict(Goal=1), "Goal": {}}

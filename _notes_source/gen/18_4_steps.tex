@@ -1,0 +1,62 @@
+\begin{steps}{4}
+\step{Step 1: take s}{\begin{tikzpicture}[]
+\node[gN](ns) at (0.000,0.688){s};
+\node[gW](na) at (1.548,1.376){a};
+\node[gW](nb) at (1.548,0.000){b};
+\node[gW](nc) at (3.096,1.376){c};
+\path (-0.33,-0.68) (3.43,2.06);
+\draw[gnow,-{Stealth[length=2.3mm,width=2.1mm]}] (ns) -- node[gw,pos=0.5]{2} (na);
+\draw[gnow,-{Stealth[length=2.3mm,width=2.1mm]}] (ns) -- node[gw,pos=0.5]{3} (nb);
+\draw[gdfade] (nb) -- node[gw,pos=0.5]{\textminus{}2} (na);
+\draw[gdfade] (na) -- node[gw,pos=0.5]{1} (nc);
+\node[gl,above=1.15mm of na]{\now{2}};
+\node[gl,below=1.15mm of nb]{\now{3}};
+\node[gl,above=1.15mm of nc]{\muted{$\infty$}};
+\node[gl,below=1.15mm of ns]{0};
+\end{tikzpicture}\capt{a: 2, b: 3.}}
+\step{Step 2: take a}{\begin{tikzpicture}[]
+\node[gT](ns) at (0.000,0.688){s};
+\node[gN](na) at (1.548,1.376){a};
+\node[gW](nb) at (1.548,0.000){b};
+\node[gW](nc) at (3.096,1.376){c};
+\path (-0.33,-0.68) (3.43,2.06);
+\draw[gtree,-{Stealth[length=2.3mm,width=2.1mm]}] (ns) -- node[gw,pos=0.5]{2} (na);
+\draw[gtree,line width=1.2pt,densely dashed,-{Stealth[length=2.3mm,width=2.1mm]}] (ns) -- node[gw,pos=0.5]{3} (nb);
+\draw[gdfade] (nb) -- node[gw,pos=0.5]{\textminus{}2} (na);
+\draw[gnow,-{Stealth[length=2.3mm,width=2.1mm]}] (na) -- node[gw,pos=0.5]{1} (nc);
+\node[gl,above=1.15mm of na]{2};
+\node[gl,below=1.15mm of nb]{3};
+\node[gl,above=1.15mm of nc]{\now{3}};
+\node[gl,below=1.15mm of ns]{0};
+\end{tikzpicture}\capt{a is the nearest, so a is finished.\\c: 2\,+\,1 = \now{3}}}
+\step{Step 3: take b}{\begin{tikzpicture}[]
+\node[gT](ns) at (0.000,0.688){s};
+\node[gT](na) at (1.548,1.376){a};
+\node[gN](nb) at (1.548,0.000){b};
+\node[gW](nc) at (3.096,1.376){c};
+\path (-0.33,-0.68) (3.43,2.06);
+\draw[gtree,-{Stealth[length=2.3mm,width=2.1mm]}] (ns) -- node[gw,pos=0.5]{2} (na);
+\draw[gtree,-{Stealth[length=2.3mm,width=2.1mm]}] (ns) -- node[gw,pos=0.5]{3} (nb);
+\draw[gbad,solid,-{Stealth[length=2.3mm,width=2.1mm]}] (nb) -- node[gw,pos=0.5]{\textminus{}2} (na);
+\draw[gtree,line width=1.2pt,densely dashed,-{Stealth[length=2.3mm,width=2.1mm]}] (na) -- node[gw,pos=0.5]{1} (nc);
+\node[gl,above=1.15mm of na]{2};
+\node[gl,below=1.15mm of nb]{3};
+\node[gl,above=1.15mm of nc]{3};
+\node[gl,below=1.15mm of ns]{0};
+\end{tikzpicture}\capt{a: 3\,\textminus{}\,2 = 1 is better than 2,\\but a is \bad{already finished}.}}
+\step{The truth}{\begin{tikzpicture}[]
+\node[gT](ns) at (0.000,0.688){s};
+\node[gT](na) at (1.548,1.376){a};
+\node[gT](nb) at (1.548,0.000){b};
+\node[gT](nc) at (3.096,1.376){c};
+\path (-0.33,-0.68) (3.43,2.06);
+\draw[gdfade] (ns) -- node[gw,pos=0.5]{2} (na);
+\draw[gtree,-{Stealth[length=2.3mm,width=2.1mm]}] (ns) -- node[gw,pos=0.5]{3} (nb);
+\draw[gtree,-{Stealth[length=2.3mm,width=2.1mm]}] (nb) -- node[gw,pos=0.5]{\textminus{}2} (na);
+\draw[gtree,-{Stealth[length=2.3mm,width=2.1mm]}] (na) -- node[gw,pos=0.5]{1} (nc);
+\node[gl,above=1.15mm of na]{\now{1}};
+\node[gl,below=1.15mm of nb]{3};
+\node[gl,above=1.15mm of nc]{\now{2}};
+\node[gl,below=1.15mm of ns]{0};
+\end{tikzpicture}\capt{s, b, a, c: 3\,\textminus{}\,2\,+\,1 = \good{2}\\Dijkstra says 3: \bad{wrong}.}}
+\end{steps}%

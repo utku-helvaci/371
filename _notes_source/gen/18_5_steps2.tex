@@ -1,0 +1,150 @@
+\begin{steps}{3}
+\step{Pass 2, edge 1 of 7: s$\to$u}{\begin{tikzpicture}[]
+\node[gW](ns) at (0.000,1.100){s};
+\node[gW](nu) at (1.900,2.200){u};
+\node[gW](nv) at (1.900,0.000){v};
+\node[gW](nw) at (4.300,2.200){w};
+\node[gW](nx) at (4.300,0.000){x};
+\path (-0.33,-0.68) (4.63,2.88);
+\draw[gcut,-{Stealth[length=2.3mm,width=2.1mm]}] (ns) -- node[gw,pos=0.5]{4} (nu);
+\draw[gtree,line width=1.2pt,densely dashed,-{Stealth[length=2.3mm,width=2.1mm]}] (ns) -- node[gw,pos=0.5]{5} (nv);
+\draw[gtree,line width=1.2pt,densely dashed,-{Stealth[length=2.3mm,width=2.1mm]}] (nu) -- node[gw,pos=0.5]{\textminus{}2} (nw);
+\draw[gtree,line width=1.2pt,densely dashed,-{Stealth[length=2.3mm,width=2.1mm]}] (nv) -- node[gw,pos=0.5]{\textminus{}3} (nu);
+\draw[gtree,line width=1.2pt,densely dashed,-{Stealth[length=2.3mm,width=2.1mm]}] (nw) to[bend left=14] node[gw,pos=0.5]{3} (nx);
+\draw[gdfade] (nv) -- node[gw,pos=0.5]{6} (nx);
+\draw[gdfade] (nx) to[bend left=14] node[gw,pos=0.5]{1} (nw);
+\node[gl,below=1.15mm of ns]{0};
+\node[gl,above=1.15mm of nu]{2};
+\node[gl,below=1.15mm of nv]{5};
+\node[gl,above=1.15mm of nw]{2};
+\node[gl,below=1.15mm of nx]{5};
+\end{tikzpicture}\capt{u: 0\,+\,4 = 4 $>$ 2 \bad{no}}}
+\step{Pass 2, edge 2 of 7: s$\to$v}{\begin{tikzpicture}[]
+\node[gW](ns) at (0.000,1.100){s};
+\node[gW](nu) at (1.900,2.200){u};
+\node[gW](nv) at (1.900,0.000){v};
+\node[gW](nw) at (4.300,2.200){w};
+\node[gW](nx) at (4.300,0.000){x};
+\path (-0.33,-0.68) (4.63,2.88);
+\draw[gdfade] (ns) -- node[gw,pos=0.5]{4} (nu);
+\draw[gcut,-{Stealth[length=2.3mm,width=2.1mm]}] (ns) -- node[gw,pos=0.5]{5} (nv);
+\draw[gtree,line width=1.2pt,densely dashed,-{Stealth[length=2.3mm,width=2.1mm]}] (nu) -- node[gw,pos=0.5]{\textminus{}2} (nw);
+\draw[gtree,line width=1.2pt,densely dashed,-{Stealth[length=2.3mm,width=2.1mm]}] (nv) -- node[gw,pos=0.5]{\textminus{}3} (nu);
+\draw[gtree,line width=1.2pt,densely dashed,-{Stealth[length=2.3mm,width=2.1mm]}] (nw) to[bend left=14] node[gw,pos=0.5]{3} (nx);
+\draw[gdfade] (nv) -- node[gw,pos=0.5]{6} (nx);
+\draw[gdfade] (nx) to[bend left=14] node[gw,pos=0.5]{1} (nw);
+\node[gl,below=1.15mm of ns]{0};
+\node[gl,above=1.15mm of nu]{2};
+\node[gl,below=1.15mm of nv]{5};
+\node[gl,above=1.15mm of nw]{2};
+\node[gl,below=1.15mm of nx]{5};
+\end{tikzpicture}\capt{v: 0\,+\,5 = 5 $=$ 5 \bad{no}}}
+\step{Pass 2, edge 3 of 7: u$\to$w}{\begin{tikzpicture}[]
+\node[gW](ns) at (0.000,1.100){s};
+\node[gW](nu) at (1.900,2.200){u};
+\node[gW](nv) at (1.900,0.000){v};
+\node[gW](nw) at (4.300,2.200){w};
+\node[gW](nx) at (4.300,0.000){x};
+\path (-0.33,-0.68) (4.63,2.88);
+\node[ring] at (nw){};
+\draw[gdfade] (ns) -- node[gw,pos=0.5]{4} (nu);
+\draw[gtree,line width=1.2pt,densely dashed,-{Stealth[length=2.3mm,width=2.1mm]}] (ns) -- node[gw,pos=0.5]{5} (nv);
+\draw[gnow,-{Stealth[length=2.3mm,width=2.1mm]}] (nu) -- node[gw,pos=0.5]{\textminus{}2} (nw);
+\draw[gtree,line width=1.2pt,densely dashed,-{Stealth[length=2.3mm,width=2.1mm]}] (nv) -- node[gw,pos=0.5]{\textminus{}3} (nu);
+\draw[gtree,line width=1.2pt,densely dashed,-{Stealth[length=2.3mm,width=2.1mm]}] (nw) to[bend left=14] node[gw,pos=0.5]{3} (nx);
+\draw[gdfade] (nv) -- node[gw,pos=0.5]{6} (nx);
+\draw[gdfade] (nx) to[bend left=14] node[gw,pos=0.5]{1} (nw);
+\node[gl,below=1.15mm of ns]{0};
+\node[gl,above=1.15mm of nu]{2};
+\node[gl,below=1.15mm of nv]{5};
+\node[gl,above=1.7mm of nw]{\now{0}};
+\node[gl,below=1.15mm of nx]{5};
+\end{tikzpicture}\capt{w: 2\,\textminus{}\,2 = \now{0} $<$ 2 \good{\checkmark}}}
+\step{Pass 2, edge 4 of 7: v$\to$u}{\begin{tikzpicture}[]
+\node[gW](ns) at (0.000,1.100){s};
+\node[gW](nu) at (1.900,2.200){u};
+\node[gW](nv) at (1.900,0.000){v};
+\node[gW](nw) at (4.300,2.200){w};
+\node[gW](nx) at (4.300,0.000){x};
+\path (-0.33,-0.68) (4.63,2.88);
+\draw[gdfade] (ns) -- node[gw,pos=0.5]{4} (nu);
+\draw[gtree,line width=1.2pt,densely dashed,-{Stealth[length=2.3mm,width=2.1mm]}] (ns) -- node[gw,pos=0.5]{5} (nv);
+\draw[gtree,line width=1.2pt,densely dashed,-{Stealth[length=2.3mm,width=2.1mm]}] (nu) -- node[gw,pos=0.5]{\textminus{}2} (nw);
+\draw[gcut,-{Stealth[length=2.3mm,width=2.1mm]}] (nv) -- node[gw,pos=0.5]{\textminus{}3} (nu);
+\draw[gtree,line width=1.2pt,densely dashed,-{Stealth[length=2.3mm,width=2.1mm]}] (nw) to[bend left=14] node[gw,pos=0.5]{3} (nx);
+\draw[gdfade] (nv) -- node[gw,pos=0.5]{6} (nx);
+\draw[gdfade] (nx) to[bend left=14] node[gw,pos=0.5]{1} (nw);
+\node[gl,below=1.15mm of ns]{0};
+\node[gl,above=1.15mm of nu]{2};
+\node[gl,below=1.15mm of nv]{5};
+\node[gl,above=1.15mm of nw]{0};
+\node[gl,below=1.15mm of nx]{5};
+\end{tikzpicture}\capt{u: 5\,\textminus{}\,3 = 2 $=$ 2 \bad{no}}}
+\step{Pass 2, edge 5 of 7: w$\to$x}{\begin{tikzpicture}[]
+\node[gW](ns) at (0.000,1.100){s};
+\node[gW](nu) at (1.900,2.200){u};
+\node[gW](nv) at (1.900,0.000){v};
+\node[gW](nw) at (4.300,2.200){w};
+\node[gW](nx) at (4.300,0.000){x};
+\path (-0.33,-0.68) (4.63,2.88);
+\node[ring] at (nx){};
+\draw[gdfade] (ns) -- node[gw,pos=0.5]{4} (nu);
+\draw[gtree,line width=1.2pt,densely dashed,-{Stealth[length=2.3mm,width=2.1mm]}] (ns) -- node[gw,pos=0.5]{5} (nv);
+\draw[gtree,line width=1.2pt,densely dashed,-{Stealth[length=2.3mm,width=2.1mm]}] (nu) -- node[gw,pos=0.5]{\textminus{}2} (nw);
+\draw[gtree,line width=1.2pt,densely dashed,-{Stealth[length=2.3mm,width=2.1mm]}] (nv) -- node[gw,pos=0.5]{\textminus{}3} (nu);
+\draw[gnow,-{Stealth[length=2.3mm,width=2.1mm]}] (nw) to[bend left=14] node[gw,pos=0.5]{3} (nx);
+\draw[gdfade] (nv) -- node[gw,pos=0.5]{6} (nx);
+\draw[gdfade] (nx) to[bend left=14] node[gw,pos=0.5]{1} (nw);
+\node[gl,below=1.15mm of ns]{0};
+\node[gl,above=1.15mm of nu]{2};
+\node[gl,below=1.15mm of nv]{5};
+\node[gl,above=1.15mm of nw]{0};
+\node[gl,below=1.7mm of nx]{\now{3}};
+\end{tikzpicture}\capt{x: 0\,+\,3 = \now{3} $<$ 5 \good{\checkmark}}}
+\step{Pass 2, edge 6 of 7: v$\to$x}{\begin{tikzpicture}[]
+\node[gW](ns) at (0.000,1.100){s};
+\node[gW](nu) at (1.900,2.200){u};
+\node[gW](nv) at (1.900,0.000){v};
+\node[gW](nw) at (4.300,2.200){w};
+\node[gW](nx) at (4.300,0.000){x};
+\path (-0.33,-0.68) (4.63,2.88);
+\draw[gdfade] (ns) -- node[gw,pos=0.5]{4} (nu);
+\draw[gtree,line width=1.2pt,densely dashed,-{Stealth[length=2.3mm,width=2.1mm]}] (ns) -- node[gw,pos=0.5]{5} (nv);
+\draw[gtree,line width=1.2pt,densely dashed,-{Stealth[length=2.3mm,width=2.1mm]}] (nu) -- node[gw,pos=0.5]{\textminus{}2} (nw);
+\draw[gtree,line width=1.2pt,densely dashed,-{Stealth[length=2.3mm,width=2.1mm]}] (nv) -- node[gw,pos=0.5]{\textminus{}3} (nu);
+\draw[gtree,line width=1.2pt,densely dashed,-{Stealth[length=2.3mm,width=2.1mm]}] (nw) to[bend left=14] node[gw,pos=0.5]{3} (nx);
+\draw[gcut,-{Stealth[length=2.3mm,width=2.1mm]}] (nv) -- node[gw,pos=0.5]{6} (nx);
+\draw[gdfade] (nx) to[bend left=14] node[gw,pos=0.5]{1} (nw);
+\node[gl,below=1.15mm of ns]{0};
+\node[gl,above=1.15mm of nu]{2};
+\node[gl,below=1.15mm of nv]{5};
+\node[gl,above=1.15mm of nw]{0};
+\node[gl,below=1.15mm of nx]{3};
+\end{tikzpicture}\capt{x: 5\,+\,6 = 11 $>$ 3 \bad{no}}}
+\step{Pass 2, edge 7 of 7: x$\to$w}{\begin{tikzpicture}[]
+\node[gW](ns) at (0.000,1.100){s};
+\node[gW](nu) at (1.900,2.200){u};
+\node[gW](nv) at (1.900,0.000){v};
+\node[gW](nw) at (4.300,2.200){w};
+\node[gW](nx) at (4.300,0.000){x};
+\path (-0.33,-0.68) (4.63,2.88);
+\draw[gdfade] (ns) -- node[gw,pos=0.5]{4} (nu);
+\draw[gtree,line width=1.2pt,densely dashed,-{Stealth[length=2.3mm,width=2.1mm]}] (ns) -- node[gw,pos=0.5]{5} (nv);
+\draw[gtree,line width=1.2pt,densely dashed,-{Stealth[length=2.3mm,width=2.1mm]}] (nu) -- node[gw,pos=0.5]{\textminus{}2} (nw);
+\draw[gtree,line width=1.2pt,densely dashed,-{Stealth[length=2.3mm,width=2.1mm]}] (nv) -- node[gw,pos=0.5]{\textminus{}3} (nu);
+\draw[gtree,line width=1.2pt,densely dashed,-{Stealth[length=2.3mm,width=2.1mm]}] (nw) to[bend left=14] node[gw,pos=0.5]{3} (nx);
+\draw[gdfade] (nv) -- node[gw,pos=0.5]{6} (nx);
+\draw[gcut,-{Stealth[length=2.3mm,width=2.1mm]}] (nx) to[bend left=14] node[gw,pos=0.5]{1} (nw);
+\node[gl,below=1.15mm of ns]{0};
+\node[gl,above=1.15mm of nu]{2};
+\node[gl,below=1.15mm of nv]{5};
+\node[gl,above=1.15mm of nw]{0};
+\node[gl,below=1.15mm of nx]{3};
+\end{tikzpicture}\capt{w: 3\,+\,1 = 4 $>$ 0 \bad{no}}}
+\step[raster multicolumn=2,valign=center]{The values after pass 2}{{\small\setlength{\tabcolsep}{9pt}\begin{tabular}{@{}lccccc@{}}\toprule
+ & \textbf{s} & \textbf{u} & \textbf{v} & \textbf{w} & \textbf{x}\\\midrule
+start & 0 & $\infty$ & $\infty$ & $\infty$ & $\infty$\\
+after pass 1 & 0 & \now{2} & \now{5} & \now{2} & \now{5}\\
+after pass 2 & 0 & 2 & 5 & \now{0} & \now{3}\\
+\bottomrule\end{tabular}}\par\vspace{1.5mm}w and x got better, so we make another pass.}
+\end{steps}%

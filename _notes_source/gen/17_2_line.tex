@@ -1,0 +1,17 @@
+\begin{tikzpicture}[]
+\node[gT](nA) at (0.000,0){A};
+\node[gT](nB) at (1.350,0){B};
+\node[gT](nC) at (2.700,0){C};
+\node[gT](nD) at (4.050,0){D};
+\node[gT](nE) at (5.400,0){E};
+\node[gT](nF) at (6.750,0){F};
+\node[gT](nG) at (8.100,0){G};
+\draw[gdtree,line width=1.2pt] (nA.north) to[out=44,in=136,looseness=1.05] (nC.north);
+\draw[gdtree] (nB) -- (nC);
+\draw[gdtree,line width=1.2pt] (nB.south) to[out=-44,in=-136,looseness=1.05] (nD.south);
+\draw[gdtree,line width=1.2pt] (nC.north) to[out=44,in=136,looseness=1.05] (nE.north);
+\draw[gdtree] (nD) -- (nE);
+\draw[gdtree,line width=1.2pt] (nD.south) to[out=-44,in=-136,looseness=1.05] (nF.south);
+\draw[gdtree,line width=1.2pt] (nE.north) to[out=44,in=136,looseness=1.05] (nG.north);
+\draw[gdtree] (nF) -- (nG);
+\end{tikzpicture}%

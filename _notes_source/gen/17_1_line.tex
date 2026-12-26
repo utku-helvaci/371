@@ -1,0 +1,24 @@
+\begin{tikzpicture}[]
+\node[gT](nB) at (0.000,0){B};
+\node[gl,below=1.6mm of nB]{9/14};
+\node[gT](nD) at (1.350,0){D};
+\node[gl,below=1.6mm of nD]{10/13};
+\node[gT](nF) at (2.700,0){F};
+\node[gl,below=1.6mm of nF]{11/12};
+\node[gT](nA) at (4.050,0){A};
+\node[gl,below=1.6mm of nA]{1/8};
+\node[gT](nC) at (5.400,0){C};
+\node[gl,below=1.6mm of nC]{2/7};
+\node[gT](nE) at (6.750,0){E};
+\node[gl,below=1.6mm of nE]{3/6};
+\node[gT](nG) at (8.100,0){G};
+\node[gl,below=1.6mm of nG]{4/5};
+\draw[gdtree] (nA) -- (nC);
+\draw[gdtree,line width=1.2pt] (nB.north) to[out=44,in=136,looseness=0.95] (nC.north);
+\draw[gdtree] (nB) -- (nD);
+\draw[gdtree] (nC) -- (nE);
+\draw[gdtree,line width=1.2pt] (nD.north) to[out=44,in=136,looseness=0.95] (nE.north);
+\draw[gdtree] (nD) -- (nF);
+\draw[gdtree] (nE) -- (nG);
+\draw[gdtree,line width=1.2pt] (nF.north) to[out=44,in=136,looseness=0.95] (nG.north);
+\end{tikzpicture}%

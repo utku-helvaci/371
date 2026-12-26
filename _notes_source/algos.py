@@ -297,6 +297,196 @@ def prim(vertices, edges, start):
     return dict(tree=tree, steps=steps, total=total, order=inside)
 
 
+# ---------------------------------------------------------------- Huffman codes
+def huffman(freq):
+    """freq = [(letter, count)].  Join the two smallest trees until one is left.  The smaller one goes to the left (bit 0).
+    Tie: the tree that is longer in the list goes first."""
+    trees = sorted([dict(w=c, name=a, kids=None) for a, c in freq], key=lambda t: t["w"])
+    steps = []
+    while len(trees) > 1:
+        x, y, rest = trees[0], trees[1], trees[2:]
+        z = dict(w=x["w"] + y["w"], name=x["name"] + y["name"], kids=(x, y))
+        k = sum(1 for t in rest if t["w"] <= z["w"])
+        after = rest[:k] + [z] + rest[k:]
+        steps.append(dict(before=trees, x=x, y=y, z=z, after=after))
+        trees = after
+    code = {}
+
+    def walk(t, bits):
+        if t["kids"] is None:
+            code[t["name"]] = bits
+        else:
+            walk(t["kids"][0], bits + "0")
+            walk(t["kids"][1], bits + "1")
+
+    walk(trees[0], "")
+    n = sum(c for _, c in freq)
+    return dict(root=trees[0], steps=steps, code=code, bits=sum(c * len(code[a]) for a, c in freq),
+                fixed=n * math.ceil(math.log2(len(freq))), n=n)
+
+
+def decode(root, text):
+    """One step per bit: where we stand in the tree, and the letter if we are at a leaf."""
+    out, steps, t, path = "", [], root, ""
+    for i, b in enumerate(text):
+        t = t["kids"][int(b)]
+        path += b
+        letter = t["name"] if t["kids"] is None else None
+        out += letter or ""
+        steps.append(dict(i=i, bit=b, path=path, letter=letter, out=out))
+        if letter:
+            t, path = root, ""
+    assert path == ""
+    return dict(steps=steps, out=out)
+
+
+# ---------------------------------------------------------------- topological sort
+def topo_dfs(adj, order, t0=1):
+    """DFS; every vertex that finishes goes to the front of the list."""
+    r = dfs(adj, order, t0)
+    r["order"] = sorted(r["end"], key=r["end"].get, reverse=True)
+    return r
+
+
+def kahn(adj):
+    """Take a vertex without incoming arrows, remove it with its arrows, repeat.  The ready ones wait in alphabetical order."""
+    into = {v: sum(ns.count(v) for ns in adj.values()) for v in adj}
+    ready, out = [v for v in adj if into[v] == 0], []
+    steps = [dict(out=None, into=dict(into), ready=list(ready), order=[], new=list(ready))]
+    while ready:
+        u = ready.pop(0)
+        out.append(u)
+        new = []
+        for v in adj[u]:
+            into[v] -= 1
+            if into[v] == 0:
+                new.append(v)
+        ready = sorted(ready + new, key=list(adj).index)
+        steps.append(dict(out=u, into=dict(into), ready=list(ready), order=list(out), new=new))
+    return dict(order=out, steps=steps, ok=len(out) == len(adj))
+
+
+def all_orders(adj):
+    """Every topological order, in alphabetical order."""
+    out = []
+
+    def go(done):
+        if len(done) == len(adj):
+            out.append(done)
+        for v in adj:
+            if v not in done and all(u in done for u in adj if v in adj[u]):
+                go(done + [v])
+
+    go([])
+    return out
+
+
+# ---------------------------------------------------------------- shortest paths
+def arcs(g):
+    """Edges with their weight, both directions if the graph has no arrows."""
+    return list(g["edges"]) + ([] if g["directed"] else [(v, u, w) for u, v, w in g["edges"]])
+
+
+def _start(V, s):
+    d, pi = {v: INF for v in V}, {v: None for v in V}
+    d[s] = 0
+    return d, pi
+
+
+def _relax(d, pi, u, v, w):
+    """Is the way through u better?  Returns what we looked at."""
+    r = dict(u=u, v=v, w=w, du=d[u], old=d[v], new=d[u] + w, better=d[u] + w < d[v])
+    if r["better"]:
+        d[v], pi[v] = r["new"], u
+    return r
+
+
+def dijkstra(g, s):
+    """One step per vertex: take the unfinished vertex with the smallest d, then look at its neighbours."""
+    V = sorted(g["pos"])
+    d, pi = _start(V, s)
+    done, steps = [], []
+    while len(done) < len(V):
+        u = min((v for v in V if v not in done), key=lambda v: (d[v], v))
+        if d[u] == INF:
+            break
+        before = dict(d)
+        done.append(u)
+        looks = [_relax(d, pi, a, b, w) for a, b, w in sorted(arcs(g), key=lambda e: V.index(e[1])) if a == u and b not in done]
+        steps.append(dict(u=u, looks=looks, before=before, d=dict(d), pi=dict(pi), done=list(done)))
+    return dict(d=d, pi=pi, steps=steps, order=done)
+
+
+def bellman_ford(g, s, extra=1):
+    """|V|-1 passes over all edges in the given order, then one more pass as a check."""
+    V = sorted(g["pos"])
+    d, pi = _start(V, s)
+    passes = []
+    for i in range(len(V) - 1 + extra):
+        looks = []
+        for u, v, w in arcs(g):
+            r = _relax(d, pi, u, v, w)
+            looks.append(dict(r, d=dict(d), pi=dict(pi)))
+        passes.append(dict(looks=looks, d=dict(d), pi=dict(pi), changed=any(r["better"] for r in looks)))
+    return dict(d=d, pi=pi, passes=passes, cycle=passes[-1]["changed"])
+
+
+def dag_paths(g, s, order):
+    """One pass: the vertices in topological order, each looks at its outgoing edges."""
+    d, pi = _start(sorted(g["pos"]), s)
+    steps = []
+    for u in order:
+        looks = [_relax(d, pi, a, b, w) for a, b, w in sorted(arcs(g), key=lambda e: order.index(e[1])) if a == u]
+        steps.append(dict(u=u, looks=looks, d=dict(d), pi=dict(pi)))
+    return dict(d=d, pi=pi, steps=steps)
+
+
+def floyd_warshall(g):
+    """D[i][j] = best way from i to j; in round k the vertex k is allowed as a stop.  P[i][j] = the vertex before j."""
+    V = sorted(g["pos"])
+    D = {(i, j): 0 if i == j else INF for i in V for j in V}
+    P = {(i, j): None for i in V for j in V}
+    for u, v, w in arcs(g):
+        D[u, v], P[u, v] = w, u
+    rounds = [dict(k=None, D=dict(D), P=dict(P), looks=[])]
+    for k in V:
+        looks = []
+        for i in V:
+            for j in V:
+                if k in (i, j) or i == j:
+                    continue
+                r = dict(i=i, j=j, a=D[i, k], b=D[k, j], old=D[i, j], better=D[i, k] + D[k, j] < D[i, j])
+                if r["better"]:
+                    D[i, j], P[i, j] = D[i, k] + D[k, j], P[k, j]
+                looks.append(r)
+        for i in V:
+            D[i, i] = min(D[i, i], D[i, k] + D[k, i])
+        rounds.append(dict(k=k, D=dict(D), P=dict(P), looks=looks))
+    return dict(V=V, D=D, P=P, rounds=rounds)
+
+
+def fw_path(r, i, j):
+    path = [j]
+    while path[0] != i:
+        path.insert(0, r["P"][i, path[0]])
+    return path
+
+
+def warshall(g):
+    """R[i][j] = 1 if there is a way from i to j; in round k the vertex k is allowed as a stop."""
+    V = sorted(g["pos"])
+    R = {(i, j): 0 for i in V for j in V}
+    for u, v, _ in arcs(g):
+        R[u, v] = 1
+    rounds = [dict(k=None, R=dict(R), new=[])]
+    for k in V:
+        new = [(i, j) for i in V for j in V if not R[i, j] and R[i, k] and R[k, j]]
+        for c in new:
+            R[c] = 1
+        rounds.append(dict(k=k, R=dict(R), new=new))
+    return dict(V=V, R=R, rounds=rounds)
+
+
 # ---------------------------------------------------------------- master method
 def master(a, b, p, k=0):
     """T(n) = a T(n/b) + n^p lg^k n.  Compares p with e = log_b a.  a, b are fractions."""

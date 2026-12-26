@@ -151,6 +151,8 @@ MST_K = graph({"A": (0, 2.6), "B": (1.8, 2.6), "C": (3.6, 2.6), "D": (5.4, 2.6),
 # Lecture 7 Part II, slides 5-6 (Kruskal) and 13 (Prim from a)
 MST_S1 = graph({"a": (0, 1.2), "b": (1.4, 2.4), "c": (3.6, 2.4), "d": (5.8, 2.4), "e": (7.2, 1.2), "f": (5.8, 0), "g": (3.6, 0), "h": (1.4, 0), "i": (2.7, 1.2)},
                "h-g:1 g-f:2 c-i:2 a-b:4 c-f:4 i-g:6 c-d:7 i-h:7 b-c:8 a-h:8 d-e:9 e-f:10 b-h:11 d-f:14")
+MST_S1["wside"] = {("a", "b"): "north west", ("a", "h"): "south west", ("d", "e"): "north east", ("e", "f"): "north west",       # short edges: number beside the edge
+                   ("c", "i"): "south east", ("i", "h"): "south east", ("i", "g"): "north east"}
 # Lecture 7 Part II, slide 8
 MST_S2 = graph({"v1": (1.2, 2.4), "v2": (3.6, 2.4), "v3": (4.8, 1.2), "v4": (3.6, 0), "v5": (1.2, 0), "v6": (0, 1.2), "v7": (2.4, 1.2)},
                "v1-v7:1 v3-v7:3 v3-v4:3 v2-v7:4 v2-v3:15 v4-v7:16 v4-v5:17 v1-v2:20 v1-v6:23 v5-v6:25 v5-v7:25 v6-v7:36")
@@ -169,6 +171,51 @@ MST_0["box"] = (-0.7, -0.3, 3.3, 2.5)
 # Spanning trees (board, 21 Dec)
 SPAN = graph({"A": (0, 1), "B": (1.5, 2), "C": (1.7, 0.9), "D": (3.4, 1.6), "E": (1.2, -0.3), "F": (3.4, 0)},
              "A-B A-C A-E B-C B-D C-D C-E C-F D-F E-F")
+
+# ------------------------------------------------------------ Huffman codes: letters and how often they come
+HUF_0 = "BANANA"                                           # own example
+HUF_1 = [("a", 40), ("b", 7), ("c", 12), ("d", 15), ("e", 26)]                 # study book, Example 24.1
+HUF_1_BITS = "111101110"                                   # study book, Example 24.1
+HUF_2 = [("a", 45), ("b", 13), ("c", 12), ("d", 16), ("e", 9), ("f", 5)]       # textbook example (CLRS)
+HUF_3 = [("a", 4), ("b", 6), ("c", 9), ("d", 11), ("e", 15), ("f", 30)]        # study book, Exercise 24.1
+HUF_4 = "MISSISSIPPI"                                      # own example, with ties
+
+# ------------------------------------------------------------ topological sort
+TOPO_1 = graph({"A": (0, 1.7), "B": (0, 0), "C": (1.9, 1.7), "D": (1.9, 0), "E": (3.8, 1.7), "F": (3.8, 0), "G": (5.5, 0.85)},
+               "A-C B-C B-D C-E D-E D-F E-G F-G", True)                        # study book, Example 29.5
+TOPO_C = graph({"underwear": (0, 3), "socks": (1.95, 3), "watch": (3.8, 3), "pants": (0, 2), "shoes": (1.95, 2), "shirt": (3.8, 2),
+                "belt": (1.1, 1), "tie": (3.8, 1), "jacket": (2.45, 0)},
+               "underwear-pants underwear-shoes socks-shoes pants-shoes pants-belt shirt-belt shirt-tie belt-jacket tie-jacket", True)
+#                                                            getting dressed: textbook example (CLRS); order of the search as in the book:
+TOPO_C_ORDER = ["shirt", "tie", "jacket", "belt", "watch", "underwear", "pants", "shoes", "socks"]
+TOPO_N = graph({"A": (0, 1.3), "B": (0, 0), "C": (1.7, 1.3), "D": (1.7, 0)}, "A-C B-C B-D", True)     # own example: all orders
+
+# ------------------------------------------------------------ shortest paths
+SP_POS = {"s": (0, 1.1), "t": (1.9, 2.2), "x": (4.3, 2.2), "y": (1.9, 0), "z": (4.3, 0)}
+SP_1 = graph(SP_POS, "s-t:10 s-y:5 t-x:1 t-y:2 y-t:3 y-x:9 y-z:2 x-z:4 z-x:6 z-s:7", True,      # textbook example (CLRS)
+             bends={("t", "y"): 14, ("y", "t"): 14, ("x", "z"): 14, ("z", "x"): 14}, root="s")
+SP_1["wpos"] = {("z", "s"): .66, ("s", "y"): .42, ("y", "x"): .62}
+SP_2 = dict(MST_S1, root="a", lab={"a": "above", "e": "above", "i": "right"})                   # study book, Example 31.3 (the graph of Lecture 7 Part II)
+SP_NEG = graph({"s": (0, 0.8), "a": (1.8, 1.6), "b": (1.8, 0), "c": (3.6, 1.6)}, "s-a:2 s-b:3 b-a:-2 a-c:1", True, root="s")     # study book, 31.5
+BF_1 = graph({"s": (0, 1.1), "u": (1.9, 2.2), "v": (1.9, 0), "w": (4.3, 2.2), "x": (4.3, 0)},                                     # study book, Example 31.1
+             "s-u:4 s-v:5 u-w:-2 v-u:-3 w-x:3 v-x:6 x-w:1", True, bends={("w", "x"): 14, ("x", "w"): 14}, root="s")
+BF_1N = graph(BF_1["pos"], "s-u:4 s-v:5 u-w:-2 v-u:-3 w-x:3 v-x:6 x-w:1 x-v:-8", True,
+              bends={("w", "x"): 14, ("x", "w"): 14, ("v", "x"): 12, ("x", "v"): 12}, root="s")
+BF_2 = graph(SP_POS, "t-x:5 t-y:8 t-z:-4 x-t:-2 y-x:-3 y-z:9 z-x:7 z-s:2 s-t:6 s-y:7", True,     # textbook example (CLRS)
+             bends={("t", "x"): 12, ("x", "t"): 12}, root="s")
+BF_2["wpos"] = {("z", "s"): .66, ("s", "y"): .42, ("y", "x"): .7, ("t", "z"): .3, ("t", "y"): .35}
+DAG_1 = graph({v: (1.5 * i, 0) for i, v in enumerate("rstxyz")}, "r-s:5 r-t:3 s-t:2 s-x:6 t-x:7 t-y:4 t-z:2 x-y:-1 x-z:1 y-z:-2", True,      # textbook example (CLRS)
+              bends={("r", "t"): 48, ("s", "x"): 48, ("t", "y"): "bend right=55,looseness=1.35", ("t", "z"): "bend right=65,looseness=1.2", ("x", "z"): 48}, root="s")
+DAG_1["box"] = (-.25, -1.62, 7.75, .8)
+DAG_1["lab"] = {v: "below" for v in "rstxyz"}
+DAG_2 = graph(MST_S1["pos"], " ".join(f"{min(u, v)}-{max(u, v)}:{w}" for u, v, w in MST_S1["edges"]), True, root="a")       # study book, Example 31.2
+DAG_2["lab"], DAG_2["wside"] = SP_2["lab"], MST_S1["wside"]
+FW_1 = graph({"1": (0, 1.9), "2": (2.6, 1.9), "3": (2.6, 0), "4": (0, 0)}, "1-2:3 1-3:8 2-4:1 3-2:4 4-1:2 4-3:-5", True)     # study book, Example 31.4
+FW_1["wpos"] = {("1", "3"): .3, ("2", "4"): .3}
+FW_2 = graph({"1": (0, 1.5), "2": (2.2, 2.6), "3": (4.4, 1.5), "4": (3.5, 0), "5": (0.9, 0)},                                # textbook example (CLRS)
+             "1-2:3 1-3:8 1-5:-4 2-4:1 2-5:7 3-2:4 4-1:2 4-3:-5 5-4:6", True)
+FW_2["wpos"] = {("1", "3"): .72, ("2", "5"): .3, ("2", "4"): .68, ("4", "1"): .7}
+WAR_1 = graph({"1": (0, 1.5), "2": (2.1, 1.5), "3": (0, 0), "4": (2.1, 0)}, "1-2 2-4 4-2 3-1", True, bends={("2", "4"): 16, ("4", "2"): 16})      # study book, Example 31.5
 
 # ------------------------------------------------------------ the topics: file, folder, name, one line, picture on the home page
 TOPICS = [
@@ -194,6 +241,12 @@ TOPICS = [
      "The graph, the stack and the start/finish times drawn at every step.", "14_1_result"),
     ("15_minimum_spanning_trees", "15_Minimum_Spanning_Trees", "Minimum spanning trees",
      "Kruskal and Prim, one edge at a time.", "15_k1_result"),
+    ("16_huffman", "16_Huffman_Codes", "Huffman codes",
+     "Short codes for frequent letters: join the two smallest, step by step. Then read a coded text.", "16_card"),
+    ("17_topological_sort", "17_Topological_Sort", "Topological sort",
+     "Put tasks in a line so that every arrow points forward. With DFS, and by counting arrows.", "17_card"),
+    ("18_shortest_paths", "18_Shortest_Paths", "Shortest paths",
+     "Dijkstra, Bellman–Ford, the method for graphs without cycles, and Floyd–Warshall, every step drawn.", "18_card"),
 ]
 
 # ------------------------------------------------------------ where is a trial-exam question solved?  (exam, question, what, formula, problem)

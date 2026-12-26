@@ -1,0 +1,137 @@
+\documentclass[11pt]{article}
+\usepackage{cmpe371}
+\begin{document}
+\maketopic{17}{Topological Sort}{Put tasks in one line, so that every arrow points forward.}
+  {the study book (section 29.4), the well-known dressing example of the textbook \emph{Introduction to Algorithms} (CLRS), and one graph of Lecture 7. No slide and no class photo shows this topic.}
+
+\section{The idea}
+Getting dressed. An arrow means \textbf{before}: socks $\rightarrow$ shoes = first the socks, then the shoes.
+\cfig{17_c_graph}
+
+\textbf{Topological sort} = write everything in one line. \textbf{All arrows must point to the right:}
+\cfig{17_idea_line}
+
+Other examples: courses and the courses you need before, the steps of a project.
+
+\section{Words}
+\noindent\side{.32}{\good{DAG}}{\fig{17_dag}\par\vspace{1.5mm}{\footnotesize \textbf{d}irected \textbf{a}cyclic \textbf{g}raph:\\arrows, but no cycle}}\hfill
+\side{.32}{\bad{A cycle: no order is possible}}{\fig{17_cycle}\par\vspace{1.5mm}{\footnotesize A before B, B before C,\\C before A? Impossible.}}\hfill
+\side{.32}{In-degree}{\fig{17_indeg}\par\vspace{1.5mm}{\footnotesize \textbf{in-degree} = number of arrows\\that come \textbf{in}. C has 2.}}
+
+\vspace{2.5mm}
+Topological sort works for every DAG, and only for a DAG.\\
+\textbf{Often there are many correct orders.} Problem 17.6 shows all orders of a small graph.
+
+\section{Two methods}
+\begin{methodbox}[Method 1: with DFS (topic 14)]
+\begin{enumerate}[label=\textcolor{c-good}{\textbf{\arabic*.}}]
+\item Run DFS on the whole graph.
+\item A vertex \textbf{finishes}? Write it at the \now{front} of the list.
+\item The list is the answer. It is the same as: sort by the \textbf{finish} time, biggest first.
+\end{enumerate}
+\end{methodbox}
+
+\begin{methodbox}[Method 2: with the in-degrees (Kahn)]
+\begin{enumerate}[label=\textcolor{c-good}{\textbf{\arabic*.}}]
+\item Write the in-degree next to every vertex.
+\item Take a vertex with in-degree \textbf{0}. Write it at the \now{end} of the list.
+\item Remove it with its arrows. The in-degree of each neighbour goes down by 1.
+\item Repeat 2 and 3. \good{Nothing left?} Finished. \bad{Something left, nobody has 0?} There is a cycle.
+\end{enumerate}
+\end{methodbox}
+
+\textbf{Why does method 1 work?} Take an arrow u $\rightarrow$ v. In both cases v finishes first, so u stands before v.
+
+\noindent\side{.49}{v is white: we go into v from u}{\fig{17_why_1}}\hfill
+\side{.49}{v is black: it was finished before}{\fig{17_why_2}}
+
+\vspace{1mm}
+\src{v cannot be gray. Then v would still be open, and u $\rightarrow$ v would close a cycle.}
+
+\begin{code}
+\cl{0}{\kw{TOPOLOGICAL\_SORT}$(G)$}{method 1}
+\cl{1}{\kw{DFS}$(G)$}{it gives the finish time of every vertex}
+\cl{1}{each time a vertex finishes: put it at the front of a list}{}
+\cl{1}{\kw{return} the list}{finish times from big to small}
+\end{code}
+\begin{keybox}
+\textbf{Time} of both methods: $\Theta(|V|+|E|)$. Every vertex once, every arrow once.
+\end{keybox}
+
+\problem[11cm]{Seven tasks with DFS, every step}{study book, Example 29.5}
+The clock starts at 1. Start with A, use the alphabet.
+
+\noindent\side{.62}{The graph}{\fig{17_1_graph}}\hfill
+\side{.34}{Neighbours}{\fig{17_1_adj}}
+
+\vspace{1mm}
+\fig{17_1_steps}
+
+\textbf{Check it:} write the vertices in one line with start/finish. Do all arrows point to the right? The finish times get smaller: 14, 13, 12, 8, 7, 6, 5.
+\result{\fig{17_1_line}}{\fig{17_1_order}}
+
+\problem[11cm]{The same graph with in-degrees}{study book, section 29.4}
+The number next to a vertex = arrows that still come in. \now{Orange} = we take this vertex now and remove its arrows. Gray = ready. If two are ready, take the first one in the alphabet.
+
+\fig{17_2_steps}
+
+\result{\fig{17_2_line}}{\fig{17_2_order}}
+This is another order than in Problem 17.1. Both are correct: all arrows point to the right.
+
+\problem[11cm]{Getting dressed with in-degrees}{textbook example (CLRS)}
+The small number at a box = arrows that come in. Several are ready? Here we go from top to bottom and from left to right.
+
+\fig{17_3_steps}
+
+\result{\fig{17_3_line}}{\fig{17_3_order}}
+
+\problem[11cm]{Getting dressed with DFS}{textbook example (CLRS)}
+The clock starts at 1. Roots as in the textbook: \textbf{shirt}, watch, underwear, socks. Tie comes before belt.
+
+\fig{17_4_steps}
+
+Finish times: 18, 16, 15, 14, 10, 8, 7, 5, 4.
+\result{\fig{17_4_line}}{\fig{17_4_order}}
+
+\problem[11cm]{Is there an order? A graph with a cycle}{graph of Lecture 7 Part I, slide 25}
+\cfig{17_5_graph}
+\textbf{With DFS:} we meet a \textbf{gray} neighbour. Gray = still open, so we are inside a cycle.
+
+\fig{17_5_dfs}
+
+\Needspace{6cm}
+\textbf{With in-degrees:} we get stuck.
+
+\fig{17_5_kahn}
+
+{\centering\answer{no topological order: the graph has the cycle v, y, x, v (and the loop at z)}\par}
+
+\problem[8cm]{Write all topological orders}{own example}
+\noindent\begin{minipage}[c]{.36\linewidth}\centering\fig{17_6_graph}\par\vspace{1mm}
+{\footnotesize At every point you may take any vertex\\whose arrows are all gone.}\end{minipage}\hfill
+\begin{minipage}[c]{.62\linewidth}\centering\fig{17_6_tree}\end{minipage}
+
+\vspace{1.5mm}
+{\centering\answer{5 orders}\par}
+
+\Needspace{9.6cm}
+\begin{trapbox}[Typical mistakes in the exam]
+\begin{itemize}
+\item DFS: sort by the \textbf{finish} time, biggest first. Not by the start time.
+\item In-degree = arrows that come \textbf{in}. Do not count the arrows that go out.
+\item You took a vertex? Lower the number of \textbf{all} its neighbours.
+\item Your order is not the one in the solution? Check the arrows. All point forward: it is correct too.
+\end{itemize}
+\end{trapbox}
+
+\begin{sumbox}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\textbf{Goal} & all vertices in one line, every arrow points forward\\
+\textbf{Needs} & a DAG: directed, no cycle\\
+\textbf{With DFS} & finished vertex: to the front of the list (finish time, biggest first)\\
+\textbf{With in-degrees} & take a vertex with 0, remove its arrows, repeat\\
+\textbf{Cycle} & DFS meets a gray vertex;\quad in-degrees: nobody has 0\\
+\textbf{Time} & $\Theta(|V|+|E|)$\\
+\end{tabularx}
+\end{sumbox}
+\end{document}

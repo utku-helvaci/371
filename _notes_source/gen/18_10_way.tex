@@ -1,0 +1,12 @@
+\begin{tikzpicture}[]
+\node[gN](n1) at (0.000,1.900){1};
+\node[gN](n2) at (2.600,1.900){2};
+\node[gN](n3) at (2.600,0.000){3};
+\node[gN](n4) at (0.000,0.000){4};
+\draw[gnow,-{Stealth[length=2.3mm,width=2.1mm]}] (n1) -- node[gw,pos=0.5]{3} (n2);
+\draw[gdfade] (n1) -- node[gw,pos=0.3]{8} (n3);
+\draw[gnow,-{Stealth[length=2.3mm,width=2.1mm]}] (n2) -- node[gw,pos=0.3]{1} (n4);
+\draw[gdfade] (n3) -- node[gw,pos=0.5]{4} (n2);
+\draw[gdfade] (n4) -- node[gw,pos=0.5]{2} (n1);
+\draw[gnow,-{Stealth[length=2.3mm,width=2.1mm]}] (n4) -- node[gw,pos=0.5]{\textminus{}5} (n3);
+\end{tikzpicture}%

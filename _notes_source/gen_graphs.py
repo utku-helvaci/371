@@ -78,7 +78,8 @@ def times(st, v):
     return "" if s is None else f"{s}/{'' if e is None else e}"
 
 
-def dfs_steps(g, r, cols, scale, size=None):
+def dfs_steps(g, r, cols, scale, size=None, topo=False):
+    """topo: also show the list of topic 17; a finished vertex goes to its front."""
     items = []
     edges = [(a, b) for a, b, _ in g["edges"]]
     first = True
@@ -101,8 +102,14 @@ def dfs_steps(g, r, cols, scale, size=None):
         else:
             title = f"Time {st['t']}: {name(v)} ends"
             cap = f"No white neighbour. Back to {name(p)}." if p is not None else f"{name(v)} is black. Tree finished."
+            if topo:
+                cap = f"No white neighbour: \\now{{{name(v)}}} goes to the front of the list."
         body = fg.graph(g, scale, v=col, e=es, lab={u: times(st, u) for u in col}, ring=[v], size=size)
-        body += "\\par\\vspace{.6mm}" + row("Stack", st["stack"], top=True) + f"\\capt{{{cap}}}"
+        body += "\\par\\vspace{.6mm}" + row("Stack", st["stack"], top=True)
+        if topo:
+            done = sorted(st["end"], key=st["end"].get, reverse=True)
+            body += "\\par\\vspace{.8mm}" + row("List", done, new=[v] if st["kind"] == "end" else [])
+        body += f"\\capt{{{cap}}}"
         items.append((title, body))
     return steps(cols, items)
 
