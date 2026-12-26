@@ -122,4 +122,4 @@ Everything is in `_notes_source/`:
 - `check_answers.py`: checks the answers with a second method (try everything, or the networkx library) and against the answer on the board or slide, where there is one (251 checks).
 - `make_site.py`: makes `index.html` and `notes/` from the PDFs.
 
-`./build.sh` does all of it (about 6 minutes); `./build.sh 14_dfs` rebuilds one topic, the all-topics PDF and the website. It needs TeX Live, poppler (`pdfinfo`) and Python with networkx, PyMuPDF and Pillow. After a rebuild, commit `index.html` and `notes/` together with the PDFs.
+`./build.sh` does all of it (about 8 minutes); `./build.sh 14_dfs` rebuilds one topic, the all-topics PDF and the website. It needs TeX Live, poppler (`pdfinfo`) and Python with networkx, PyMuPDF and Pillow. After a rebuild, commit `index.html` and `notes/` together with the PDFs.
