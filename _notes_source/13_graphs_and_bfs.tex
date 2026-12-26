@@ -1,0 +1,183 @@
+\documentclass[11pt]{article}
+\usepackage{cmpe371}
+\begin{document}
+\maketopic{13}{Graphs and Breadth-First Search (BFS)}{Visit the closest vertices first: level by level, like a wave in water.}
+  {board photos of 15 December, notebook of 26 December, Lecture 7 Part I (slides 1--21), Lecture 7 Part III, Trial Exam 5}
+
+\section{What is a graph?}
+\cfig{13_graph_words}
+$V$ = the set of vertices, $|V|$ = how many. $E$ = the set of edges, $|E|$ = how many. We write $G=(V,E)$.
+
+\section{How does a computer store a graph?}
+\textbf{Undirected graph.} Between A and B there are two edges.
+
+\noindent\side{.32}{The graph}{\fig{13_rep_u_graph}}\hfill
+\side{.30}{Adjacency matrix}{\fig{13_rep_u_matrix}}\hfill
+\side{.36}{Adjacency list}{\fig{13_rep_u_list}}
+
+\vspace{1.5mm}
+Row A, column B says \textbf{2}: two edges from A to B. Undirected means \textbf{symmetric}: row A, column B = row B, column A.
+
+\textbf{Directed graph.} Row = from, column = to.
+
+\noindent\side{.32}{The graph}{\fig{13_rep_d_graph}}\hfill
+\side{.30}{Adjacency matrix}{\fig{13_rep_d_matrix}}\hfill
+\side{.36}{Adjacency list}{\fig{13_rep_d_list}}
+
+\vspace{1.5mm}
+\begin{keybox}\centering
+\begin{tabular}{@{}lccl@{}}
+\toprule
+& \textbf{Memory} & \textbf{Is u next to v?} & \textbf{Good for}\\\midrule
+\textbf{Matrix} & $O(|V|^2)$ & $\Theta(1)$: look at one cell & \textbf{dense} graphs (many edges)\\
+\textbf{List} & $O(|V|+|E|)$ & up to $\Theta(|V|-1)$: walk along the list & \textbf{sparse} graphs (few edges)\\\bottomrule
+\end{tabular}
+\end{keybox}
+
+\section{BFS: the idea}
+Throw a stone into water at the vertex s. The wave reaches the close vertices first.
+
+\cfig{13_waves}
+
+$d$ = number of edges from s. BFS finds this number for every vertex. It is always the \textbf{shortest} way (fewest edges).
+
+\section{Words and symbols}
+\cfig{13_words}
+
+\section{The method}
+\begin{methodbox}[BFS in four lines]
+\begin{enumerate}[label=\textcolor{c-good}{\textbf{\arabic*.}}]
+\item Put the root into the queue: gray, $d=0$.
+\item Take the \textbf{first} vertex $u$ out of the queue.
+\item Every \textbf{white} neighbour of $u$ becomes gray, gets $d=d(u)+1$ and parent $u$, and goes to the \textbf{back} of the queue.
+\item $u$ becomes black. Repeat from 2 until the queue is empty.
+\end{enumerate}
+\end{methodbox}
+
+\begin{code}
+\cl{0}{\kw{BFS}$(G,s)$}{$s$ = root, where we start}
+\cl{1}{\kw{for} each vertex $v$ except $s$:}{}
+\cl{2}{color$(v)$ = White;\enspace $d(v)=\infty$;\enspace $\pi(v)$ = null}{not reached yet, no parent yet}
+\cl{1}{color$(s)$ = Gray;\enspace $d(s)=0$;\enspace $\pi(s)$ = null}{}
+\cl{1}{$Q=\{s\}$}{}
+\cl{1}{\kw{while} $Q\neq\{\,\}$:}{as long as somebody waits}
+\cl{2}{$u$ = POP$(Q)$}{take out the first one}
+\cl{2}{\kw{for} each $v$ in Adj$(u)$:}{the neighbours of $u$}
+\cl{3}{\kw{if} color$(v)$ = White:}{only new vertices}
+\cl{4}{color$(v)$ = Gray;\enspace $d(v)=d(u)+1$;\enspace $\pi(v)=u$}{one edge more than $u$}
+\cl{4}{ENQUEUE$(Q,v)$}{go to the back}
+\cl{2}{color$(u)$ = Black}{}
+\end{code}
+
+\problem{Eight vertices with arrows}{board, 15 December}
+Run BFS from A. Neighbours in alphabetical order. The small blue number is $d$.
+
+\noindent\side{.60}{The graph}{\fig{13_1_graph}}\hfill
+\side{.36}{Neighbours}{\fig{13_1_adj}}
+
+\vspace{1mm}
+\fig{13_1_steps}
+
+\begin{keybox}
+\textbf{C, F and G stay white.} There is no way from A to them, so $d=\infty$ stays. This is normal.
+\end{keybox}
+
+\noindent\side{.44}{The BFS tree}{\fig{13_1_tree}}\hfill
+\side{.54}{Shortest way to H: follow the parents back}{\fig{13_1_path}}
+
+\vspace{2mm}
+\textbf{The same as a table} (like on the board). In each cell: colour, $d$, $\pi$. Black print = changed in this step.
+\cfig{13_1_table}
+
+\problem{Eight vertices, no arrows}{notebook, 26 December and Lecture 7 Part I, slide 16}
+Run BFS from s. In class w was looked at before r.
+
+\noindent\side{.60}{The graph}{\fig{13_2_graph}}\hfill
+\side{.36}{Neighbours, in visiting order}{\fig{13_2_adj}}
+
+\vspace{1mm}
+\fig{13_2_steps}
+
+\noindent\side{.44}{The BFS tree}{\fig{13_2_tree}}\hfill
+\side{.54}{Shortest way to y: follow the parents back}{\fig{13_2_path}}
+
+\vspace{2mm}
+\cfig{13_2_table}
+{\footnotesize\color{c-mute}The notebook drawing has no edge u--x. The slide has it. The distances are the same.\par}
+
+\problem{The graph of Lecture 7 Part III}{BFS from B, alphabetical}
+\noindent\side{.62}{The graph}{\fig{13_3_graph}}\hfill
+\side{.34}{Neighbours}{\fig{13_3_adj}}
+
+\vspace{1mm}
+\fig{13_3_steps}
+
+\noindent\side{.30}{The BFS tree}{\fig{13_3_tree}}\hfill
+\side{.69}{The table}{\fig{13_3_table}}
+
+\problem{Trial Exam 5, Question 3}{BFS from G, alphabetical}
+\noindent\side{.62}{The graph}{\fig{13_4_graph}}\hfill
+\side{.34}{Neighbours}{\fig{13_4_adj}}
+
+\vspace{1mm}
+\fig{13_4_steps}
+
+\noindent\side{.34}{The BFS tree}{\fig{13_4_tree}}\hfill
+\side{.64}{The table}{\fig{13_4_table}}
+
+\problem{Exercise of the slides}{Lecture 7 Part I, slide 21}
+BFS from a (the vertex marked s, with $d=0$). Alphabetical.
+
+\noindent\side{.60}{The graph}{\fig{13_5_graph}}\hfill
+\side{.36}{Neighbours}{\fig{13_5_adj}}
+
+\vspace{1mm}
+\fig{13_5_steps}
+
+\noindent\side{.46}{The BFS tree}{\fig{13_5_tree}}
+
+\problem{A small one from the slides}{Lecture 7 Part I, slide 13}
+BFS from 1. The slide puts 5 into the queue before 2.
+
+\noindent\side{.60}{The graph}{\fig{13_6_graph}}\hfill
+\side{.36}{Neighbours, in visiting order}{\fig{13_6_adj}}
+
+\vspace{1mm}
+\fig{13_6_steps}
+
+\noindent\side{.36}{The BFS tree}{\fig{13_6_tree}}\hfill
+\side{.62}{The table}{\fig{13_6_table}}
+
+\section{What does BFS cost?}
+\begin{keybox}
+\textbf{Time:} $\Theta(|V|+|E|)$. Every vertex goes through the queue at most once ($|V|$). Every adjacency list is read at most once ($|E|$).
+\end{keybox}
+\noindent\side{.46}{Memory: a whole \textbf{level} waits in the queue}{\fig{13_mem_bfs}}\hfill
+\begin{minipage}[t]{.52\linewidth}\vspace{3mm}
+$b$ = children of one vertex (here 3), $d$ = depth (here 2).
+
+The last level has $b\cdot b\cdots b=b^{d}$ vertices (here $3^2=9$).
+
+\textbf{Memory:} $O(b^{d})$. This is the weak point of BFS.
+\end{minipage}
+
+\begin{trapbox}[Typical mistakes in the exam]
+\begin{itemize}
+\item New vertices go to the \textbf{back} of the queue, never to the front.
+\item Turn a vertex gray when you \textbf{find} it. Then it cannot enter the queue twice.
+\item With arrows, use only the arrows that go \textbf{out} of $u$.
+\item The parent is the vertex that found it \textbf{first}. Do not change it later.
+\end{itemize}
+\end{trapbox}
+
+\begin{sumbox}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\textbf{Rule} & take the first one out, put its white neighbours in at the back\\
+\textbf{Helper} & queue (FIFO)\\
+\textbf{Write down} & colour, distance $d$, parent $\pi$, queue in every step\\
+\textbf{Gives} & the shortest way (fewest edges) from the root to every vertex\\
+\textbf{Check} & distances in the queue never go down, and differ by at most 1\\
+\textbf{Time, memory} & $\Theta(|V|+|E|)$,\quad $O(b^{d})$\\
+\end{tabularx}
+\end{sumbox}
+\end{document}

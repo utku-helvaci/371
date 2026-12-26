@@ -1,0 +1,11 @@
+{\footnotesize\setlength{\tabcolsep}{2.7pt}\begin{tabular}{@{}cccccccccl@{}}\toprule
+Step & Out & A & B & C & D & E & F & G & Queue \\\midrule
+0 & -- & \textbf{W\,$\infty$\,--} & \textbf{W\,$\infty$\,--} & \textbf{W\,$\infty$\,--} & \textbf{W\,$\infty$\,--} & \textbf{W\,$\infty$\,--} & \textbf{W\,$\infty$\,--} & \textbf{G\,0\,--} & \{G\} \\
+1 & G & \muted{W\,$\infty$\,--} & \muted{W\,$\infty$\,--} & \muted{W\,$\infty$\,--} & \muted{W\,$\infty$\,--} & \textbf{G\,1\,G} & \muted{W\,$\infty$\,--} & \textbf{B\,0\,--} & \{E\} \\
+2 & E & \muted{W\,$\infty$\,--} & \textbf{G\,2\,E} & \muted{W\,$\infty$\,--} & \muted{W\,$\infty$\,--} & \textbf{B\,1\,G} & \textbf{G\,2\,E} & \muted{B\,0\,--} & \{B, F\} \\
+3 & B & \muted{W\,$\infty$\,--} & \textbf{B\,2\,E} & \textbf{G\,3\,B} & \muted{W\,$\infty$\,--} & \muted{B\,1\,G} & \muted{G\,2\,E} & \muted{B\,0\,--} & \{F, C\} \\
+4 & F & \textbf{G\,3\,F} & \muted{B\,2\,E} & \muted{G\,3\,B} & \muted{W\,$\infty$\,--} & \muted{B\,1\,G} & \textbf{B\,2\,E} & \muted{B\,0\,--} & \{C, A\} \\
+5 & C & \muted{G\,3\,F} & \muted{B\,2\,E} & \textbf{B\,3\,B} & \muted{W\,$\infty$\,--} & \muted{B\,1\,G} & \muted{B\,2\,E} & \muted{B\,0\,--} & \{A\} \\
+6 & A & \textbf{B\,3\,F} & \muted{B\,2\,E} & \muted{B\,3\,B} & \textbf{G\,4\,A} & \muted{B\,1\,G} & \muted{B\,2\,E} & \muted{B\,0\,--} & \{D\} \\
+7 & D & \muted{B\,3\,F} & \muted{B\,2\,E} & \muted{B\,3\,B} & \textbf{B\,4\,A} & \muted{B\,1\,G} & \muted{B\,2\,E} & \muted{B\,0\,--} & \{\} \\
+\bottomrule\end{tabular}}%

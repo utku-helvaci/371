@@ -1,0 +1,72 @@
+\begin{steps}{3}
+\step{Length $j=1$}{\begin{tikzpicture}[]
+\tikzset{w/.style={font=\footnotesize,align=center,inner sep=1pt}}
+\node[font=\scriptsize,text=c-mute,anchor=east] at (-.05,0.00){$i=1$};
+\draw[draw=c-now,fill=c-nowbg,line width=.8pt] (0,-0.17) rectangle (0.44,0.17);\node[font=\scriptsize\bfseries] at (0.23,0.00){2};
+\node[anchor=west,font=\footnotesize,text=c-good] at (0.55,0.00){$2+0=\mathbf{2}$ $\checkmark$};
+\end{tikzpicture}\capt{$RC(1)=2$,\enspace $S(1)=1$}}
+\step{Length $j=2$}{\begin{tikzpicture}[]
+\tikzset{w/.style={font=\footnotesize,align=center,inner sep=1pt}}
+\node[font=\scriptsize,text=c-mute,anchor=east] at (-.05,0.00){$i=1$};
+\draw[draw=c-now,fill=c-nowbg,line width=.8pt] (0,-0.17) rectangle (0.44,0.17);\node[font=\scriptsize\bfseries] at (0.23,0.00){2};
+\draw[draw=c-read,fill=c-readbg,line width=.6pt] (0.50,-0.17) rectangle (0.94,0.17);\node[font=\scriptsize\bfseries] at (0.70,0.00){2};
+\node[anchor=west,font=\footnotesize,text=c-good] at (1.02,0.00){$2+2=\mathbf{4}$ $\checkmark$};
+\node[font=\scriptsize,text=c-mute,anchor=east] at (-.05,-0.52){$i=2$};
+\draw[draw=c-now,fill=c-nowbg,line width=.8pt] (0,-0.69) rectangle (0.91,-0.35);\node[font=\scriptsize\bfseries] at (0.47,-0.52){3};
+\node[anchor=west,font=\footnotesize,text=c-mute] at (1.02,-0.52){$3+0=3$};
+\end{tikzpicture}\capt{$RC(2)=4$,\enspace $S(2)=1$}}
+\step{Length $j=3$}{\begin{tikzpicture}[]
+\tikzset{w/.style={font=\footnotesize,align=center,inner sep=1pt}}
+\node[font=\scriptsize,text=c-mute,anchor=east] at (-.05,0.00){$i=1$};
+\draw[draw=c-now,fill=c-nowbg,line width=.8pt] (0,-0.17) rectangle (0.44,0.17);\node[font=\scriptsize\bfseries] at (0.23,0.00){2};
+\draw[draw=c-read,fill=c-readbg,line width=.6pt] (0.50,-0.17) rectangle (1.41,0.17);\node[font=\scriptsize\bfseries] at (0.94,0.00){4};
+\node[anchor=west,font=\footnotesize,text=c-mute] at (1.49,0.00){$2+4=6$};
+\node[font=\scriptsize,text=c-mute,anchor=east] at (-.05,-0.52){$i=2$};
+\draw[draw=c-now,fill=c-nowbg,line width=.8pt] (0,-0.69) rectangle (0.91,-0.35);\node[font=\scriptsize\bfseries] at (0.47,-0.52){3};
+\draw[draw=c-read,fill=c-readbg,line width=.6pt] (0.97,-0.69) rectangle (1.41,-0.35);\node[font=\scriptsize\bfseries] at (1.17,-0.52){2};
+\node[anchor=west,font=\footnotesize,text=c-mute] at (1.49,-0.52){$3+2=5$};
+\node[font=\scriptsize,text=c-mute,anchor=east] at (-.05,-1.04){$i=3$};
+\draw[draw=c-now,fill=c-nowbg,line width=.8pt] (0,-1.21) rectangle (1.38,-0.87);\node[font=\scriptsize\bfseries] at (0.70,-1.04){7};
+\node[anchor=west,font=\footnotesize,text=c-good] at (1.49,-1.04){$7+0=\mathbf{7}$ $\checkmark$};
+\end{tikzpicture}\capt{$RC(3)=7$,\enspace $S(3)=3$}}
+\step{Length $j=4$}{\begin{tikzpicture}[]
+\tikzset{w/.style={font=\footnotesize,align=center,inner sep=1pt}}
+\node[font=\scriptsize,text=c-mute,anchor=east] at (-.05,0.00){$i=1$};
+\draw[draw=c-now,fill=c-nowbg,line width=.8pt] (0,-0.17) rectangle (0.44,0.17);\node[font=\scriptsize\bfseries] at (0.23,0.00){2};
+\draw[draw=c-read,fill=c-readbg,line width=.6pt] (0.50,-0.17) rectangle (1.88,0.17);\node[font=\scriptsize\bfseries] at (1.17,0.00){7};
+\node[anchor=west,font=\footnotesize,text=c-good] at (1.96,0.00){$2+7=\mathbf{9}$ $\checkmark$};
+\node[font=\scriptsize,text=c-mute,anchor=east] at (-.05,-0.52){$i=2$};
+\draw[draw=c-now,fill=c-nowbg,line width=.8pt] (0,-0.69) rectangle (0.91,-0.35);\node[font=\scriptsize\bfseries] at (0.47,-0.52){3};
+\draw[draw=c-read,fill=c-readbg,line width=.6pt] (0.97,-0.69) rectangle (1.88,-0.35);\node[font=\scriptsize\bfseries] at (1.41,-0.52){4};
+\node[anchor=west,font=\footnotesize,text=c-mute] at (1.96,-0.52){$3+4=7$};
+\node[font=\scriptsize,text=c-mute,anchor=east] at (-.05,-1.04){$i=3$};
+\draw[draw=c-now,fill=c-nowbg,line width=.8pt] (0,-1.21) rectangle (1.38,-0.87);\node[font=\scriptsize\bfseries] at (0.70,-1.04){7};
+\draw[draw=c-read,fill=c-readbg,line width=.6pt] (1.44,-1.21) rectangle (1.88,-0.87);\node[font=\scriptsize\bfseries] at (1.65,-1.04){2};
+\node[anchor=west,font=\footnotesize,text=c-mute] at (1.96,-1.04){$7+2=9$};
+\node[font=\scriptsize,text=c-mute,anchor=east] at (-.05,-1.56){$i=4$};
+\draw[draw=c-now,fill=c-nowbg,line width=.8pt] (0,-1.73) rectangle (1.85,-1.39);\node[font=\scriptsize\bfseries] at (0.94,-1.56){8};
+\node[anchor=west,font=\footnotesize,text=c-mute] at (1.96,-1.56){$8+0=8$};
+\end{tikzpicture}\capt{$RC(4)=9$,\enspace $S(4)=1$}}
+\step{Length $j=5$}{\begin{tikzpicture}[]
+\tikzset{w/.style={font=\footnotesize,align=center,inner sep=1pt}}
+\node[font=\scriptsize,text=c-mute,anchor=east] at (-.05,0.00){$i=1$};
+\draw[draw=c-now,fill=c-nowbg,line width=.8pt] (0,-0.17) rectangle (0.44,0.17);\node[font=\scriptsize\bfseries] at (0.23,0.00){2};
+\draw[draw=c-read,fill=c-readbg,line width=.6pt] (0.50,-0.17) rectangle (2.35,0.17);\node[font=\scriptsize\bfseries] at (1.41,0.00){9};
+\node[anchor=west,font=\footnotesize,text=c-good] at (2.43,0.00){$2+9=\mathbf{11}$ $\checkmark$};
+\node[font=\scriptsize,text=c-mute,anchor=east] at (-.05,-0.52){$i=2$};
+\draw[draw=c-now,fill=c-nowbg,line width=.8pt] (0,-0.69) rectangle (0.91,-0.35);\node[font=\scriptsize\bfseries] at (0.47,-0.52){3};
+\draw[draw=c-read,fill=c-readbg,line width=.6pt] (0.97,-0.69) rectangle (2.35,-0.35);\node[font=\scriptsize\bfseries] at (1.65,-0.52){7};
+\node[anchor=west,font=\footnotesize,text=c-mute] at (2.43,-0.52){$3+7=10$};
+\node[font=\scriptsize,text=c-mute,anchor=east] at (-.05,-1.04){$i=3$};
+\draw[draw=c-now,fill=c-nowbg,line width=.8pt] (0,-1.21) rectangle (1.38,-0.87);\node[font=\scriptsize\bfseries] at (0.70,-1.04){7};
+\draw[draw=c-read,fill=c-readbg,line width=.6pt] (1.44,-1.21) rectangle (2.35,-0.87);\node[font=\scriptsize\bfseries] at (1.88,-1.04){4};
+\node[anchor=west,font=\footnotesize,text=c-mute] at (2.43,-1.04){$7+4=11$};
+\node[font=\scriptsize,text=c-mute,anchor=east] at (-.05,-1.56){$i=4$};
+\draw[draw=c-now,fill=c-nowbg,line width=.8pt] (0,-1.73) rectangle (1.85,-1.39);\node[font=\scriptsize\bfseries] at (0.94,-1.56){8};
+\draw[draw=c-read,fill=c-readbg,line width=.6pt] (1.91,-1.73) rectangle (2.35,-1.39);\node[font=\scriptsize\bfseries] at (2.11,-1.56){2};
+\node[anchor=west,font=\footnotesize,text=c-mute] at (2.43,-1.56){$8+2=10$};
+\node[font=\scriptsize,text=c-mute,anchor=east] at (-.05,-2.08){$i=5$};
+\draw[draw=c-now,fill=c-nowbg,line width=.8pt] (0,-2.25) rectangle (2.32,-1.91);\node[font=\scriptsize\bfseries] at (1.17,-2.08){10};
+\node[anchor=west,font=\footnotesize,text=c-mute] at (2.43,-2.08){$10+0=10$};
+\end{tikzpicture}\capt{$RC(5)=11$,\enspace $S(5)=1$}}
+\end{steps}%

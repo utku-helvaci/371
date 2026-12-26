@@ -1,0 +1,13 @@
+\begin{tikzpicture}[]
+\node[gW](nA) at (0.000,1.615){A};
+\node[gW](nB) at (2.090,1.615){B};
+\node[gW](nC) at (0.000,0.000){C};
+\node[gW](nD) at (2.090,0.000){D};
+\draw[ge] (nA) to[bend left=16]  (nB);
+\draw[ge] (nB) to[bend left=16]  (nA);
+\draw[ge] (nA) --  (nC);
+\draw[ge] (nD) --  (nA);
+\draw[ge] (nB) --  (nC);
+\draw[ge] (nB) --  (nD);
+\draw[ge] (nC) --  (nD);
+\end{tikzpicture}%

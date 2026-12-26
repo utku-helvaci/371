@@ -1,0 +1,13 @@
+\begin{tikzpicture}[]
+\tikzset{w/.style={font=\footnotesize,align=center,inner sep=1pt}}
+\node[gW,minimum size=8mm](a) at (0,0){v};\node[gG,minimum size=8mm](b) at (3.3,0){v};\node[gB,minimum size=8mm](c) at (6.6,0){v};
+\draw[-{Stealth},c-now,line width=1.2pt] (a)--node[above,w]{we go in}(b);\draw[-{Stealth},c-now,line width=1.2pt] (b)--node[above,w]{we go back}(c);
+\node[w,below=1.2mm of a]{\textbf{white}\\not visited};\node[w,below=1.2mm of b]{\textbf{gray}\\open: it is in the stack};\node[w,below=1.2mm of c]{\textbf{black}\\finished};
+\node[gB,minimum size=8mm](t) at (10.7,0){v};\node[font=\bfseries\large,text=c-read,anchor=west,inner sep=1pt](tt) at (11.25,0){3\,/\,8};
+\node[w,text=c-name](s1) at (10.9,1.05){\textbf{start} time:\\turned gray};\node[w,text=c-name](s2) at (13.6,1.05){\textbf{finish} time:\\turned black};
+\draw[-{Stealth[length=1.5mm]},c-name] (s1.south)to[bend right=8](11.42,.24);\draw[-{Stealth[length=1.5mm]},c-name] (s2.south)to[bend left=12](12.1,.2);
+\node[w] at (12,-.78){read: v is open from 3 to 8};
+\node[gT](u) at (0,-2.45){u};\node[gT](v) at (1.7,-2.45){v};\draw[gdtree](u)--(v);
+\node[w,anchor=west,align=left] at (2.15,-2.45){\textbf{parent} $\pi(v)=u$: we came to v from u.\\The green edge is a \textbf{tree edge}.};
+\begin{scope}[shift={(10.1,-2.45)}]\foreach \q/\i in {A/0,E/1,B/2}{\node[draw=c-mute,fill=c-gray!55,font=\bfseries\footnotesize,minimum size=4.6mm,inner sep=0pt] at (\i*.5,0){\q};}\node[draw=c-now,line width=1.1pt,fill=c-nowbg,font=\bfseries\footnotesize,minimum size=4.6mm,inner sep=0pt] at (1.5,0){C};\node[w,anchor=west,align=left] at (1.9,0){\textbf{stack}: the path from the\\root to C, where we stand now};\end{scope}
+\end{tikzpicture}%

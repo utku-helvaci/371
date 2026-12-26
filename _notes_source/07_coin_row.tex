@@ -1,0 +1,111 @@
+\documentclass[11pt]{article}
+\usepackage{cmpe371}
+\begin{document}
+\maketopic{07}{Dynamic Programming and the Coin-Row Problem}{Solve the small problems first, write the answers in a table, use them again.}
+  {board photos of 9 November and 8 December, notebook of 26 December, Lecture 5 Part II (slides 1--14)}
+
+\section{Why a table? Fibonacci}
+Every Fibonacci number is the sum of the two before it: $f(n)=f(n-1)+f(n-2)$, with $f(0)=0$, $f(1)=1$.
+
+\textbf{Without a table} we compute the same thing again and again. Same colour = same work.
+\cfig{07_fib_tree}
+{\centering f(3) is computed \textbf{2} times, f(2) \textbf{3} times, f(1) \textbf{5} times. Together \bad{15 calls}.\par}
+
+\vspace{1mm}
+\textbf{With a table} every number is computed \textbf{once}. We only look two boxes back.
+\cfig{07_fib_table}
+{\centering \good{6 boxes}, each one filled once.\par}
+
+\begin{keybox}
+For $n=40$:\quad \bad{331\,160\,281 calls} without a table (exponential time)\quad against\quad \good{41 boxes} with a table (time $\Theta(n)$).
+\end{keybox}
+
+\section{What is dynamic programming (DP)?}
+\begin{methodbox}[The three steps of DP]
+\begin{enumerate}[label=\textcolor{c-good}{\textbf{\arabic*.}}]
+\item \textbf{Structure.} Cut the problem into smaller problems of the \textbf{same kind}. Write the formula.
+\item \textbf{Fill the table.} Start with the smallest case (the \textbf{base case}). Go from small to big (\textbf{bottom-up}). Save every answer.
+\item \textbf{Read the solution} from the table: go back from the last box to the first.
+\end{enumerate}
+\end{methodbox}
+
+DP works when both are true:
+
+\begin{keybox}
+\textbf{Optimal substructure:} the best big answer is made of best small answers.\\
+\textbf{Overlapping subproblems:} the same small problems come again and again, so saving them helps.
+\end{keybox}
+
+\section{The coin-row problem}
+A row of coins. Take as much money as possible. \textbf{Rule: never take two neighbours.}
+\cfig{07_idea}
+
+\textbf{Look only at the last coin $k$.} There are two possibilities. The better one wins.
+\cfig{07_choice}
+
+\begin{formulabox}
+\vspace{1mm}
+{\centering\large $\squig[.45cm][-4mm][3.3cm]{F[k]}{best sum with the first $k$ coins}\;=\;\max\{\;\squig[.45cm][0mm][2.6cm]{F[k-1]}{leave coin $k$}\;,\;\;\squig[.45cm][4mm][3cm]{F[k-2]+C_k}{take coin $k$ (value $C_k$)}\;\}$\par}
+\vspace{9mm}
+\textbf{Base case:} $F[0]=0$ (no coins, no money), $F[1]=C_1$.\qquad
+\textbf{Memory of the choice:} $B[k]=1$ if we took coin $k$, else $0$.
+\end{formulabox}
+
+\begin{code}
+\cl{0}{\kw{COIN\_ROW}$(C,n)$}{$C_1\ldots C_n$ = the values}
+\cl{1}{$F[0]=0$;\enspace $F[1]=C_1$;\enspace $B[1]=1$}{base case}
+\cl{1}{\kw{for} $k=2$ \kw{to} $n$:}{from small to big}
+\cl{2}{\kw{if} $F[k-2]+C_k>F[k-1]$:\enspace $F[k]=F[k-2]+C_k$;\enspace $B[k]=1$}{take}
+\cl{2}{\kw{else}:\enspace $F[k]=F[k-1]$;\enspace $B[k]=0$}{leave}
+\cl{1}{\kw{return} $F[n]$}{the best sum}
+\end{code}
+\begin{keybox}
+\textbf{Time} $\Theta(n)$: one step for each coin.\quad \textbf{Memory} $\Theta(n)$: two rows.\quad (Trying all subsets would need $2^n$ steps.)
+\end{keybox}
+
+\problem{Ten coins, every step}{board, 9 November}
+Coins: 5, 10, 5, 50, 25, 100, 50, 25, 5, 5. The \rd{blue} boxes are the old answers we read. The green arrow is the winner.
+
+\fig{07_b1_steps}
+
+\textbf{All steps in one table.} In each column the green box wins.
+\textbf{Read the solution from right to left:} $B=1$: take the coin, jump \textbf{2} to the left. $B=0$: leave it, go \textbf{1} to the left.
+\result{\fig{07_b1_table}}{best sum $F[10]=\mathbf{190}$ with coins 2, 4, 6, 8, 10:\enspace $10+50+100+25+5$}
+
+\problem{Eleven coins}{board, 8 December}
+Coins: 5, 20, 50, 20, 10, 5, 5, 20, 50, 20, 20.
+\result{\fig{07_b2_table}}{$F[11]=\mathbf{140}$ with coins 1, 3, 5, 7, 9, 11:\enspace $5+50+10+5+50+20$}
+
+\problem{Six coins}{Lecture 5 Part II, slides 7--11}
+Coins: 5, 1, 6, 10, 5, 2.
+\result{\fig{07_s1_table}}{$F[6]=\mathbf{17}$ with coins 1, 4, 6:\enspace $5+10+2$}
+The slides write $P(n)$ or ``Choice'' for our $B[k]$.
+
+\problem{Six coins in another order}{Lecture 5 Part II, slide 7}
+Coins: 5, 1, 2, 10, 6, 2.
+\result{\fig{07_s2_table}}{$F[6]=\mathbf{17}$ with coins 1, 4, 6:\enspace $5+10+2$}
+
+\problem{Seven coins, to practise}{study book, problem C.13}
+Coins: 7, 9, 10, 9, 3, 5, 2. Cover the table and try it first.
+\result{\fig{07_bk_table}}{$F[7]=\mathbf{23}$ with coins 2, 4, 6:\enspace $9+9+5$}
+
+\begin{trapbox}[Typical mistakes in the exam]
+\begin{itemize}
+\item Taking a coin adds $F[k-\mathbf{2}]$, not $F[k-1]$.
+\item Taking every second coin is \textbf{not} always best: in Problem 7.3 there is a gap of two coins.
+\item Read the solution from \textbf{right to left}. After a taken coin jump two boxes, not one.
+\item $B=1$ does not mean ``this coin is in the answer''. It counts only if your way back \textbf{stops} at this box.
+\end{itemize}
+\end{trapbox}
+
+\begin{sumbox}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\textbf{Formula} & $F[k]=\max\{F[k-1],\;F[k-2]+C_k\}$,\quad $F[0]=0$,\quad $F[1]=C_1$\\
+\textbf{Table} & rows $F$ and $B$, filled from left to right\\
+\textbf{Answer} & last box $F[n]$\\
+\textbf{Which coins?} & from the right: $B=1$ take and jump 2,\quad $B=0$ leave and go 1\\
+\textbf{Check} & add the coins you took: the sum must be $F[n]$\\
+\textbf{Time, memory} & $\Theta(n)$,\quad $\Theta(n)$\\
+\end{tabularx}
+\end{sumbox}
+\end{document}

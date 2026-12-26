@@ -1,0 +1,46 @@
+% All topics in one PDF, with a contents list and the list of trial-exam questions.
+\documentclass[11pt]{article}
+\usepackage{cmpe371}
+\usepackage{docmute}            % \input skips the preamble of the topic files
+\hypersetup{pdftitle={CMPE371 - all final exam topics}}
+\makeatletter
+\renewcommand{\theHsection}{\topicnumber.\arabic{section}}
+\renewcommand{\topichook}{\setcounter{section}{0}\phantomsection\addcontentsline{toc}{part}{\topicnumber\texorpdfstring{\enspace}{ }\topicname}}
+\newcommand{\tocline}[3]{\par{\noindent#1\parbox[t]{\dimexpr\linewidth-8mm}{\raggedright\hangindent=1.5em #2\strut}\hfill #3\par}}
+\renewcommand*\l@part[2]{\par\Needspace{3\baselineskip}\vspace{2.4mm}\tocline{\small\bfseries}{#1}{#2}\vspace{.4mm}}
+\renewcommand*\l@section[2]{}
+\renewcommand*\l@subsection[2]{\tocline{\footnotesize}{#1}{#2}}
+\makeatother
+\begin{document}
+\pagestyle{plain}\vspace*{-14mm}
+\begin{tcolorbox}[enhanced,colback=c-head,colframe=c-head,coltext=white,arc=2mm,boxrule=0pt,left=5mm,right=5mm,top=3.5mm,bottom=3.5mm,after skip=2mm]
+  {\footnotesize CMPE371 Analysis of Algorithms \,\textperiodcentered\, 2026--27 Fall}\par\vspace{1mm}
+  {\LARGE\bfseries Final exam topics, all in one}\par\vspace{1mm}{\normalsize Every method as a picture, step by step, with solved problems.}
+\end{tcolorbox}
+\setlength{\columnsep}{9mm}
+\begin{multicols}{2}
+\parskip=0pt
+\makeatletter\@starttoc{toc}\makeatother
+\end{multicols}
+
+\clearpage
+\phantomsection\pdfbookmark[0]{Trial exam questions: where are they solved?}{exams}
+{\Large\bfseries\color{c-head}Trial exam questions: where are they solved?\par}\vspace{3mm}
+{\small\fig{00_exams}\par}\vspace{2mm}
+\src{All other questions (Trial Exam 1 Q1--Q3, Trial Exam 2 Q1 B and Q4, Trial Exam 3) are midterm topics.}
+
+\vspace{8mm}
+{\Large\bfseries\color{c-head}The colours\par}\vspace{3mm}
+\begin{tabular}{@{}ll@{\hspace{14mm}}ll@{}}
+\tikz[baseline=.5mm]\draw[draw=c-now,fill=c-nowbg,line width=1pt](0,0)rectangle(.6,.32); & \now{orange}: we do this now &
+\tikz[baseline=(v.base)]\node[gW](v){A}; & white: not found yet\\[1.5mm]
+\tikz[baseline=.5mm]\draw[draw=c-read,fill=c-readbg,line width=1pt](0,0)rectangle(.6,.32); & \rd{blue}: an older value we read &
+\tikz[baseline=(v.base)]\node[gG](v){A}; & gray: found, still open\\[1.5mm]
+\tikz[baseline=.5mm]\draw[draw=c-good,fill=c-goodbg,line width=1pt](0,0)rectangle(.6,.32); & \good{green}: taken, tree edge, answer &
+\tikz[baseline=(v.base)]\node[gB](v){A}; & black: finished\\[1.5mm]
+\tikz[baseline=.5mm]\draw[draw=c-bad,fill=c-badbg,line width=1pt](0,0)rectangle(.6,.32); & \bad{red}: not possible, rejected & &\\
+\end{tabular}
+
+\clearpage\pagestyle{fancy}
+\fig{00_inputs}
+\end{document}

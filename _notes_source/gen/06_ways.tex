@@ -1,0 +1,56 @@
+\begin{steps}{4}
+\step{Divide and conquer}{\begin{tikzpicture}[]
+\path (0,0) rectangle (3.85,1.75);
+\draw[draw=c-mute,fill=c-soft,line width=0.7pt,rounded corners=.6mm] (0.95,1.10) rectangle (2.85,1.60);
+\draw[draw=c-read,fill=c-readbg,line width=0.7pt,rounded corners=.6mm] (0.40,0.25) rectangle (1.25,0.70);
+\draw[gfade] (1.9,1.1)--(0.82,.7);
+\draw[draw=c-read,fill=c-readbg,line width=0.7pt,rounded corners=.6mm] (1.47,0.25) rectangle (2.32,0.70);
+\draw[gfade] (1.9,1.1)--(1.89,.7);
+\draw[draw=c-read,fill=c-readbg,line width=0.7pt,rounded corners=.6mm] (2.54,0.25) rectangle (3.39,0.70);
+\draw[gfade] (1.9,1.1)--(2.96,.7);
+\end{tikzpicture}\capt{\textbf{Independent} parts.\\Solve each one.\\Topics 4, 5}}
+\step{Brute force}{\begin{tikzpicture}[]
+\path (0,0) rectangle (3.85,1.75);
+\node[circle,draw=c-bad!70,fill=c-badbg,line width=.8pt,inner sep=0pt,minimum size=4.2mm,font=\scriptsize,text=c-bad] at (0.45,1.45){$\times$};
+\node[circle,draw=c-bad!70,fill=c-badbg,line width=.8pt,inner sep=0pt,minimum size=4.2mm,font=\scriptsize,text=c-bad] at (0.45,0.87){$\times$};
+\node[circle,draw=c-bad!70,fill=c-badbg,line width=.8pt,inner sep=0pt,minimum size=4.2mm,font=\scriptsize,text=c-bad] at (0.45,0.29){$\times$};
+\node[circle,draw=c-bad!70,fill=c-badbg,line width=.8pt,inner sep=0pt,minimum size=4.2mm,font=\scriptsize,text=c-bad] at (1.17,1.45){$\times$};
+\node[circle,draw=c-bad!70,fill=c-badbg,line width=.8pt,inner sep=0pt,minimum size=4.2mm,font=\scriptsize,text=c-bad] at (1.17,0.87){$\times$};
+\node[circle,draw=c-bad!70,fill=c-badbg,line width=.8pt,inner sep=0pt,minimum size=4.2mm,font=\scriptsize,text=c-bad] at (1.17,0.29){$\times$};
+\node[circle,draw=c-bad!70,fill=c-badbg,line width=.8pt,inner sep=0pt,minimum size=4.2mm,font=\scriptsize,text=c-bad] at (1.89,1.45){$\times$};
+\node[circle,draw=c-good,fill=c-goodbg,line width=.8pt,inner sep=0pt,minimum size=4.2mm,font=\scriptsize,text=c-good] at (1.89,0.87){$\checkmark$};
+\node[circle,draw=c-bad!70,fill=c-badbg,line width=.8pt,inner sep=0pt,minimum size=4.2mm,font=\scriptsize,text=c-bad] at (1.89,0.29){$\times$};
+\node[circle,draw=c-bad!70,fill=c-badbg,line width=.8pt,inner sep=0pt,minimum size=4.2mm,font=\scriptsize,text=c-bad] at (2.61,1.45){$\times$};
+\node[circle,draw=c-bad!70,fill=c-badbg,line width=.8pt,inner sep=0pt,minimum size=4.2mm,font=\scriptsize,text=c-bad] at (2.61,0.87){$\times$};
+\node[circle,draw=c-bad!70,fill=c-badbg,line width=.8pt,inner sep=0pt,minimum size=4.2mm,font=\scriptsize,text=c-bad] at (2.61,0.29){$\times$};
+\node[circle,draw=c-bad!70,fill=c-badbg,line width=.8pt,inner sep=0pt,minimum size=4.2mm,font=\scriptsize,text=c-bad] at (3.33,1.45){$\times$};
+\node[circle,draw=c-bad!70,fill=c-badbg,line width=.8pt,inner sep=0pt,minimum size=4.2mm,font=\scriptsize,text=c-bad] at (3.33,0.87){$\times$};
+\node[circle,draw=c-bad!70,fill=c-badbg,line width=.8pt,inner sep=0pt,minimum size=4.2mm,font=\scriptsize,text=c-bad] at (3.33,0.29){$\times$};
+\end{tikzpicture}\capt{Try \textbf{everything}, keep the best.\\\now{This topic}}}
+\step{Dynamic programming}{\begin{tikzpicture}[]
+\path (0,0) rectangle (3.85,1.75);
+\draw[draw=c-read,fill=c-readbg,line width=0.7pt,rounded corners=.6mm] (0.25,0.75) rectangle (0.81,1.25);
+\draw[draw=c-read,fill=c-readbg,line width=0.7pt,rounded corners=.6mm] (0.81,0.75) rectangle (1.37,1.25);
+\draw[draw=c-read,fill=c-readbg,line width=0.7pt,rounded corners=.6mm] (1.37,0.75) rectangle (1.93,1.25);
+\draw[draw=c-read,fill=c-readbg,line width=0.7pt,rounded corners=.6mm] (1.93,0.75) rectangle (2.49,1.25);
+\draw[draw=c-read,fill=c-readbg,line width=0.7pt,rounded corners=.6mm] (2.49,0.75) rectangle (3.05,1.25);
+\draw[draw=c-now,fill=c-nowbg,line width=0.7pt,rounded corners=.6mm] (3.05,0.75) rectangle (3.61,1.25);
+\draw[-{Stealth[length=1.5mm]},c-read,line width=.9pt] (2.21,1.28) to[bend left=45] (3.28,1.3);\draw[-{Stealth[length=1.5mm]},c-read,line width=.9pt] (2.77,.72) to[bend right=45] (3.34,.72);
+\end{tikzpicture}\capt{Parts \textbf{depend} on each\\other: save the results.\\Topics 7--11}}
+\step{Greedy}{\begin{tikzpicture}[]
+\path (0,0) rectangle (3.85,1.75);
+\coordinate (q0) at (0.3,0.9);
+\coordinate (q1) at (1.4,1.45);
+\coordinate (q2) at (1.4,0.35);
+\coordinate (q3) at (2.5,1.45);
+\coordinate (q4) at (2.5,0.75);
+\coordinate (q5) at (3.55,1.1);
+\draw[gfade] (q0)--(q2) (q1)--(q4) (q2)--(q4);\draw[gtree] (q0)--(q1)--(q3)--(q5);
+\fill[c-good] (q0) circle (.1);
+\fill[c-good] (q1) circle (.1);
+\fill[c-gray] (q2) circle (.1);
+\fill[c-good] (q3) circle (.1);
+\fill[c-gray] (q4) circle (.1);
+\fill[c-good] (q5) circle (.1);
+\end{tikzpicture}\capt{Take the best \textbf{now},\\never look back.\\Topics 12, 15}}
+\end{steps}%

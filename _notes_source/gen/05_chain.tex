@@ -1,0 +1,13 @@
+\begin{tikzpicture}[]
+\tikzset{w/.style={font=\footnotesize,align=center,inner sep=1pt}}
+\node[draw=c-read,fill=c-readbg,rounded corners=1mm,inner sep=3pt,font=\small] at (0.00,0){65\,536};\node[draw=c-now,fill=c-nowbg,rounded corners=1mm,inner sep=3pt,font=\small] at (0.00,-.8){$2^{16}$};
+\draw[-{Stealth[length=1.8mm]},c-mute,line width=.9pt] (0.75,0)--(1.55,0) node[midway,above,w]{$\sqrt{\ }$};\draw[-{Stealth[length=1.8mm]},c-now,line width=.9pt] (0.55,-.8)--(1.85,-.8) node[midway,above,w,text=c-now]{half};
+\node[draw=c-read,fill=c-readbg,rounded corners=1mm,inner sep=3pt,font=\small] at (2.30,0){256};\node[draw=c-now,fill=c-nowbg,rounded corners=1mm,inner sep=3pt,font=\small] at (2.30,-.8){$2^{8}$};
+\draw[-{Stealth[length=1.8mm]},c-mute,line width=.9pt] (3.05,0)--(3.85,0) node[midway,above,w]{$\sqrt{\ }$};\draw[-{Stealth[length=1.8mm]},c-now,line width=.9pt] (2.85,-.8)--(4.15,-.8) node[midway,above,w,text=c-now]{half};
+\node[draw=c-read,fill=c-readbg,rounded corners=1mm,inner sep=3pt,font=\small] at (4.60,0){16};\node[draw=c-now,fill=c-nowbg,rounded corners=1mm,inner sep=3pt,font=\small] at (4.60,-.8){$2^{4}$};
+\draw[-{Stealth[length=1.8mm]},c-mute,line width=.9pt] (5.35,0)--(6.15,0) node[midway,above,w]{$\sqrt{\ }$};\draw[-{Stealth[length=1.8mm]},c-now,line width=.9pt] (5.15,-.8)--(6.45,-.8) node[midway,above,w,text=c-now]{half};
+\node[draw=c-read,fill=c-readbg,rounded corners=1mm,inner sep=3pt,font=\small] at (6.90,0){4};\node[draw=c-now,fill=c-nowbg,rounded corners=1mm,inner sep=3pt,font=\small] at (6.90,-.8){$2^{2}$};
+\draw[-{Stealth[length=1.8mm]},c-mute,line width=.9pt] (7.65,0)--(8.45,0) node[midway,above,w]{$\sqrt{\ }$};\draw[-{Stealth[length=1.8mm]},c-now,line width=.9pt] (7.45,-.8)--(8.75,-.8) node[midway,above,w,text=c-now]{half};
+\node[draw=c-read,fill=c-readbg,rounded corners=1mm,inner sep=3pt,font=\small] at (9.20,0){2};\node[draw=c-now,fill=c-nowbg,rounded corners=1mm,inner sep=3pt,font=\small] at (9.20,-.8){$2^{1}$};
+\node[w,anchor=east,text=c-mute] at (-.85,0){$n$};\node[w,anchor=east,text=c-mute] at (-.55,-.8){$n=2^m$};
+\end{tikzpicture}%

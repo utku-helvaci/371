@@ -1,0 +1,25 @@
+\begin{tikzpicture}[]
+\tikzset{w/.style={font=\footnotesize,align=center,inner sep=1pt}}
+\node[draw=c-good,fill=c-goodbg,rounded corners=1mm,font=\small\bfseries,minimum size=6mm,inner sep=2pt](t3) at (0.00,-3.15){$A_{1}$};
+\node[draw=c-good,fill=c-goodbg,rounded corners=1mm,font=\small\bfseries,minimum size=6mm,inner sep=2pt](t4) at (1.50,-3.15){$A_{2}$};
+\node[draw=c-now,fill=c-nowbg,rounded corners=1mm,font=\footnotesize,inner sep=2.6pt](t2) at (0.75,-2.10){$S[1,2]=\mathbf{1}$};
+\draw[line width=1.1pt,c-mute](t2)--(t3);\draw[line width=1.1pt,c-mute](t2)--(t4);
+\node[draw=c-good,fill=c-goodbg,rounded corners=1mm,font=\small\bfseries,minimum size=6mm,inner sep=2pt](t6) at (3.00,-3.15){$A_{3}$};
+\node[draw=c-good,fill=c-goodbg,rounded corners=1mm,font=\small\bfseries,minimum size=6mm,inner sep=2pt](t8) at (4.50,-4.20){$A_{4}$};
+\node[draw=c-good,fill=c-goodbg,rounded corners=1mm,font=\small\bfseries,minimum size=6mm,inner sep=2pt](t9) at (6.00,-4.20){$A_{5}$};
+\node[draw=c-now,fill=c-nowbg,rounded corners=1mm,font=\footnotesize,inner sep=2.6pt](t7) at (5.25,-3.15){$S[4,5]=\mathbf{4}$};
+\draw[line width=1.1pt,c-mute](t7)--(t8);\draw[line width=1.1pt,c-mute](t7)--(t9);
+\node[draw=c-now,fill=c-nowbg,rounded corners=1mm,font=\footnotesize,inner sep=2.6pt](t5) at (4.12,-2.10){$S[3,5]=\mathbf{3}$};
+\draw[line width=1.1pt,c-mute](t5)--(t6);\draw[line width=1.1pt,c-mute](t5)--(t7);
+\node[draw=c-now,fill=c-nowbg,rounded corners=1mm,font=\footnotesize,inner sep=2.6pt](t1) at (2.44,-1.05){$S[1,5]=\mathbf{2}$};
+\draw[line width=1.1pt,c-mute](t1)--(t2);\draw[line width=1.1pt,c-mute](t1)--(t5);
+\node[draw=c-good,fill=c-goodbg,rounded corners=1mm,font=\small\bfseries,minimum size=6mm,inner sep=2pt](t12) at (7.50,-3.15){$A_{6}$};
+\node[draw=c-good,fill=c-goodbg,rounded corners=1mm,font=\small\bfseries,minimum size=6mm,inner sep=2pt](t13) at (9.00,-3.15){$A_{7}$};
+\node[draw=c-now,fill=c-nowbg,rounded corners=1mm,font=\footnotesize,inner sep=2.6pt](t11) at (8.25,-2.10){$S[6,7]=\mathbf{6}$};
+\draw[line width=1.1pt,c-mute](t11)--(t12);\draw[line width=1.1pt,c-mute](t11)--(t13);
+\node[draw=c-good,fill=c-goodbg,rounded corners=1mm,font=\small\bfseries,minimum size=6mm,inner sep=2pt](t14) at (10.50,-2.10){$A_{8}$};
+\node[draw=c-now,fill=c-nowbg,rounded corners=1mm,font=\footnotesize,inner sep=2.6pt](t10) at (9.38,-1.05){$S[6,8]=\mathbf{7}$};
+\draw[line width=1.1pt,c-mute](t10)--(t11);\draw[line width=1.1pt,c-mute](t10)--(t14);
+\node[draw=c-now,fill=c-nowbg,rounded corners=1mm,font=\footnotesize,inner sep=2.6pt](t0) at (5.91,0.00){$S[1,8]=\mathbf{5}$};
+\draw[line width=1.1pt,c-mute](t0)--(t1);\draw[line width=1.1pt,c-mute](t0)--(t10);
+\end{tikzpicture}%

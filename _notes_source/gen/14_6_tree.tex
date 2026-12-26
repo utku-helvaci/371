@@ -1,0 +1,16 @@
+\begin{tikzpicture}[]
+\node[gT](nx) at (0.000,-1.062){x};
+\node[gT](ns) at (1.150,-0.425){s};
+\node[gT](nw) at (2.300,-0.000){w};
+\node[gT](nv) at (2.300,-0.850){v};
+\node[gT](ny) at (1.150,-1.700){y};
+\node[gT](nt) at (2.300,-1.700){t};
+\node[gT](nz) at (0.000,-2.848){z};
+\node[gT](nu) at (1.150,-2.848){u};
+\draw[gdtree] (nx)--(ns);
+\draw[gdtree] (ns)--(nw);
+\draw[gdtree] (ns)--(nv);
+\draw[gdtree] (nx)--(ny);
+\draw[gdtree] (ny)--(nt);
+\draw[gdtree] (nz)--(nu);
+\end{tikzpicture}%

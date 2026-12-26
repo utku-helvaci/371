@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8 · Matrix-chain multiplication – CMPE371 notes</title>
+<meta name="description" content="CMPE371 Analysis of Algorithms study notes. Matrix-chain multiplication: The tables M and S box by box with every split, and how to read the brackets.">
+<meta property="og:title" content="8 · Matrix-chain multiplication – CMPE371 notes">
+<meta property="og:description" content="CMPE371 Analysis of Algorithms study notes. Matrix-chain multiplication: The tables M and S box by box with every split, and how to read the brackets.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314365d'/%3E%3Cg stroke='%23ffffff' stroke-width='4'%3E%3Cpath d='M32 17 17 45M32 17 47 45' stroke='%237ddc9a'/%3E%3C/g%3E%3Ccircle cx='32' cy='17' r='8' fill='%23f59a2f'/%3E%3Ccircle cx='17' cy='46' r='8' fill='white'/%3E%3Ccircle cx='47' cy='46' r='8' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="back" href="../index.html">‹ All topics</a>
+  <span class="title">8 · Matrix-chain multiplication</span>
+  <a class="btn" href="#contents">Contents</a>
+  <a class="btn" href="../08_Matrix_Chain/08_Matrix_Chain_Lecture_Notes.pdf" download>PDF</a>
+</div></header>
+<div class="intro">
+  <h1>8 · Matrix-chain multiplication</h1>
+  <p>13 pages. On a phone, turn it sideways or pinch to zoom.</p>
+</div>
+<nav class="toc" id="contents" aria-label="Contents">
+  <h2>Contents</h2>
+  <ul>
+    <li class="sec"><a href="#part-1"><span class="n">The cost of one multiplication</span><span class="p">1</span></a></li>
+    <li class="sec"><a href="#part-2"><span class="n">The idea: brackets change the cost</span><span class="p">1</span></a></li>
+    <li class="sec"><a href="#part-3"><span class="n">Words and symbols</span><span class="p">1</span></a></li>
+    <li class="sec"><a href="#part-4"><span class="n">The formula</span><span class="p">2</span></a></li>
+    <li class="prob"><a href="#problem-8-1"><span class="n">8.1 Five matrices, every step</span><span class="p">3</span></a></li>
+    <li class="prob"><a href="#problem-8-2"><span class="n">8.2 Six matrices</span><span class="p">4</span></a></li>
+    <li class="prob"><a href="#problem-8-3"><span class="n">8.3 Assignment 2</span><span class="p">6</span></a></li>
+    <li class="prob"><a href="#problem-8-4"><span class="n">8.4 Slide example</span><span class="p">8</span></a></li>
+    <li class="prob"><a href="#problem-8-5"><span class="n">8.5 Exercise with big numbers</span><span class="p">10</span></a></li>
+    <li class="prob"><a href="#problem-8-6"><span class="n">8.6 Trial Exam 4, Question 1</span><span class="p">11</span></a></li>
+    <li class="prob"><a href="#problem-8-7"><span class="n">8.7 Exam question: a table with holes</span><span class="p">12</span></a></li>
+  </ul>
+  <ul class="legend">
+    <li><span class="sw now"></span>now</li>
+    <li><span class="sw old"></span>older value we read</li>
+    <li><span class="sw good"></span>taken, answer</li>
+    <li><span class="sw bad"></span>rejected</li>
+  </ul>
+</nav>
+<main class="pages">
+  <div class="pg" id="p1"><div class="im"><img src="img/08-matrix-chain/p01.webp" width="1401" height="1724" alt="Page 1 of 13: The cost of one multiplication; The idea: brackets change the cost; Words and symbols" decoding="async"><span class="t" id="part-1" style="top:17.74%"></span><span class="t" id="part-2" style="top:37.99%"></span><span class="t" id="part-3" style="top:70.14%"></span></div><span class="no" aria-hidden="true">1</span></div>
+  <div class="pg" id="p2"><div class="im"><img src="img/08-matrix-chain/p02.webp" width="1401" height="1648" alt="Page 2 of 13: The formula" loading="lazy" decoding="async"><span class="t" id="part-4" style="top:0.67%"></span></div><span class="no" aria-hidden="true">2</span></div>
+  <div class="pg" id="p3"><div class="im"><img src="img/08-matrix-chain/p03.webp" width="1401" height="1699" alt="Page 3 of 13: 8.1 Five matrices, every step" loading="lazy" decoding="async"><span class="t" id="problem-8-1" style="top:0.65%"></span></div><span class="no" aria-hidden="true">3</span></div>
+  <div class="pg" id="p4"><div class="im"><img src="img/08-matrix-chain/p04.webp" width="1401" height="1597" alt="Page 4 of 13: 8.2 Six matrices" loading="lazy" decoding="async"><span class="t" id="problem-8-2" style="top:47.20%"></span></div><span class="no" aria-hidden="true">4</span></div>
+  <div class="pg" id="p5"><div class="im"><img src="img/08-matrix-chain/p05.webp" width="1401" height="1732" alt="Page 5 of 13" loading="lazy" decoding="async"></div><span class="no" aria-hidden="true">5</span></div>
+  <div class="pg" id="p6"><div class="im"><img src="img/08-matrix-chain/p06.webp" width="1401" height="1811" alt="Page 6 of 13: 8.3 Assignment 2" loading="lazy" decoding="async"><span class="t" id="problem-8-3" style="top:20.98%"></span></div><span class="no" aria-hidden="true">6</span></div>
+  <div class="pg" id="p7"><div class="im"><img src="img/08-matrix-chain/p07.webp" width="1401" height="1743" alt="Page 7 of 13" loading="lazy" decoding="async"></div><span class="no" aria-hidden="true">7</span></div>
+  <div class="pg" id="p8"><div class="im"><img src="img/08-matrix-chain/p08.webp" width="1401" height="1537" alt="Page 8 of 13: 8.4 Slide example" loading="lazy" decoding="async"><span class="t" id="problem-8-4" style="top:0.71%"></span></div><span class="no" aria-hidden="true">8</span></div>
+  <div class="pg" id="p9"><div class="im"><img src="img/08-matrix-chain/p09.webp" width="1401" height="1287" alt="Page 9 of 13" loading="lazy" decoding="async"></div><span class="no" aria-hidden="true">9</span></div>
+  <div class="pg" id="p10"><div class="im"><img src="img/08-matrix-chain/p10.webp" width="1401" height="1488" alt="Page 10 of 13: 8.5 Exercise with big numbers" loading="lazy" decoding="async"><span class="t" id="problem-8-5" style="top:0.74%"></span></div><span class="no" aria-hidden="true">10</span></div>
+  <div class="pg" id="p11"><div class="im"><img src="img/08-matrix-chain/p11.webp" width="1401" height="1705" alt="Page 11 of 13: 8.6 Trial Exam 4, Question 1" loading="lazy" decoding="async"><span class="t" id="problem-8-6" style="top:69.50%"></span></div><span class="no" aria-hidden="true">11</span></div>
+  <div class="pg" id="p12"><div class="im"><img src="img/08-matrix-chain/p12.webp" width="1401" height="1889" alt="Page 12 of 13: 8.7 Exam question: a table with holes" loading="lazy" decoding="async"><span class="t" id="problem-8-7" style="top:20.48%"></span></div><span class="no" aria-hidden="true">12</span></div>
+  <div class="pg" id="p13"><div class="im"><img src="img/08-matrix-chain/p13.webp" width="1401" height="703" alt="Page 13 of 13" loading="lazy" decoding="async"></div><span class="no" aria-hidden="true">13</span></div>
+</main>
+<nav class="pn" aria-label="Other topics">
+  <a href="07-coin-row.html"><small>‹ Previous</small>7 · Dynamic programming and the coin row</a>
+  <a href="../index.html"><small>Back to</small>All topics</a>
+  <a class="next" href="09-lcs.html"><small>Next ›</small>9 · Longest common subsequence</a>
+</nav>
+</body>
+</html>

@@ -1,0 +1,135 @@
+\documentclass[11pt]{article}
+\usepackage{cmpe371}
+\begin{document}
+\maketopic{15}{Minimum Spanning Trees (MST)}{Connect all vertices with the smallest total weight.}
+  {board photos of 21 December, notebook of 26 December, Lecture 7 Part II}
+
+\section{The idea}
+Five houses need electricity. The number on a line = the price of that cable. Connect all houses, pay as little as possible.
+
+\noindent\side{.49}{All possible cables}{\fig{15_small_g}}\hfill
+\side{.49}{The cheapest way: $1+2+4+5=\mathbf{12}$}{\fig{15_small_t}}
+
+\vspace{2mm}
+The green edges are the \textbf{minimum spanning tree}. No cable is wasted: there is no cycle.
+
+\section{Words}
+\noindent\side{.32}{The graph (6 vertices)}{\fig{15_span_g}}\hfill
+\side{.32}{\good{A spanning tree}}{\fig{15_span_1}}\hfill
+\side{.32}{\good{Another spanning tree}}{\fig{15_span_2}}
+
+\vspace{2.5mm}
+\noindent\side{.32}{\bad{Not a tree:} it has a cycle}{\fig{15_span_bad1}}\hfill
+\side{.32}{\bad{Not spanning:} E is missing}{\fig{15_span_bad2}}\hfill
+\side{.32}{\bad{No spanning tree exists:} two parts}{\fig{15_span_none}}
+
+\vspace{2mm}
+\begin{itemize}
+\item \textbf{Tree} = connected and no cycle.\quad \textbf{Spanning} = it touches \textbf{all} vertices.
+\item \textbf{Minimum} = the sum of the weights is as small as possible.
+\item $|V|$ vertices need exactly $|V|-1$ edges. Here: 6 vertices, 5 edges.
+\end{itemize}
+
+\section{Kruskal: take the cheapest edge of the whole graph}
+\begin{methodbox}[Kruskal in four lines]
+\begin{enumerate}[label=\textcolor{c-good}{\textbf{\arabic*.}}]
+\item \textbf{Sort} all edges: smallest weight first.
+\item Start with single vertices, no edge.
+\item Look at the next edge. \good{No cycle? Take it.} \bad{A cycle? Leave it.}
+\item Repeat 3. You may stop when you have $|V|-1$ edges.
+\end{enumerate}
+\end{methodbox}
+
+\problem{Kruskal with ten vertices}{notebook, 26 December}
+\cfig{15_k1_graph}
+
+\textbf{Step 1: sort the edges.} (\good{green} = will be taken, \bad{red} = makes a cycle, gray = not needed any more)
+\cfig{15_k1_strip}
+
+\textbf{Step 2: go through the list.} Orange = the edge we look at now.
+
+\fig{15_k1_steps}
+
+9 edges for 10 vertices: finished. We do not need to look at the other edges.
+
+\result{\fig{15_k1_result}}{total weight $2+3+3+5+5+7+8+8+9=\mathbf{50}$}
+
+\problem{Kruskal with nine vertices}{Lecture 7 Part II, slides 5--6}
+\cfig{15_k2_graph}
+\cfig{15_k2_strip}
+\fig{15_k2_steps}
+
+\result{\fig{15_k2_result}}{total weight $1+2+2+4+4+7+8+9=\mathbf{37}$}
+
+\problem{Kruskal with seven vertices}{Lecture 7 Part II, slides 8--9}
+\cfig{15_k3_graph}
+\cfig{15_k3_strip}
+\fig{15_k3_steps}
+
+\result{\fig{15_k3_result}}{total weight $1+3+3+4+17+23=\mathbf{51}$}
+
+\section{Prim: let one tree grow}
+\cfig{15_cut}
+All vertices are in one of two groups. The \textbf{cut} = the edges that go from one group to the other. Take the cheapest edge of the cut. Its end vertex moves into the tree.
+
+\begin{methodbox}[Prim in three lines]
+\begin{enumerate}[label=\textcolor{c-good}{\textbf{\arabic*.}}]
+\item Start with one vertex. It is the whole tree now.
+\item Look at the cut (\rd{blue} edges). Take the \now{cheapest} one and add its new vertex.
+\item Repeat 2 until every vertex is in the tree.
+\end{enumerate}
+A cycle is impossible: the new vertex was outside before.
+\end{methodbox}
+
+\problem{Prim from H}{board, 21 December}
+\cfig{15_p1_graph}
+Blue = the cut. Orange = the cheapest edge of the cut. Green = already in the tree.
+
+\fig{15_p1_steps}
+
+\result{\fig{15_p1_result}}{total weight $1+2+3+2+4+3+4+7+7+9=\mathbf{42}$}
+
+\problem{Prim from D}{board, 21 December}
+\cfig{15_p2_graph}
+\fig{15_p2_steps}
+
+\result{\fig{15_p2_result}}{total weight $4+4+1+2+5+11=\mathbf{27}$}
+
+\problem{Prim on the graph of Problem 15.2}{Lecture 7 Part II, slide 13, start at a}
+\fig{15_p3_steps}
+
+\result{\fig{15_p3_result}}{total weight $4+8+2+4+2+1+7+9=\mathbf{37}$, the same as Kruskal}
+
+\section{Kruskal or Prim?}
+\begin{keybox}\centering
+\begin{tabular}{@{}lll@{}}
+\toprule
+& \textbf{Kruskal} & \textbf{Prim}\\\midrule
+What grows? & many small trees, they join later & one tree\\
+Which edge next? & the cheapest edge of the \textbf{whole graph} & the cheapest edge of the \textbf{cut}\\
+Cycle check? & \textbf{yes}, every time & not needed\\
+Time & $\Theta(|V|+|E|\lg|E|)$: mostly the sorting & $O(|V|^2)$, or $O(|E|\lg|V|)$ with a heap (study book)\\\bottomrule
+\end{tabular}
+\end{keybox}
+
+Both are \textbf{greedy}: they always take the best edge now. For the MST this is proven to be optimal.
+
+\begin{trapbox}[Typical mistakes in the exam]
+\begin{itemize}
+\item Kruskal: the next edge does \textbf{not} have to touch the edges you already have.
+\item Prim: the next edge \textbf{must} start in the tree. Look at the \textbf{whole} cut, not only at the newest vertex.
+\item Two edges have the same weight? Take any of them. The tree can look different, the total is the same.
+\item Count at the end: $|V|-1$ edges. Then add the weights.
+\end{itemize}
+\end{trapbox}
+
+\begin{sumbox}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\textbf{MST} & touches all vertices, no cycle, smallest total weight, $|V|-1$ edges\\
+\textbf{Kruskal} & sort edges; take the next one if it makes no cycle\\
+\textbf{Prim} & start with one vertex; take the cheapest edge of the cut\\
+\textbf{Not connected} & no spanning tree\\
+\textbf{Check} & do both: the totals must be equal\\
+\end{tabularx}
+\end{sumbox}
+\end{document}

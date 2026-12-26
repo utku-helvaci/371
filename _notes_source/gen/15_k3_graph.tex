@@ -1,0 +1,21 @@
+\begin{tikzpicture}[]
+\node[gW](nv1) at (1.435,2.870){$v_{1}$};
+\node[gW](nv2) at (4.306,2.870){$v_{2}$};
+\node[gW](nv3) at (5.741,1.435){$v_{3}$};
+\node[gW](nv4) at (4.306,0.000){$v_{4}$};
+\node[gW](nv5) at (1.435,0.000){$v_{5}$};
+\node[gW](nv6) at (0.000,1.435){$v_{6}$};
+\node[gW](nv7) at (2.870,1.435){$v_{7}$};
+\draw[ge] (nv1) -- node[gw,pos=0.5]{1} (nv7);
+\draw[ge] (nv3) -- node[gw,pos=0.5]{3} (nv7);
+\draw[ge] (nv3) -- node[gw,pos=0.5]{3} (nv4);
+\draw[ge] (nv2) -- node[gw,pos=0.5]{4} (nv7);
+\draw[ge] (nv2) -- node[gw,pos=0.5]{15} (nv3);
+\draw[ge] (nv4) -- node[gw,pos=0.5]{16} (nv7);
+\draw[ge] (nv4) -- node[gw,pos=0.5]{17} (nv5);
+\draw[ge] (nv1) -- node[gw,pos=0.5]{20} (nv2);
+\draw[ge] (nv1) -- node[gw,pos=0.5]{23} (nv6);
+\draw[ge] (nv5) -- node[gw,pos=0.5]{25} (nv6);
+\draw[ge] (nv5) -- node[gw,pos=0.5]{25} (nv7);
+\draw[ge] (nv6) -- node[gw,pos=0.5]{36} (nv7);
+\end{tikzpicture}%

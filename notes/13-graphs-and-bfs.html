@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>13 · Graphs and breadth-first search (BFS) – CMPE371 notes</title>
+<meta name="description" content="CMPE371 Analysis of Algorithms study notes. Graphs and breadth-first search (BFS): How a graph is stored. Then BFS with the graph and the queue drawn at every step.">
+<meta property="og:title" content="13 · Graphs and breadth-first search (BFS) – CMPE371 notes">
+<meta property="og:description" content="CMPE371 Analysis of Algorithms study notes. Graphs and breadth-first search (BFS): How a graph is stored. Then BFS with the graph and the queue drawn at every step.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314365d'/%3E%3Cg stroke='%23ffffff' stroke-width='4'%3E%3Cpath d='M32 17 17 45M32 17 47 45' stroke='%237ddc9a'/%3E%3C/g%3E%3Ccircle cx='32' cy='17' r='8' fill='%23f59a2f'/%3E%3Ccircle cx='17' cy='46' r='8' fill='white'/%3E%3Ccircle cx='47' cy='46' r='8' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="back" href="../index.html">‹ All topics</a>
+  <span class="title">13 · Graphs and breadth-first search (BFS)</span>
+  <a class="btn" href="#contents">Contents</a>
+  <a class="btn" href="../13_Graphs_and_BFS/13_Graphs_and_BFS_Lecture_Notes.pdf" download>PDF</a>
+</div></header>
+<div class="intro">
+  <h1>13 · Graphs and breadth-first search (BFS)</h1>
+  <p>11 pages. On a phone, turn it sideways or pinch to zoom.</p>
+</div>
+<nav class="toc" id="contents" aria-label="Contents">
+  <h2>Contents</h2>
+  <ul>
+    <li class="sec"><a href="#part-1"><span class="n">What is a graph?</span><span class="p">1</span></a></li>
+    <li class="sec"><a href="#part-2"><span class="n">How does a computer store a graph?</span><span class="p">1</span></a></li>
+    <li class="sec"><a href="#part-3"><span class="n">BFS: the idea</span><span class="p">2</span></a></li>
+    <li class="sec"><a href="#part-4"><span class="n">Words and symbols</span><span class="p">2</span></a></li>
+    <li class="sec"><a href="#part-5"><span class="n">The method</span><span class="p">2</span></a></li>
+    <li class="prob"><a href="#problem-13-1"><span class="n">13.1 Eight vertices with arrows</span><span class="p">3</span></a></li>
+    <li class="prob"><a href="#problem-13-2"><span class="n">13.2 Eight vertices, no arrows</span><span class="p">4</span></a></li>
+    <li class="prob"><a href="#problem-13-3"><span class="n">13.3 The graph of Lecture 7 Part III</span><span class="p">6</span></a></li>
+    <li class="prob"><a href="#problem-13-4"><span class="n">13.4 Trial Exam 5, Question 3</span><span class="p">7</span></a></li>
+    <li class="prob"><a href="#problem-13-5"><span class="n">13.5 Exercise of the slides</span><span class="p">8</span></a></li>
+    <li class="prob"><a href="#problem-13-6"><span class="n">13.6 A small one from the slides</span><span class="p">10</span></a></li>
+    <li class="sec"><a href="#part-6"><span class="n">What does BFS cost?</span><span class="p">11</span></a></li>
+  </ul>
+  <ul class="legend">
+    <li><span class="sw now"></span>now</li>
+    <li><span class="sw old"></span>older value we read</li>
+    <li><span class="sw good"></span>taken, answer</li>
+    <li><span class="sw bad"></span>rejected</li>
+    <li><span class="sw w"></span>not found yet</li>
+    <li><span class="sw g"></span>found, still open</li>
+    <li><span class="sw b"></span>finished</li>
+  </ul>
+</nav>
+<main class="pages">
+  <div class="pg" id="p1"><div class="im"><img src="img/13-graphs-and-bfs/p01.webp" width="1401" height="1686" alt="Page 1 of 11: What is a graph?; How does a computer store a graph?" decoding="async"><span class="t" id="part-1" style="top:17.93%"></span><span class="t" id="part-2" style="top:41.52%"></span></div><span class="no" aria-hidden="true">1</span></div>
+  <div class="pg" id="p2"><div class="im"><img src="img/13-graphs-and-bfs/p02.webp" width="1401" height="1827" alt="Page 2 of 11: BFS: the idea; Words and symbols; The method" loading="lazy" decoding="async"><span class="t" id="part-3" style="top:0.60%"></span><span class="t" id="part-4" style="top:27.55%"></span><span class="t" id="part-5" style="top:51.15%"></span></div><span class="no" aria-hidden="true">2</span></div>
+  <div class="pg" id="p3"><div class="im"><img src="img/13-graphs-and-bfs/p03.webp" width="1401" height="1656" alt="Page 3 of 11: 13.1 Eight vertices with arrows" loading="lazy" decoding="async"><span class="t" id="problem-13-1" style="top:0.66%"></span></div><span class="no" aria-hidden="true">3</span></div>
+  <div class="pg" id="p4"><div class="im"><img src="img/13-graphs-and-bfs/p04.webp" width="1401" height="1660" alt="Page 4 of 11: 13.2 Eight vertices, no arrows" loading="lazy" decoding="async"><span class="t" id="problem-13-2" style="top:45.15%"></span></div><span class="no" aria-hidden="true">4</span></div>
+  <div class="pg" id="p5"><div class="im"><img src="img/13-graphs-and-bfs/p05.webp" width="1401" height="1580" alt="Page 5 of 11" loading="lazy" decoding="async"></div><span class="no" aria-hidden="true">5</span></div>
+  <div class="pg" id="p6"><div class="im"><img src="img/13-graphs-and-bfs/p06.webp" width="1401" height="1602" alt="Page 6 of 11: 13.3 The graph of Lecture 7 Part III" loading="lazy" decoding="async"><span class="t" id="problem-13-3" style="top:0.69%"></span></div><span class="no" aria-hidden="true">6</span></div>
+  <div class="pg" id="p7"><div class="im"><img src="img/13-graphs-and-bfs/p07.webp" width="1401" height="1554" alt="Page 7 of 11: 13.4 Trial Exam 5, Question 3" loading="lazy" decoding="async"><span class="t" id="problem-13-4" style="top:23.12%"></span></div><span class="no" aria-hidden="true">7</span></div>
+  <div class="pg" id="p8"><div class="im"><img src="img/13-graphs-and-bfs/p08.webp" width="1401" height="1824" alt="Page 8 of 11: 13.5 Exercise of the slides" loading="lazy" decoding="async"><span class="t" id="problem-13-5" style="top:43.61%"></span></div><span class="no" aria-hidden="true">8</span></div>
+  <div class="pg" id="p9"><div class="im"><img src="img/13-graphs-and-bfs/p09.webp" width="1401" height="1748" alt="Page 9 of 11" loading="lazy" decoding="async"></div><span class="no" aria-hidden="true">9</span></div>
+  <div class="pg" id="p10"><div class="im"><img src="img/13-graphs-and-bfs/p10.webp" width="1401" height="1653" alt="Page 10 of 11: 13.6 A small one from the slides" loading="lazy" decoding="async"><span class="t" id="problem-13-6" style="top:0.66%"></span></div><span class="no" aria-hidden="true">10</span></div>
+  <div class="pg" id="p11"><div class="im"><img src="img/13-graphs-and-bfs/p11.webp" width="1401" height="1056" alt="Page 11 of 11: What does BFS cost?" loading="lazy" decoding="async"><span class="t" id="part-6" style="top:1.04%"></span></div><span class="no" aria-hidden="true">11</span></div>
+</main>
+<nav class="pn" aria-label="Other topics">
+  <a href="12-greedy.html"><small>‹ Previous</small>12 · Greedy algorithms</a>
+  <a href="../index.html"><small>Back to</small>All topics</a>
+  <a class="next" href="14-dfs.html"><small>Next ›</small>14 · Depth-first search (DFS)</a>
+</nav>
+</body>
+</html>

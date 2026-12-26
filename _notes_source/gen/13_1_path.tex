@@ -1,0 +1,30 @@
+\begin{tikzpicture}[]
+\node[gN](nA) at (0.000,1.700){A};
+\node[gW](nB) at (1.700,1.700){B};
+\node[gW](nC) at (3.400,1.700){C};
+\node[gN](nD) at (0.000,0.000){D};
+\node[gW](nE) at (1.700,0.000){E};
+\node[gW](nF) at (3.400,0.000){F};
+\node[gW](nG) at (5.100,0.850){G};
+\node[gN](nH) at (0.850,-1.275){H};
+\path (-0.33,-1.96) (5.43,2.38);
+\draw[gdfade] (nA) --  (nB);
+\draw[gdnow] (nA) --  (nD);
+\draw[gdfade] (nD) --  (nB);
+\draw[gdfade] (nB) --  (nE);
+\draw[gdfade] (nE) --  (nD);
+\draw[gdnow] (nD) --  (nH);
+\draw[gdfade] (nH) --  (nE);
+\draw[gdfade] (nC) --  (nE);
+\draw[gdfade] (nC) --  (nF);
+\draw[gdfade] (nC) --  (nG);
+\draw[gdfade] (nF) --  (nG);
+\node[gl,above=1.15mm of nA]{0};
+\node[gl,above=1.15mm of nB]{1};
+\node[gl,above=1.15mm of nC]{$\infty$};
+\node[gl,below=1.15mm of nD]{1};
+\node[gl,below=1.15mm of nE]{2};
+\node[gl,below=1.15mm of nF]{$\infty$};
+\node[gl,above=1.15mm of nG]{$\infty$};
+\node[gl,below=1.15mm of nH]{2};
+\end{tikzpicture}%

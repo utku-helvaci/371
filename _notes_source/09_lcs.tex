@@ -1,0 +1,125 @@
+\documentclass[11pt]{article}
+\usepackage{cmpe371}
+\begin{document}
+\maketopic{09}{Longest Common Subsequence (LCS)}{How much do two words have in common, if we may skip letters?}
+  {notebook of 26 December, Lecture 5 Part III (slides 1--32), Exercises L5, Trial Exam 4}
+
+\section{What is a subsequence?}
+Cross out some letters. The rest must \textbf{stay in the same order}.
+\cfig{09_sub}
+
+\textbf{LCS} = the longest word that is a subsequence of \textbf{both} words. As a picture: join equal letters with as many lines as possible. \textbf{Lines never cross.}
+\cfig{09_s_lines}
+{\centering LCS of ABCB and BDCAB is \good{BCB}, length 3.\par}
+
+\begin{keybox}
+Used to compare DNA, texts, files.\quad Trying everything: a word with $n$ letters has $2^n$ subsequences. Too many.
+\end{keybox}
+
+\section{The idea: look at the last two letters}
+$c[i,j]$ = length of the LCS of the \textbf{first $i$} letters of $X$ and the \textbf{first $j$} letters of $Y$. We compute box $[i,j]$ from its neighbours.
+
+\vspace{1.5mm}
+\noindent\side{.3}{\good{Equal letters}}{\fig{09_rule_d}\par\vspace{1mm}{\footnotesize go diagonal and add 1}}\hfill
+\side{.3}{Different: take the \textbf{bigger} one}{\fig{09_rule_l}\par\vspace{1mm}{\footnotesize left 4 is bigger than up 3}}\hfill
+\side{.36}{Different, both the same (a \textbf{tie})}{\fig{09_rule_t}\par\vspace{1mm}{\footnotesize class rule: take \textbf{up}}}
+
+\begin{formulabox}
+\vspace{1mm}
+{\centering\large $\squig[.95cm][17mm][6cm]{c[i,j]}{LCS length of $X_1\ldots X_i$ and $Y_1\ldots Y_j$}\;=\;\begin{cases}\;0 & \text{if } i=0 \text{ or } j=0\quad\text{\footnotesize\color{c-name}(an empty word has nothing in common)}\\[1mm]
+\;c[i-1,j-1]+1 & \text{if } X_i=Y_j\quad\text{\footnotesize\color{c-name}(equal: $\nwarrow$ and $+1$)}\\[1mm]
+\;\max\{c[i-1,j],\;c[i,j-1]\} & \text{if } X_i\neq Y_j\quad\text{\footnotesize\color{c-name}(different: bigger of $\uparrow$ and $\leftarrow$)}\end{cases}$\par}
+\vspace{5.5mm}
+The slides and the notebook sometimes write $\triangleq$ for ``$=$''. It means ``is defined as''.
+\end{formulabox}
+
+\begin{methodbox}
+\begin{enumerate}[label=\textcolor{c-good}{\textbf{\arabic*.}}]
+\item Draw a table. Letters of $X$ on the left, letters of $Y$ on top. The first row and column are 0.
+\item Go row by row, from left to right. Write the number \textbf{and} the arrow.
+\item The last box (bottom right) is the \textbf{length}.
+\item Start there and follow the arrows. Every $\nwarrow$ gives one letter. You get the word \textbf{from back to front}.
+\end{enumerate}
+\end{methodbox}
+
+\begin{code}
+\cl{0}{\kw{LCS}$(X,Y)$}{$n=|X|$, $m=|Y|$}
+\cl{1}{$c[i,0]=0$ for all $i$;\enspace $c[0,j]=0$ for all $j$}{empty word}
+\cl{1}{\kw{for} $i=1$ \kw{to} $n$:\enspace\kw{for} $j=1$ \kw{to} $m$:}{row by row}
+\cl{2}{\kw{if} $X_i=Y_j$:\enspace $c[i,j]=c[i-1,j-1]+1$;\enspace arrow $\nwarrow$}{equal}
+\cl{2}{\kw{else if} $c[i-1,j]\ge c[i,j-1]$:\enspace $c[i,j]=c[i-1,j]$;\enspace arrow $\uparrow$}{up is bigger, or a tie}
+\cl{2}{\kw{else}:\enspace $c[i,j]=c[i,j-1]$;\enspace arrow $\leftarrow$}{left is bigger}
+\end{code}
+\begin{keybox}
+\textbf{Time} $\Theta(n\cdot m)$: one short step for each box.\quad \textbf{Memory} $\Theta(n\cdot m)$: the table.
+\end{keybox}
+
+\problem{Every box, one by one}{Lecture 5 Part III, slides 14--31}
+$X$ = ABCB, $Y$ = BDCAB. \now{Orange} = we fill it. \rd{Blue} = we look at it. \textbf{Dark} blue = it wins.
+
+\fig{09_steps}
+
+\textbf{Read the word.} Start at the last box. Follow the arrows. Green = $\nwarrow$ = one letter.
+
+\noindent\begin{minipage}[c]{.5\linewidth}\centering\fig{09_s_table}\end{minipage}\hfill
+\begin{minipage}[c]{.48\linewidth}\centering
+\begin{tabular}{@{}lll@{}}
+\textbf{Box} & \textbf{Arrow} & \textbf{Letter}\\\midrule
+$[4,5]$ & $\nwarrow$ & \good{B}\\
+$[3,4]$ & $\leftarrow$ & \\
+$[3,3]$ & $\nwarrow$ & \good{C}\\
+$[2,2]$ & $\leftarrow$ & \\
+$[2,1]$ & $\nwarrow$ & \good{B}\\
+\end{tabular}
+
+\vspace{1mm}
+from back to front: B, C, B
+\end{minipage}
+
+\vspace{2mm}
+{\centering\answer{\fig{09_s_best}}\par}
+
+\problem[11cm]{The class example}{notebook, 26 December}
+$X$ = ABCACDAAB (9 letters), $Y$ = BACCBBABAAB (11 letters).
+\result{\fig{09_c_table}\par\vspace{2mm}\fig{09_c_lines}}{\fig{09_c_best}}
+Yellow = the way back without a letter. The green letters give the word.
+
+\problem[10cm]{DNA example}{Exercises L5, Ex 1}
+$X$ = ATGCCCGGTG, $Y$ = GCGATCG.
+\result{\begin{minipage}[c]{.55\linewidth}\centering\fig{09_x2_table}\end{minipage}\hfill\begin{minipage}[c]{.43\linewidth}\centering\resizebox{\linewidth}{!}{\fig{09_x2_lines}}\end{minipage}}{\fig{09_x2_best}}
+
+\problem[9cm]{Two different answers}{Exercises L5, slide 4}
+$X$ = adcadef, $Y$ = cadaefb.
+\result{\begin{minipage}[c]{.55\linewidth}\centering\fig{09_x1_table}\end{minipage}\hfill\begin{minipage}[c]{.43\linewidth}\centering\fig{09_x1_lines}\end{minipage}}{\fig{09_x1_best}}
+\begin{keybox}
+The deck takes \textbf{left} in a tie and finds \textbf{cadef}. We take \textbf{up} (class rule) and find \textbf{adaef}. Both have length 5, both are correct. The LCS is not always unique.
+\end{keybox}
+
+\problem[10cm]{Trial Exam 4, Question 2}{}
+$X$ = ATGCTTA, $Y$ = TTGCATAAT.
+\result{\fig{09_t_table}\par\vspace{2mm}\fig{09_t_lines}}{\fig{09_t_best}}
+
+\problem[9cm]{First example of the slides}{Lecture 5 Part III, slide 2}
+$X$ = ABCBDAB, $Y$ = BDCABA.
+\result{\begin{minipage}[c]{.5\linewidth}\centering\fig{09_w_table}\end{minipage}\hfill\begin{minipage}[c]{.46\linewidth}\centering\fig{09_w_lines}\end{minipage}}{\fig{09_w_best}}
+
+\Needspace{9.5cm}
+\begin{trapbox}[Typical mistakes in the exam]
+\begin{itemize}
+\item Equal letters: add 1 to the \textbf{diagonal} box. Not to the left or upper box.
+\item Different letters: \textbf{never} add 1.
+\item Only the $\nwarrow$ boxes \textbf{on your way back} give letters. Other $\nwarrow$ boxes do not count.
+\item The way back gives the word backwards. Turn it around at the end.
+\end{itemize}
+\end{trapbox}
+
+\begin{sumbox}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\textbf{Equal} & $\nwarrow$ and $+1$\\
+\textbf{Different} & bigger of $\uparrow$ and $\leftarrow$;\quad tie: $\uparrow$\\
+\textbf{Answer} & length = last box;\quad word = letters at the $\nwarrow$ on the way back, turned around\\
+\textbf{Check} & number of $\nwarrow$ on the way = the number in the last box\\
+\textbf{Time, memory} & $\Theta(n\cdot m)$,\quad $\Theta(n\cdot m)$\\
+\end{tabularx}
+\end{sumbox}
+\end{document}

@@ -1,0 +1,23 @@
+\begin{tikzpicture}[]
+\tikzset{w/.style={font=\footnotesize,align=center,inner sep=1pt}}
+\node[w,text=c-read] at (1.55,.75){\textbf{leave coin $k$}};
+\node[circle,line width=.8pt,inner sep=0pt,font=\bfseries\footnotesize,draw=c-mute,fill=c-soft,minimum size=0.72cm,font=\footnotesize] at (0.00,0.00){1};
+\node[circle,line width=.8pt,inner sep=0pt,font=\bfseries\footnotesize,draw=c-mute,fill=c-soft,minimum size=0.72cm,font=\footnotesize] at (1.03,0.00){2};
+\node[circle,line width=.8pt,inner sep=0pt,font=\bfseries\footnotesize,draw=c-mute,fill=c-soft,minimum size=0.72cm,font=\footnotesize] at (2.06,0.00){$\cdots$};
+\node[circle,line width=.8pt,inner sep=0pt,font=\bfseries\footnotesize,draw=c-mute,fill=c-soft,minimum size=0.72cm,font=\footnotesize] at (3.09,0.00){$k{-}2$};
+\node[circle,line width=.8pt,inner sep=0pt,font=\bfseries\footnotesize,draw=c-mute,fill=c-soft,minimum size=0.72cm,font=\footnotesize] at (4.12,0.00){$k{-}1$};
+\node[circle,line width=.8pt,inner sep=0pt,font=\bfseries\footnotesize,draw=c-line,fill=white,text=c-gray,minimum size=0.72cm,font=\footnotesize] at (5.15,0.00){$k$};
+\draw[decorate,decoration={brace,mirror,amplitude=1.6mm},c-read,line width=1pt] (-0.35,-.5)--(4.47,-.5);
+\node[w,anchor=north,text=c-read] at (2.06,-.75){best of these: $F[k-1]$};
+\node[w,text=c-good] at (9.85,.75){\textbf{take coin $k$}};
+\node[circle,line width=.8pt,inner sep=0pt,font=\bfseries\footnotesize,draw=c-mute,fill=c-soft,minimum size=0.72cm,font=\footnotesize] at (8.30,0.00){1};
+\node[circle,line width=.8pt,inner sep=0pt,font=\bfseries\footnotesize,draw=c-mute,fill=c-soft,minimum size=0.72cm,font=\footnotesize] at (9.33,0.00){2};
+\node[circle,line width=.8pt,inner sep=0pt,font=\bfseries\footnotesize,draw=c-mute,fill=c-soft,minimum size=0.72cm,font=\footnotesize] at (10.36,0.00){$\cdots$};
+\node[circle,line width=.8pt,inner sep=0pt,font=\bfseries\footnotesize,draw=c-mute,fill=c-soft,minimum size=0.72cm,font=\footnotesize] at (11.39,0.00){$k{-}2$};
+\node[circle,line width=.8pt,inner sep=0pt,font=\bfseries\footnotesize,draw=c-bad,fill=c-badbg,line width=1.2pt,minimum size=0.72cm,font=\footnotesize] at (12.42,0.00){$k{-}1$};
+\node[circle,line width=.8pt,inner sep=0pt,font=\bfseries\footnotesize,draw=c-good,fill=c-goodbg,line width=1.3pt,minimum size=0.72cm,font=\footnotesize] at (13.45,0.00){$k$};
+\draw[decorate,decoration={brace,mirror,amplitude=1.6mm},c-good,line width=1pt] (7.95,-.5)--(11.74,-.5);
+\node[w,anchor=north,text=c-good] at (9.85,-.75){best of these: $F[k-2]$};
+\draw[c-bad,line width=1.4pt] (12.15,-.27)--(12.69,.27);\node[w,text=c-bad] at (12.42,.55){forbidden};
+\node[w,anchor=north,text=c-good] at (13.45,-.5){$+\,C_k$};
+\end{tikzpicture}%

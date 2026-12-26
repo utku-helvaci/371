@@ -1,0 +1,6 @@
+\begin{tikzpicture}[]
+\tikzset{w/.style={font=\footnotesize,align=center,inner sep=1pt}}
+\draw[draw=c-now,fill=c-nowbg,line width=1pt] (0,-.28) rectangle (3.2,.28);\node[w] at (1.6,0){first piece, length $i$};\draw[draw=c-read,fill=c-readbg,line width=1pt] (3.3,-.28) rectangle (8.0,.28);\node[w] at (5.65,0){rest, length $j-i$};
+\node[w,text=c-now,anchor=north] at (1.6,-.32){$P_i$};\node[w,text=c-read,anchor=north] at (5.65,-.32){$RC(j-i)$};
+\draw[decorate,decoration={brace,amplitude=1.6mm},c-mute] (0,.36)--(8.0,.36) node[midway,above=1.6mm,w]{rod of length $j$};
+\end{tikzpicture}%

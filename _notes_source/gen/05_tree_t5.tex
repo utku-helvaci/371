@@ -1,0 +1,23 @@
+\begin{tikzpicture}[]
+\tikzset{w/.style={font=\footnotesize,align=center,inner sep=1pt}}
+\draw[ge] (0,0)--(-2.3,-1.05);
+\draw[ge] (0,0)--(2.3,-1.05);
+\draw[ge] (-2.3,-1.05)--(-3.45,-2.1);
+\draw[ge] (-2.3,-1.05)--(-1.15,-2.1);
+\draw[ge] (2.3,-1.05)--(1.15,-2.1);
+\draw[ge] (2.3,-1.05)--(3.45,-2.1);
+\node[fill=white,draw=c-now,rounded corners=1mm,line width=.7pt,inner sep=2.5pt,font=\footnotesize] at (0,0){$n^3$};
+\node[fill=white,draw=c-mute,rounded corners=1mm,line width=.7pt,inner sep=2.5pt,font=\footnotesize] at (-2.3,-1.05){$(n/2)^3$};
+\node[fill=white,draw=c-mute,rounded corners=1mm,line width=.7pt,inner sep=2.5pt,font=\footnotesize] at (2.3,-1.05){$(n/2)^3$};
+\node[fill=white,draw=c-mute,rounded corners=1mm,line width=.7pt,inner sep=2.5pt,font=\footnotesize] at (-3.45,-2.1){$(n/4)^3$};
+\node[fill=white,draw=c-mute,rounded corners=1mm,line width=.7pt,inner sep=2.5pt,font=\footnotesize] at (-1.15,-2.1){$(n/4)^3$};
+\node[fill=white,draw=c-mute,rounded corners=1mm,line width=.7pt,inner sep=2.5pt,font=\footnotesize] at (1.15,-2.1){$(n/4)^3$};
+\node[fill=white,draw=c-mute,rounded corners=1mm,line width=.7pt,inner sep=2.5pt,font=\footnotesize] at (3.45,-2.1){$(n/4)^3$};
+\node[w,text=c-mute] at (0,-2.75){$\vdots$\qquad$\vdots$\qquad$\vdots$};\node[w,text=c-read] at (0,-3.3){$\Theta(1)\quad\Theta(1)\quad\cdots\quad\Theta(1)$};
+\draw[decorate,decoration={brace,amplitude=1.6mm},c-mute] (-4.6,-3.4)--(-4.6,.25) node[midway,left=2mm,w]{$\lg n$\\levels};
+\node[w,anchor=west,font=\footnotesize\bfseries,text=c-head] at (5,.65){level cost};
+\draw[c-line,dashed,line width=.5pt] (4.2,0)--(4.9,0);\node[w,anchor=west] at (5,0){$n^3$};
+\draw[c-line,dashed,line width=.5pt] (4.2,-1.05)--(4.9,-1.05);\node[w,anchor=west] at (5,-1.05){$2\cdot(\frac n2)^3=\frac14\,n^3$};
+\draw[c-line,dashed,line width=.5pt] (4.2,-2.1)--(4.9,-2.1);\node[w,anchor=west] at (5,-2.1){$4\cdot(\frac n4)^3=\frac1{16}\,n^3$};
+\draw[c-line,dashed,line width=.5pt] (4.2,-2.75)--(4.9,-2.75);\node[w,anchor=west] at (5,-2.75){$\vdots$};
+\end{tikzpicture}%

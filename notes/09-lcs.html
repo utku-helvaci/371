@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9 · Longest common subsequence – CMPE371 notes</title>
+<meta name="description" content="CMPE371 Analysis of Algorithms study notes. Longest common subsequence: The table of two words, one box at a time, and how to read the answer.">
+<meta property="og:title" content="9 · Longest common subsequence – CMPE371 notes">
+<meta property="og:description" content="CMPE371 Analysis of Algorithms study notes. Longest common subsequence: The table of two words, one box at a time, and how to read the answer.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314365d'/%3E%3Cg stroke='%23ffffff' stroke-width='4'%3E%3Cpath d='M32 17 17 45M32 17 47 45' stroke='%237ddc9a'/%3E%3C/g%3E%3Ccircle cx='32' cy='17' r='8' fill='%23f59a2f'/%3E%3Ccircle cx='17' cy='46' r='8' fill='white'/%3E%3Ccircle cx='47' cy='46' r='8' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="back" href="../index.html">‹ All topics</a>
+  <span class="title">9 · Longest common subsequence</span>
+  <a class="btn" href="#contents">Contents</a>
+  <a class="btn" href="../09_LCS/09_LCS_Lecture_Notes.pdf" download>PDF</a>
+</div></header>
+<div class="intro">
+  <h1>9 · Longest common subsequence</h1>
+  <p>6 pages. On a phone, turn it sideways or pinch to zoom.</p>
+</div>
+<nav class="toc" id="contents" aria-label="Contents">
+  <h2>Contents</h2>
+  <ul>
+    <li class="sec"><a href="#part-1"><span class="n">What is a subsequence?</span><span class="p">1</span></a></li>
+    <li class="sec"><a href="#part-2"><span class="n">The idea: look at the last two letters</span><span class="p">1</span></a></li>
+    <li class="prob"><a href="#problem-9-1"><span class="n">9.1 Every box, one by one</span><span class="p">2</span></a></li>
+    <li class="prob"><a href="#problem-9-2"><span class="n">9.2 The class example</span><span class="p">3</span></a></li>
+    <li class="prob"><a href="#problem-9-3"><span class="n">9.3 DNA example</span><span class="p">4</span></a></li>
+    <li class="prob"><a href="#problem-9-4"><span class="n">9.4 Two different answers</span><span class="p">4</span></a></li>
+    <li class="prob"><a href="#problem-9-5"><span class="n">9.5 Trial Exam 4, Question 2</span><span class="p">5</span></a></li>
+    <li class="prob"><a href="#problem-9-6"><span class="n">9.6 First example of the slides</span><span class="p">5</span></a></li>
+  </ul>
+  <ul class="legend">
+    <li><span class="sw now"></span>now</li>
+    <li><span class="sw old"></span>older value we read</li>
+    <li><span class="sw good"></span>taken, answer</li>
+    <li><span class="sw bad"></span>rejected</li>
+  </ul>
+</nav>
+<main class="pages">
+  <div class="pg" id="p1"><div class="im"><img src="img/09-lcs/p01.webp" width="1401" height="1811" alt="Page 1 of 6: What is a subsequence?; The idea: look at the last two letters" decoding="async"><span class="t" id="part-1" style="top:15.33%"></span><span class="t" id="part-2" style="top:52.51%"></span></div><span class="no" aria-hidden="true">1</span></div>
+  <div class="pg" id="p2"><div class="im"><img src="img/09-lcs/p02.webp" width="1401" height="1708" alt="Page 2 of 6: 9.1 Every box, one by one" loading="lazy" decoding="async"><span class="t" id="problem-9-1" style="top:36.08%"></span></div><span class="no" aria-hidden="true">2</span></div>
+  <div class="pg" id="p3"><div class="im"><img src="img/09-lcs/p03.webp" width="1401" height="1702" alt="Page 3 of 6: 9.2 The class example" loading="lazy" decoding="async"><span class="t" id="problem-9-2" style="top:45.69%"></span></div><span class="no" aria-hidden="true">3</span></div>
+  <div class="pg" id="p4"><div class="im"><img src="img/09-lcs/p04.webp" width="1401" height="1482" alt="Page 4 of 6: 9.3 DNA example; 9.4 Two different answers" loading="lazy" decoding="async"><span class="t" id="problem-9-3" style="top:0.74%"></span><span class="t" id="problem-9-4" style="top:49.00%"></span></div><span class="no" aria-hidden="true">4</span></div>
+  <div class="pg" id="p5"><div class="im"><img src="img/09-lcs/p05.webp" width="1401" height="1393" alt="Page 5 of 6: 9.5 Trial Exam 4, Question 2; 9.6 First example of the slides" loading="lazy" decoding="async"><span class="t" id="problem-9-5" style="top:0.79%"></span><span class="t" id="problem-9-6" style="top:53.67%"></span></div><span class="no" aria-hidden="true">5</span></div>
+  <div class="pg" id="p6"><div class="im"><img src="img/09-lcs/p06.webp" width="1401" height="622" alt="Page 6 of 6" loading="lazy" decoding="async"></div><span class="no" aria-hidden="true">6</span></div>
+</main>
+<nav class="pn" aria-label="Other topics">
+  <a href="08-matrix-chain.html"><small>‹ Previous</small>8 · Matrix-chain multiplication</a>
+  <a href="../index.html"><small>Back to</small>All topics</a>
+  <a class="next" href="10-knapsack-01.html"><small>Next ›</small>10 · 0/1 knapsack</a>
+</nav>
+</body>
+</html>

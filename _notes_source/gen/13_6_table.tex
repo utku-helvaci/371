@@ -1,0 +1,9 @@
+{\footnotesize\setlength{\tabcolsep}{2.7pt}\begin{tabular}{@{}cccccccl@{}}\toprule
+Step & Out & 1 & 2 & 3 & 4 & 5 & Queue \\\midrule
+0 & -- & \textbf{G\,0\,--} & \textbf{W\,$\infty$\,--} & \textbf{W\,$\infty$\,--} & \textbf{W\,$\infty$\,--} & \textbf{W\,$\infty$\,--} & \{1\} \\
+1 & 1 & \textbf{B\,0\,--} & \textbf{G\,1\,1} & \muted{W\,$\infty$\,--} & \muted{W\,$\infty$\,--} & \textbf{G\,1\,1} & \{5, 2\} \\
+2 & 5 & \muted{B\,0\,--} & \muted{G\,1\,1} & \muted{W\,$\infty$\,--} & \textbf{G\,2\,5} & \textbf{B\,1\,1} & \{2, 4\} \\
+3 & 2 & \muted{B\,0\,--} & \textbf{B\,1\,1} & \textbf{G\,2\,2} & \muted{G\,2\,5} & \muted{B\,1\,1} & \{4, 3\} \\
+4 & 4 & \muted{B\,0\,--} & \muted{B\,1\,1} & \muted{G\,2\,2} & \textbf{B\,2\,5} & \muted{B\,1\,1} & \{3\} \\
+5 & 3 & \muted{B\,0\,--} & \muted{B\,1\,1} & \textbf{B\,2\,2} & \muted{B\,2\,5} & \muted{B\,1\,1} & \{\} \\
+\bottomrule\end{tabular}}%

@@ -1,0 +1,17 @@
+\begin{tikzpicture}[]
+\node[anchor=east,font=\footnotesize,text=c-mute] at (-0.75,0.00){$d=0$};
+\draw[c-line,dashed] (-0.7,0.00)--(1.70,0.00);
+\node[anchor=east,font=\footnotesize,text=c-mute] at (-0.75,-0.95){$d=1$};
+\draw[c-line,dashed] (-0.7,-0.95)--(1.70,-0.95);
+\node[anchor=east,font=\footnotesize,text=c-mute] at (-0.75,-1.90){$d=2$};
+\draw[c-line,dashed] (-0.7,-1.90)--(1.70,-1.90);
+\node[gT](nA) at (0.500,0.000){A};
+\node[gT](nB) at (0.000,-0.950){B};
+\node[gT](nD) at (1.000,-0.950){D};
+\node[gT](nE) at (0.000,-1.900){E};
+\node[gT](nH) at (1.000,-1.900){H};
+\draw[gdtree] (nA)--(nB);
+\draw[gdtree] (nA)--(nD);
+\draw[gdtree] (nB)--(nE);
+\draw[gdtree] (nD)--(nH);
+\end{tikzpicture}%

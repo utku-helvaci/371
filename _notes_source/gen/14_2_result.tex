@@ -1,0 +1,38 @@
+\begin{tikzpicture}[]
+\node[gT](nA) at (0.000,1.530){A};
+\node[gT](nB) at (1.445,1.530){B};
+\node[gT](nC) at (2.890,1.530){C};
+\node[gT](nD) at (4.335,1.530){D};
+\node[gT](nE) at (5.780,1.530){E};
+\node[gT](nF) at (0.000,0.000){F};
+\node[gT](nG) at (1.445,0.000){G};
+\node[gT](nH) at (2.890,0.000){H};
+\node[gT](nI) at (4.335,0.000){I};
+\node[gT](nJ) at (5.780,0.000){J};
+\path (-0.33,-0.68) (6.11,2.21);
+\draw[gdtree] (nA) --  (nB);
+\draw[gdfade] (nA) --  (nF);
+\draw[gdtree] (nB) --  (nC);
+\draw[gdtree] (nB) --  (nF);
+\draw[gdtree] (nC) --  (nG);
+\draw[gdtree] (nC) --  (nH);
+\draw[gdtree] (nD) --  (nE);
+\draw[gdfade] (nD) --  (nH);
+\draw[gdfade] (nD) --  (nI);
+\draw[gdtree] (nE) --  (nI);
+\draw[gdfade] (nF) --  (nG);
+\draw[gdfade] (nG) --  (nB);
+\draw[gdfade] (nH) --  (nG);
+\draw[gdtree] (nI) --  (nJ);
+\draw[gdfade] (nJ) --  (nE);
+\node[gl,above=1.15mm of nA]{0/11};
+\node[gl,above=1.15mm of nB]{1/10};
+\node[gl,above=1.15mm of nC]{2/7};
+\node[gl,above=1.15mm of nD]{12/19};
+\node[gl,above=1.15mm of nE]{13/18};
+\node[gl,below=1.15mm of nF]{8/9};
+\node[gl,below=1.15mm of nG]{3/4};
+\node[gl,below=1.15mm of nH]{5/6};
+\node[gl,below=1.15mm of nI]{14/17};
+\node[gl,below=1.15mm of nJ]{15/16};
+\end{tikzpicture}%

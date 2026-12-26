@@ -1,0 +1,14 @@
+\begin{tikzpicture}[]
+\node[gW](n1) at (0.000,2.138){1};
+\node[gW](n2) at (2.613,2.138){2};
+\node[gW](n3) at (4.513,1.069){3};
+\node[gW](n4) at (2.613,0.000){4};
+\node[gW](n5) at (0.000,0.000){5};
+\draw[ge] (n1) --  (n2);
+\draw[ge] (n1) --  (n5);
+\draw[ge] (n2) --  (n3);
+\draw[ge] (n2) --  (n4);
+\draw[ge] (n2) --  (n5);
+\draw[ge] (n3) --  (n4);
+\draw[ge] (n4) --  (n5);
+\end{tikzpicture}%

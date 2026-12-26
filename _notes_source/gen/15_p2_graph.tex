@@ -1,0 +1,24 @@
+\begin{tikzpicture}[]
+\node[gW](nA) at (1.413,2.660){A};
+\node[gW](nB) at (3.824,2.660){B};
+\node[gW](nC) at (0.000,1.579){C};
+\node[gN](nD) at (2.161,1.579){D};
+\node[gW](nE) at (0.333,0.000){E};
+\node[gW](nF) at (2.161,0.000){F};
+\node[gW](nG) at (3.824,0.000){G};
+\path (-1.08,-0.96) rectangle (5.49,3.87);
+\draw[ge] (nA) -- node[gw,pos=0.5]{14} (nB);
+\draw[ge] (nA) -- node[gw,pos=0.5]{5} (nC);
+\draw[ge] (nA) -- node[gw,pos=0.5]{4} (nD);
+\draw[ge,overlay] (nA) to[out=175,in=170,looseness=1.8] node[gw,pos=0.5]{4} (nE);
+\draw[ge,overlay] (nA) to[out=55,in=20,looseness=2.6] node[gw,pos=0.5]{9} (nG);
+\draw[ge] (nB) -- node[gw,pos=0.5]{15} (nD);
+\draw[ge] (nB) -- node[gw,pos=0.5]{11} (nG);
+\draw[ge] (nC) -- node[gw,pos=0.5]{6} (nD);
+\draw[ge] (nC) -- node[gw,pos=0.5]{6} (nF);
+\draw[ge] (nD) -- node[gw,pos=0.5]{7} (nF);
+\draw[ge] (nD) -- node[gw,pos=0.5]{8} (nG);
+\draw[ge] (nE) -- node[gw,pos=0.5]{2} (nF);
+\draw[ge] (nE) to[bend left=-48] node[gw,pos=0.5]{1} (nG);
+\draw[ge] (nF) -- node[gw,pos=0.5]{9} (nG);
+\end{tikzpicture}%

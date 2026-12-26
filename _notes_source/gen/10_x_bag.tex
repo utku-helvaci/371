@@ -1,0 +1,17 @@
+\begin{tikzpicture}[]
+\tikzset{w/.style={font=\footnotesize,align=center,inner sep=1pt}}
+\draw[draw=c-ink,line width=1.2pt,fill=white] (0,0) rectangle (9.00,0.72);
+\draw[draw=c-good,fill=c-goodbg,line width=1.1pt] (0.00,0) rectangle (1.12,0.72);
+\node[w,font=\footnotesize] at (0.56,0.36){\scriptsize item 1\\[-1pt]\footnotesize\textbf{20}};
+\node[font=\scriptsize,text=c-read,anchor=north] at (0.56,0){size 5};
+\draw[draw=c-good,fill=c-goodbg,line width=1.1pt] (1.12,0) rectangle (5.62,0.72);
+\node[w,font=\footnotesize] at (3.38,0.36){item 2\\[-1pt]\footnotesize\textbf{10}};
+\node[font=\scriptsize,text=c-read,anchor=north] at (3.38,0){size 20};
+\draw[draw=c-good,fill=c-goodbg,line width=1.1pt] (5.62,0) rectangle (7.88,0.72);
+\node[w,font=\footnotesize] at (6.75,0.36){item 3\\[-1pt]\footnotesize\textbf{10}};
+\node[font=\scriptsize,text=c-read,anchor=north] at (6.75,0){size 10};
+\draw[draw=c-good,fill=c-goodbg,line width=1.1pt] (7.88,0) rectangle (9.00,0.72);
+\node[w,font=\footnotesize] at (8.44,0.36){\scriptsize item 4\\[-1pt]\footnotesize\textbf{20}};
+\node[font=\scriptsize,text=c-read,anchor=north] at (8.44,0){size 5};
+\node[w,anchor=east] at (-.12,0.36){\textbf{bag}, room 40};
+\end{tikzpicture}%

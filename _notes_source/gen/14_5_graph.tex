@@ -1,0 +1,16 @@
+\begin{tikzpicture}[]
+\node[gW](nu) at (0.000,1.700){u};
+\node[gW](nv) at (2.125,1.700){v};
+\node[gW](nw) at (4.250,1.700){w};
+\node[gW](nx) at (0.000,0.000){x};
+\node[gW](ny) at (2.125,0.000){y};
+\node[gW](nz) at (4.250,0.000){z};
+\draw[gd] (nu) --  (nv);
+\draw[gd] (nu) --  (nx);
+\draw[gd] (nv) --  (ny);
+\draw[gd] (ny) --  (nx);
+\draw[gd] (nx) --  (nv);
+\draw[gd] (nw) --  (ny);
+\draw[gd] (nw) --  (nz);
+\draw[gd] (nz) to[out=40,in=-40,looseness=6]  (nz);
+\end{tikzpicture}%

@@ -1,0 +1,31 @@
+\begin{tikzpicture}[]
+\node[draw=c-ink,line width=.6pt,fill=k2,rounded corners=1mm,font=\footnotesize\bfseries,minimum width=8.4mm,minimum height=5mm,inner sep=0pt](q4_0_1) at (0.00,-4.00){f(1)};
+\node[draw=c-ink,line width=.6pt,fill=c-soft,rounded corners=1mm,font=\footnotesize\bfseries,minimum width=8.4mm,minimum height=5mm,inner sep=0pt](q4_1_0) at (1.02,-4.00){f(0)};
+\node[draw=c-ink,line width=.6pt,fill=k5,rounded corners=1mm,font=\footnotesize\bfseries,minimum width=8.4mm,minimum height=5mm,inner sep=0pt](q3_0_2) at (0.51,-3.00){f(2)};
+\draw[ge] (q3_0_2)--(q4_0_1);
+\draw[ge] (q3_0_2)--(q4_1_0);
+\node[draw=c-ink,line width=.6pt,fill=k2,rounded corners=1mm,font=\footnotesize\bfseries,minimum width=8.4mm,minimum height=5mm,inner sep=0pt](q3_5_1) at (2.04,-3.00){f(1)};
+\node[draw=c-ink,line width=.6pt,fill=k1,rounded corners=1mm,font=\footnotesize\bfseries,minimum width=8.4mm,minimum height=5mm,inner sep=0pt](q2_0_3) at (1.27,-2.00){f(3)};
+\draw[ge] (q2_0_3)--(q3_0_2);
+\draw[ge] (q2_0_3)--(q3_5_1);
+\node[draw=c-ink,line width=.6pt,fill=k2,rounded corners=1mm,font=\footnotesize\bfseries,minimum width=8.4mm,minimum height=5mm,inner sep=0pt](q3_9_1) at (3.06,-3.00){f(1)};
+\node[draw=c-ink,line width=.6pt,fill=c-soft,rounded corners=1mm,font=\footnotesize\bfseries,minimum width=8.4mm,minimum height=5mm,inner sep=0pt](q3_10_0) at (4.08,-3.00){f(0)};
+\node[draw=c-ink,line width=.6pt,fill=k5,rounded corners=1mm,font=\footnotesize\bfseries,minimum width=8.4mm,minimum height=5mm,inner sep=0pt](q2_9_2) at (3.57,-2.00){f(2)};
+\draw[ge] (q2_9_2)--(q3_9_1);
+\draw[ge] (q2_9_2)--(q3_10_0);
+\node[draw=c-ink,line width=.6pt,fill=k4,rounded corners=1mm,font=\footnotesize\bfseries,minimum width=8.4mm,minimum height=5mm,inner sep=0pt](q1_0_4) at (2.42,-1.00){f(4)};
+\draw[ge] (q1_0_4)--(q2_0_3);
+\draw[ge] (q1_0_4)--(q2_9_2);
+\node[draw=c-ink,line width=.6pt,fill=k2,rounded corners=1mm,font=\footnotesize\bfseries,minimum width=8.4mm,minimum height=5mm,inner sep=0pt](q3_17_1) at (5.10,-3.00){f(1)};
+\node[draw=c-ink,line width=.6pt,fill=c-soft,rounded corners=1mm,font=\footnotesize\bfseries,minimum width=8.4mm,minimum height=5mm,inner sep=0pt](q3_18_0) at (6.12,-3.00){f(0)};
+\node[draw=c-ink,line width=.6pt,fill=k5,rounded corners=1mm,font=\footnotesize\bfseries,minimum width=8.4mm,minimum height=5mm,inner sep=0pt](q2_17_2) at (5.61,-2.00){f(2)};
+\draw[ge] (q2_17_2)--(q3_17_1);
+\draw[ge] (q2_17_2)--(q3_18_0);
+\node[draw=c-ink,line width=.6pt,fill=k2,rounded corners=1mm,font=\footnotesize\bfseries,minimum width=8.4mm,minimum height=5mm,inner sep=0pt](q2_22_1) at (7.14,-2.00){f(1)};
+\node[draw=c-ink,line width=.6pt,fill=k1,rounded corners=1mm,font=\footnotesize\bfseries,minimum width=8.4mm,minimum height=5mm,inner sep=0pt](q1_17_3) at (6.38,-1.00){f(3)};
+\draw[ge] (q1_17_3)--(q2_17_2);
+\draw[ge] (q1_17_3)--(q2_22_1);
+\node[draw=c-ink,line width=.6pt,fill=white,rounded corners=1mm,font=\footnotesize\bfseries,minimum width=8.4mm,minimum height=5mm,inner sep=0pt](q0_0_5) at (4.40,0.00){f(5)};
+\draw[ge] (q0_0_5)--(q1_0_4);
+\draw[ge] (q0_0_5)--(q1_17_3);
+\end{tikzpicture}%

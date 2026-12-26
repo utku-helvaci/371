@@ -1,0 +1,30 @@
+\begin{tikzpicture}[]
+\node[gW](nS) at (0.000,0.000){S};
+\node[gN,draw=c-bad,fill=c-badbg](nA) at (1.995,1.785){A};
+\node[gW](nB) at (1.995,0.000){B};
+\node[gT](nC) at (1.995,-1.785){C};
+\node[gW](nD) at (4.095,2.415){D};
+\node[gN,draw=c-bad,fill=c-badbg](nE) at (4.095,1.312){E};
+\node[gW](nF) at (4.095,0.420){F};
+\node[gW](nG) at (4.095,-0.420){G};
+\node[gW](nH) at (4.095,-1.312){H};
+\node[gT](nI) at (4.095,-2.415){I};
+\node[gW](nT) at (6.405,0.000){T};
+\node[gW,minimum size=8.5mm](nZ) at (8.190,0.000){\scriptsize Goal};
+\draw[gtree,draw=c-bad] (nS) -- node[gw,pos=0.5]{1} (nA);
+\draw[gfade] (nS) -- node[gw,pos=0.5]{10} (nB);
+\draw[gtree] (nS) -- node[gw,pos=0.5]{100} (nC);
+\draw[gfade] (nA) -- node[gw,pos=0.5]{2} (nD);
+\draw[gtree,draw=c-bad] (nA) -- node[gw,pos=0.5]{1} (nE);
+\draw[gfade] (nB) -- node[gw,pos=0.5]{100} (nF);
+\draw[gfade] (nB) -- node[gw,pos=0.5]{100} (nG);
+\draw[gfade] (nC) -- node[gw,pos=0.5]{200} (nH);
+\draw[gtree] (nC) -- node[gw,pos=0.5]{20} (nI);
+\draw[gfade] (nD) -- node[gw,pos=0.5]{2000} (nT);
+\draw[gtree,draw=c-bad] (nE) -- node[gw,pos=0.5]{1000} (nT);
+\draw[gfade] (nF) -- node[gw,pos=0.5]{500} (nT);
+\draw[gfade] (nG) -- node[gw,pos=0.5]{200} (nT);
+\draw[gfade] (nH) -- node[gw,pos=0.5]{1} (nT);
+\draw[gtree] (nI) -- node[gw,pos=0.5]{5} (nT);
+\draw[gtree] (nT) -- node[gw,pos=0.5]{1} (nZ);
+\end{tikzpicture}%

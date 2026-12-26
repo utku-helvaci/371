@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5 · Master method – CMPE371 notes</title>
+<meta name="description" content="CMPE371 Analysis of Algorithms study notes. Master method: Solve T(n) = a·T(n/b) + f(n) by comparing two powers. Also with √n inside, and when it does not work.">
+<meta property="og:title" content="5 · Master method – CMPE371 notes">
+<meta property="og:description" content="CMPE371 Analysis of Algorithms study notes. Master method: Solve T(n) = a·T(n/b) + f(n) by comparing two powers. Also with √n inside, and when it does not work.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314365d'/%3E%3Cg stroke='%23ffffff' stroke-width='4'%3E%3Cpath d='M32 17 17 45M32 17 47 45' stroke='%237ddc9a'/%3E%3C/g%3E%3Ccircle cx='32' cy='17' r='8' fill='%23f59a2f'/%3E%3Ccircle cx='17' cy='46' r='8' fill='white'/%3E%3Ccircle cx='47' cy='46' r='8' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="back" href="../index.html">‹ All topics</a>
+  <span class="title">5 · Master method</span>
+  <a class="btn" href="#contents">Contents</a>
+  <a class="btn" href="../05_Master_Method/05_Master_Method_Lecture_Notes.pdf" download>PDF</a>
+</div></header>
+<div class="intro">
+  <h1>5 · Master method</h1>
+  <p>10 pages. On a phone, turn it sideways or pinch to zoom.</p>
+</div>
+<nav class="toc" id="contents" aria-label="Contents">
+  <h2>Contents</h2>
+  <ul>
+    <li class="sec"><a href="#part-1"><span class="n">What do we solve?</span><span class="p">1</span></a></li>
+    <li class="sec"><a href="#part-2"><span class="n">The idea: root against leaves</span><span class="p">1</span></a></li>
+    <li class="sec"><a href="#part-3"><span class="n">The method</span><span class="p">2</span></a></li>
+    <li class="sec"><a href="#part-4"><span class="n">Solved problems</span><span class="p">3</span></a></li>
+    <li class="prob"><a href="#problem-5-1"><span class="n">5.1 The three examples of the slides</span><span class="p">3</span></a></li>
+    <li class="prob"><a href="#problem-5-2"><span class="n">5.2 Case 1: the leaves win <span class="pill">Trial Exam 1, Q4</span> <span class="pill">Trial Exam 2, Q1 C</span></span><span class="p">3</span></a></li>
+    <li class="prob"><a href="#problem-5-3"><span class="n">5.3 Case 2: a tie</span><span class="p">4</span></a></li>
+    <li class="prob"><a href="#problem-5-4"><span class="n">5.4 Case 3: f(n) wins <span class="pill">Trial Exam 2, Q1 D</span></span><span class="p">5</span></a></li>
+    <li class="prob"><a href="#problem-5-5"><span class="n">5.5 A tie with an extra lg n</span><span class="p">7</span></a></li>
+    <li class="prob"><a href="#problem-5-6"><span class="n">5.6 From code to the answer <span class="pill">Trial Exam 2, Q2</span></span><span class="p">8</span></a></li>
+    <li class="prob"><a href="#problem-5-7"><span class="n">5.7 A square root inside <span class="pill">Trial Exam 2, Q1 A</span></span><span class="p">8</span></a></li>
+    <li class="prob"><a href="#problem-5-8"><span class="n">5.8 Here the method does not work</span><span class="p">9</span></a></li>
+    <li class="prob"><a href="#problem-5-9"><span class="n">5.9 From the tree to the answer</span><span class="p">9</span></a></li>
+    <li class="sec"><a href="#part-5"><span class="n">Train yourself</span><span class="p">10</span></a></li>
+  </ul>
+</nav>
+<main class="pages">
+  <div class="pg" id="p1"><div class="im"><img src="img/05-master-method/p01.webp" width="1401" height="1919" alt="Page 1 of 10: What do we solve?; The idea: root against leaves" decoding="async"><span class="t" id="part-1" style="top:15.93%"></span><span class="t" id="part-2" style="top:48.89%"></span></div><span class="no" aria-hidden="true">1</span></div>
+  <div class="pg" id="p2"><div class="im"><img src="img/05-master-method/p02.webp" width="1401" height="1425" alt="Page 2 of 10: The method" loading="lazy" decoding="async"><span class="t" id="part-3" style="top:0.77%"></span></div><span class="no" aria-hidden="true">2</span></div>
+  <div class="pg" id="p3"><div class="im"><img src="img/05-master-method/p03.webp" width="1401" height="1751" alt="Page 3 of 10: Solved problems; 5.1 The three examples of the slides; 5.2 Case 1: the leaves win" loading="lazy" decoding="async"><span class="t" id="part-4" style="top:0.63%"></span><span class="t" id="problem-5-1" style="top:3.79%"></span><span class="t" id="problem-5-2" style="top:66.80%"></span></div><span class="no" aria-hidden="true">3</span></div>
+  <div class="pg" id="p4"><div class="im"><img src="img/05-master-method/p04.webp" width="1401" height="1599" alt="Page 4 of 10: 5.3 Case 2: a tie" loading="lazy" decoding="async"><span class="t" id="problem-5-3" style="top:60.35%"></span></div><span class="no" aria-hidden="true">4</span></div>
+  <div class="pg" id="p5"><div class="im"><img src="img/05-master-method/p05.webp" width="1401" height="1632" alt="Page 5 of 10: 5.4 Case 3: f(n) wins" loading="lazy" decoding="async"><span class="t" id="problem-5-4" style="top:28.30%"></span></div><span class="no" aria-hidden="true">5</span></div>
+  <div class="pg" id="p6"><div class="im"><img src="img/05-master-method/p06.webp" width="1401" height="1026" alt="Page 6 of 10" loading="lazy" decoding="async"></div><span class="no" aria-hidden="true">6</span></div>
+  <div class="pg" id="p7"><div class="im"><img src="img/05-master-method/p07.webp" width="1401" height="921" alt="Page 7 of 10: 5.5 A tie with an extra lg n" loading="lazy" decoding="async"><span class="t" id="problem-5-5" style="top:1.19%"></span></div><span class="no" aria-hidden="true">7</span></div>
+  <div class="pg" id="p8"><div class="im"><img src="img/05-master-method/p08.webp" width="1401" height="1664" alt="Page 8 of 10: 5.6 From code to the answer; 5.7 A square root inside" loading="lazy" decoding="async"><span class="t" id="problem-5-6" style="top:0.66%"></span><span class="t" id="problem-5-7" style="top:50.62%"></span></div><span class="no" aria-hidden="true">8</span></div>
+  <div class="pg" id="p9"><div class="im"><img src="img/05-master-method/p09.webp" width="1401" height="1528" alt="Page 9 of 10: 5.8 Here the method does not work; 5.9 From the tree to the answer" loading="lazy" decoding="async"><span class="t" id="problem-5-8" style="top:0.72%"></span><span class="t" id="problem-5-9" style="top:43.89%"></span></div><span class="no" aria-hidden="true">9</span></div>
+  <div class="pg" id="p10"><div class="im"><img src="img/05-master-method/p10.webp" width="1401" height="1718" alt="Page 10 of 10: Train yourself" loading="lazy" decoding="async"><span class="t" id="part-5" style="top:0.64%"></span></div><span class="no" aria-hidden="true">10</span></div>
+</main>
+<nav class="pn" aria-label="Other topics">
+  <a href="../index.html"><small>Back to</small>All topics</a>
+  <a class="next" href="06-brute-force.html"><small>Next ›</small>6 · Brute force</a>
+</nav>
+</body>
+</html>

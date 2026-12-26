@@ -1,0 +1,10 @@
+\begin{tikzpicture}[]
+\tikzset{w/.style={font=\footnotesize,align=center,inner sep=1pt}}
+\draw[-{Stealth[length=1.8mm]},c-mute,line width=.8pt] (0,0)--(8.65,0);
+\node[draw=c-mute,fill=white,rounded corners=.8mm,line width=.6pt,inner sep=1.3pt,minimum height=4mm,font=\scriptsize] at (0.00,0){$\vphantom{n^2}1$};
+\node[draw=c-mute,fill=white,rounded corners=.8mm,line width=.6pt,inner sep=1.3pt,minimum height=4mm,font=\scriptsize] at (2.73,0){$\vphantom{n^2}n$};
+\node[draw=c-mute,fill=white,rounded corners=.8mm,line width=.6pt,inner sep=1.3pt,minimum height=4mm,font=\scriptsize] at (5.47,0){$\vphantom{n^2}n^{2}$};
+\node[draw=c-mute,fill=white,rounded corners=.8mm,line width=.6pt,inner sep=1.3pt,minimum height=4mm,font=\scriptsize] at (8.20,0){$\vphantom{n^2}n^{3}$};
+\draw[-{Stealth[length=1.6mm]},c-read,line width=1.1pt] (5.47,.62)--(5.47,.23);\node[font=\footnotesize,draw=c-good,fill=c-goodbg,line width=.9pt,rounded corners=.8mm,inner sep=2pt,text=c-read] at (5.47,.84){$n^{\log_{2}4}=n^{2}$};
+\draw[-{Stealth[length=1.6mm]},c-now,line width=1.1pt] (5.77,-.62)--(5.77,-.23);\node[font=\footnotesize,draw=c-good,fill=c-goodbg,line width=.9pt,rounded corners=.8mm,inner sep=2pt,text=c-now!85!black] at (5.77,-.84){$f(n)=n^2\lg n$};
+\end{tikzpicture}%

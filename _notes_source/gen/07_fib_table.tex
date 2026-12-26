@@ -1,0 +1,22 @@
+\begin{tikzpicture}[]
+\draw[draw=c-line,line width=0.5pt] (-0.625,-0.310) rectangle (0.625,-0.930);
+\draw[draw=c-line,line width=0.5pt] (0.625,-0.310) rectangle (1.875,-0.930);
+\draw[draw=c-line,line width=0.5pt] (1.875,-0.310) rectangle (3.125,-0.930);
+\draw[fill=c-readbg,draw=c-line,line width=0.5pt] (3.125,-0.310) rectangle (4.375,-0.930);
+\draw[fill=c-readbg,draw=c-line,line width=0.5pt] (4.375,-0.310) rectangle (5.625,-0.930);
+\draw[fill=c-nowbg,draw=c-line,line width=0.5pt] (5.625,-0.310) rectangle (6.875,-0.930);
+\node[font=\small\bfseries,inner sep=0pt] at (0.000,-0.620){0};
+\node[font=\footnotesize,inner sep=0pt,text=c-mute] at (0.000,-1.240){f(0)};
+\node[font=\small\bfseries,inner sep=0pt] at (1.250,-0.620){1};
+\node[font=\footnotesize,inner sep=0pt,text=c-mute] at (1.250,-1.240){f(1)};
+\node[font=\small\bfseries,inner sep=0pt] at (2.500,-0.620){1};
+\node[font=\footnotesize,inner sep=0pt,text=c-mute] at (2.500,-1.240){f(2)};
+\node[font=\small\bfseries,inner sep=0pt] at (3.750,-0.620){2};
+\node[font=\footnotesize,inner sep=0pt,text=c-mute] at (3.750,-1.240){f(3)};
+\node[font=\small\bfseries,inner sep=0pt] at (5.000,-0.620){3};
+\node[font=\footnotesize,inner sep=0pt,text=c-mute] at (5.000,-1.240){f(4)};
+\node[font=\small\bfseries,inner sep=0pt] at (6.250,-0.620){5};
+\node[font=\footnotesize,inner sep=0pt,text=c-mute] at (6.250,-1.240){f(5)};
+\draw[-{Stealth},c-read,line width=1.1pt] (3.750,-0.260) to[bend left=42] (6.100,-0.260);
+\draw[-{Stealth},c-read,line width=1.1pt] (5.000,-0.260) to[bend left=42] (6.350,-0.260);
+\end{tikzpicture}%

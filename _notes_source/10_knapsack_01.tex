@@ -1,0 +1,148 @@
+\documentclass[11pt]{article}
+\usepackage{cmpe371}
+\begin{document}
+\maketopic{10}{The 0/1 Knapsack}{Fill the bag with the most valuable items. Take an item completely, or not at all.}
+  {notebook of 26 December, board photos of 8 December, Lecture 5 Part III (slides 33--50), Exercises L5, Trial Exam 4}
+
+\section{The idea}
+A bag with room for size 8. Four items. The number in a box is the \textbf{value}, the width is the \rd{size}.
+\cfig{10_a_items}
+
+\textbf{0/1} means: 0 = leave the item, 1 = take the whole item. We cannot cut it. The best bag here:
+\cfig{10_a_bag}
+
+\begin{keybox}
+Trying everything: each item in or out $\rightarrow$ $2^n$ possibilities. With 30 items: more than a billion.
+\end{keybox}
+
+\section{Words and symbols}
+\begin{itemize}
+\item $n$ items. Item $j$ has size $s_j$ and value $v_j$. The bag has room $C$ (capacity).
+\item $KS(c,j)$ = the best value if we may use only \textbf{items 1 to $j$} and the bag has \textbf{room $c$}.
+\item Table: \textbf{rows} = room $c$ (0 to $C$), \textbf{columns} = items $j$ (0 to $n$). The slides call the same table $B[w,i]$.
+\end{itemize}
+
+\section{The formula}
+Look at item $j$. Leave it, or take it. The better one wins.
+
+\begin{formulabox}
+\vspace{1mm}
+{\centering\large $\squig[.45cm][-5mm][3.6cm]{KS(c,j)}{best value with items 1 to $j$ and room $c$}\;=\;\max\{\;\squig[.45cm][0mm][2.6cm]{KS(c,\,j-1)}{leave item $j$: copy from the left}\;,\;\;\squig[.45cm][5mm][5cm]{KS(c-s_j,\;j-1)+v_j}{take item $j$: $s_j$ less room, but $v_j$ more value}\;\}$\par}
+\vspace{11mm}
+\textbf{Too big?} If $s_j>c$ the item does not fit. Then only ``leave'' is possible: $KS(c,j)=KS(c,j-1)$.\par
+\textbf{Base case:} $KS(c,0)=0$ (no items) and $KS(0,j)=0$ (no room).
+\end{formulabox}
+
+\begin{methodbox}
+\begin{enumerate}[label=\textcolor{c-good}{\textbf{\arabic*.}}]
+\item \textbf{Step of the rows} = the greatest common divisor (gcd) of all sizes and $C$. Sizes 10, 20, 30 $\rightarrow$ rows 0, 10, 20, \ldots
+\item Column 0 is 0. Then fill column by column, one item after the other.
+\item For ``take'': go one column \textbf{left} and $s_j$ \textbf{up}, add $v_j$.
+\item The answer is the last box $KS(C,n)$.
+\item \textbf{Which items?} Start at the last box. Same number on the left? Go left. Different? \good{Item $j$ is in the bag}: go left \textbf{and} $s_j$ up.
+\end{enumerate}
+\end{methodbox}
+
+\begin{code}
+\cl{0}{\kw{KNAPSACK}$(s,v,C)$}{}
+\cl{1}{$KS(c,0)=0$ for every $c$}{no items, no value}
+\cl{1}{\kw{for} $j=1$ \kw{to} $n$:\enspace \kw{for} $c=0$ \kw{to} $C$ (in steps of the gcd):}{column by column}
+\cl{2}{$KS(c,j)=KS(c,j-1)$}{leave it}
+\cl{2}{\kw{if} $s_j\le c$ \kw{and} $KS(c-s_j,j-1)+v_j>KS(c,j)$:}{it fits and it is better}
+\cl{3}{$KS(c,j)=KS(c-s_j,j-1)+v_j$}{take it}
+\end{code}
+\begin{keybox}
+\textbf{Time} $\Theta(n\cdot C)$: one short step for each box.\quad \textbf{Memory} $\Theta(n\cdot C)$: the table.
+\end{keybox}
+
+\problem[13cm]{Four items, column by column}{notebook, 26 December}
+Room 8. Sizes 1, 5, 3, 4. Values 15, 10, 1, 5.
+
+\textbf{How to read a step.} \now{Orange frame} = the column we fill. \rd{Blue} = the column before. On the right: both possibilities, the winner is \textbf{bold}. \good{Green arrow} = one example for ``take'': one column left, $s_j$ rows up.
+
+\fig{10_a_steps}
+
+\result{\textbf{Which items?} Start at the last box and go back.\par\vspace{2mm}\fig{10_a_table}\par\vspace{2mm}\fig{10_a_bag}}{\fig{10_a_best}}
+\checked{\fig{10_a_check}}
+Gray arrow: same number, item is \textbf{not} in the bag. Green arrow: another number, the item \textbf{is} in the bag.
+
+\problem[12cm]{Six items, rows in steps of 4}{notebook, 26 December}
+Room 12. All sizes are 4 or 8, so gcd = 4 and we need only the rows 0, 4, 8, 12.
+\cfig{10_b_items}
+
+\fig{10_b_steps}
+
+\result{\fig{10_b_table}\par\vspace{2mm}\fig{10_b_bag}}{\fig{10_b_best}}
+\checked{\fig{10_b_check}}
+
+\problem[13cm]{Five items, rows in steps of 10}{board, 8 December}
+Room 70.
+\cfig{10_c_items}
+\result{\fig{10_c_table}\par\vspace{2mm}\fig{10_c_bag}}{\fig{10_c_best}}
+\checked{\fig{10_c_check}}
+
+\problem[11cm]{Slide example 1}{Lecture 5 Part III, slides 40--47}
+Room 5. Sizes 2, 3, 4, 5. Values 3, 4, 5, 6.
+\result{\fig{10_s1_table}\par\vspace{2mm}\fig{10_s1_bag}}{\fig{10_s1_best}}
+\checked{\fig{10_s1_check}}
+
+\problem[13cm]{Slide example 2}{Lecture 5 Part III, slides 48--50}
+Room 25. gcd = 5.
+\cfig{10_s2_items}
+\result{\fig{10_s2_table}\par\vspace{2mm}\fig{10_s2_bag}}{\fig{10_s2_best}}
+\checked{\fig{10_s2_check}}
+
+\problem[13cm]{Exam question: a table with holes}{Exercises L5, questions 4, 5 and 6}
+Room 40, six items. Find a, b, c, d, e, f. What is the best value? Which items are in the bag?
+\cfig{10_x_q}
+
+Use the formula only for these six boxes (first number = leave, second = take):
+
+\begin{keybox}\centering
+\begin{tabular}{@{}l@{$\;=\;\max\{\;$}l@{$\;,\;\;$}l@{$\;\}\;=\;\max\{\;$}r@{$\;,\;\;$}l@{$\;\}\;=\;$}l@{}}
+\bad{a} & $KS(35,3)$ & $KS(30,3)+20$ & 40 & $30+20$ & \textbf{50}\\
+\bad{b} & $KS(35,4)$ & $KS(20,4)+5$ & 50 & $50+5$ & \textbf{55}\\
+\bad{c} & $KS(35,5)$ & $KS(15,5)+5$ & 55 & $40+5$ & \textbf{55}\\
+\bad{d} & $KS(40,3)$ & $KS(35,3)+20$ & 40 & $40+20$ & \textbf{60}\\
+\bad{e} & $KS(40,4)$ & $KS(25,4)+5$ & 60 & $50+5$ & \textbf{60}\\
+\bad{f} & $KS(40,5)$ & $KS(20,5)+5$ & 60 & $50+5$ & \textbf{60}\\
+\end{tabular}
+\end{keybox}
+\result{\fig{10_x_table}}{a--f = 50, 55, 55, 60, 60, 60;\quad \fig{10_x_best}}
+\checked{\fig{10_x_check}}
+
+\problem[13cm]{Eight items}{Exercises L5, Ex 2}
+Room 50. gcd = 5.
+\cfig{10_x2_items}
+\result{\fig{10_x2_table}\par\vspace{2mm}\fig{10_x2_bag}}{\fig{10_x2_best}}
+\checked{\fig{10_x2_check}}
+
+\problem[12cm]{Trial Exam 4, Question 3, every step}{}
+Room 80. Sizes 20, 10, 40, 40, 30, 20. Values 100, 200, 50, 150, 300, 250. gcd = 10.
+
+\fig{10_t_steps}
+
+\result{\fig{10_t_table}\par\vspace{2mm}\fig{10_t_bag}}{\fig{10_t_best}}
+\checked{\fig{10_t_check}}
+
+\Needspace{10.5cm}
+\begin{trapbox}[Typical mistakes in the exam]
+\begin{itemize}
+\item ``Take'' reads the column \textbf{before} ($j-1$). In the same column you would take the item twice.
+\item Go up by the \textbf{size}, add the \textbf{value}. Do not mix them.
+\item Do not forget the row 0. It is needed when an item fills the bag exactly.
+\item Taking the most valuable items first (greedy) can be wrong. See topic 12.
+\end{itemize}
+\end{trapbox}
+
+\begin{sumbox}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\textbf{Formula} & $KS(c,j)=\max\{KS(c,j-1),\;KS(c-s_j,j-1)+v_j\}$;\quad too big: $KS(c,j-1)$\\
+\textbf{Table} & rows = room (step = gcd), columns = items, first column and row 0\\
+\textbf{Answer} & last box $KS(C,n)$\\
+\textbf{Which items?} & same as left: go left;\quad different: item is in, go left and $s_j$ up\\
+\textbf{Check} & add the values = last box;\quad add the sizes $\le C$\\
+\textbf{Time, memory} & $\Theta(n\cdot C)$,\quad $\Theta(n\cdot C)$\\
+\end{tabularx}
+\end{sumbox}
+\end{document}
