@@ -4,7 +4,10 @@
 
 **All topics in one PDF (104 pages):** [CMPE371_All_Topics_Lecture_Notes.pdf](00_Course_Info/CMPE371_All_Topics_Lecture_Notes.pdf)
 
-The notes cover the final exam topics: the master method and everything after it. Few words, many pictures: every graph, table and tree is drawn again at each step. 70 problems are solved this way.
+The notes cover the final exam topics: the master method and everything after it. Few words, many pictures, 70 solved problems.
+
+- Greedy, BFS, DFS, Kruskal, Prim: the picture is drawn again at every step, in every problem.
+- Tables (coin row, matrix chain, LCS, knapsack, rod cutting): at least one problem per topic is filled step by step. The others show the finished table and how to read the answer from it.
 
 ## Folders
 
