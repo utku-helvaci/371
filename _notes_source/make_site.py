@@ -43,9 +43,12 @@ ALL_PDF = "00_Course_Info/CMPE371_All_Topics_Lecture_Notes.pdf"
 MIDTERM_PDF = "00_Course_Info/tutorial notes for midterm topic (before master method).pdf"
 
 # topic: name in build.sh, slug, PDF, number, title, one line
+# extra = the topic is not in the lecture notes (list EXTRA in data.py)
 DOCS = [dict(name=name, slug=name.replace("_", "-"), pdf=f"{folder}/{folder}_Lecture_Notes.pdf",
-             num=int(name[:2]), title=title, line=line)
+             num=int(name[:2]), title=title, line=line, extra=str(int(name[:2])) in da.EXTRA)
         for name, folder, title, line, _ in da.TOPICS]
+EXTRA_TAG = '<span class="extra">extra</span>'
+XBOX = '  <p class="xbox"><strong>Extra topic: not in the lecture notes.</strong> Check the exam announcement before you learn it.</p>\n'
 
 FAVICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E"
            "%3Crect width='64' height='64' rx='14' fill='%2314365d'/%3E"
@@ -58,6 +61,7 @@ CSS = """\
   --bg: #f5f7fa; --card: #ffffff; --ink: #1b2430; --muted: #556270; --line: #dbe2ea;
   --navy: #14365d; --link: #1f5fa8; --btn: #14365d; --soft: #eef3f9;
   --now: #b45f00; --read: #1d62b5; --good: #15803d; --bad: #c62828;
+  --extra: #6b3fa0; --extra-bg: #6b3fa0; --extra-soft: #f3eefa;
   --paper: 0 1px 3px rgba(20,40,70,.14), 0 6px 16px rgba(20,40,70,.08);
 }
 @media (prefers-color-scheme: dark) {
@@ -65,6 +69,7 @@ CSS = """\
     --bg: #0e151d; --card: #16202b; --ink: #e6edf3; --muted: #a3b3c2; --line: #2a3747;
     --navy: #0b2440; --link: #8cc4ff; --btn: #2f6db3; --soft: #1b2733;
     --now: #ffb45e; --read: #8cc4ff; --good: #6fd693; --bad: #ff9a94;
+    --extra: #cbb0f5; --extra-bg: #7b4fb5; --extra-soft: #221c33;
     --paper: 0 0 0 1px #2a3747;
   }
 }
@@ -104,6 +109,12 @@ h2 { font-size: 1.35rem; margin: 0 0 14px; }
               font-size: .9rem; color: var(--muted); }
 .card .read { margin-left: auto; background: var(--btn); color: #fff; font-weight: 600;
               padding: 6px 14px; border-radius: 8px; }
+.extra { flex: none; display: inline-block; background: var(--extra-bg); color: #fff; font-size: .74rem; font-weight: 700;
+         line-height: 1.5; padding: 0 8px; border-radius: 6px; white-space: nowrap; }
+.card.x { border-color: var(--extra); } .card.x .num { background: var(--extra-soft); color: var(--extra); }
+.card .head .extra { margin-left: auto; }
+#extra-topics { color: var(--extra); margin-bottom: 4px; }
+.under { margin: 0 0 14px; }
 .box { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 20px; }
 .box h2 { margin-bottom: 8px; }
 .box p { margin: 6px 0; }
@@ -152,6 +163,11 @@ footer p { margin: 6px 0; }
 .toc .prob a { padding-left: 14px; font-size: .95rem; }
 .pill { display: inline-block; font-size: .72rem; font-weight: 700; color: var(--now); border: 1px solid currentColor;
         border-radius: 999px; padding: 0 7px; margin-left: 6px; white-space: nowrap; }
+.intro .xbox { margin: 10px 0; padding: 9px 14px; color: var(--ink); font-size: 1rem;
+               background: var(--extra-soft); border: 2px dashed var(--extra); border-radius: 8px; }
+.xbox strong { color: var(--extra); }
+.bar .extra { box-shadow: 0 0 0 1px rgba(255,255,255,.6); }
+.toc .extra { margin-left: 6px; }
 .toc .legend { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); columns: auto; }
 .pages { max-width: 980px; margin: 0 auto; padding: 12px 12px 8px; display: flex; flex-direction: column; gap: 12px; }
 .pg { background: #fff; box-shadow: var(--paper); border-radius: 3px; scroll-margin-top: 60px; }
@@ -284,7 +300,8 @@ def contents(pdf, strips):
         y = max(0.0, min(100.0, (y - 3 - r.y0) / r.height * 100))
         m = re.match(r"Problem (\d+)\.(\d+): (.*)", text)
         if m:
-            out.append(("prob", f"{m[1]}.{m[2]} {m[3]}", page, y, f"problem-{m[1]}-{m[2]}"))
+            name = m[3].removesuffix(" (extra)")                        # the PDF bookmark says it in words, the page with a label
+            out.append(("prob", f"{m[1]}.{m[2]} {name}", page, y, f"problem-{m[1]}-{m[2]}"))
         else:
             sec += 1
             out.append(("sec", text, page, y, f"part-{sec}"))
@@ -297,17 +314,18 @@ def reader_html(doc, toc, sizes, prev_doc, next_doc):
     exams = {}
     for ex, q, _, _, prob in da.EXAMS:
         exams.setdefault(prob, []).append(f"Trial Exam {ex}, {q}")
-    out = [head(f"{num} · {title} – CMPE371 notes", f"CMPE371 Analysis of Algorithms study notes. {title}: {doc['line']}", "style.css")]
+    out = [head(f"{num} · {title}{' (extra)' if doc['extra'] else ''} – CMPE371 notes",
+                f"CMPE371 Analysis of Algorithms study notes. {'Extra topic, not in the lecture notes. ' if doc['extra'] else ''}{title}: {doc['line']}", "style.css")]
     out.append(f"""<body>
 <header class="bar"><div class="wrap">
   <a class="back" href="../index.html">‹ All topics</a>
-  <span class="title">{num} · {e(title)}</span>
+  {EXTRA_TAG if doc["extra"] else ""}<span class="title">{num} · {e(title)}</span>
   <a class="btn" href="#contents">Contents</a>
   <a class="btn" href="../{url(doc['pdf'])}" download>PDF</a>
 </div></header>
 <div class="intro">
   <h1>{num} · {e(title)}</h1>
-  <p>{n_pages} pages. On a phone, turn it sideways or pinch to zoom.</p>
+{XBOX if doc["extra"] else ""}  <p>{n_pages} pages. On a phone, turn it sideways or pinch to zoom.</p>
 </div>
 <nav class="toc" id="contents" aria-label="Contents">
   <h2>Contents</h2>
@@ -315,7 +333,8 @@ def reader_html(doc, toc, sizes, prev_doc, next_doc):
 """)
     for kind, text, page, _, tid in toc:
         pills = exams.get(text.split()[0], []) if kind == "prob" and "Trial Exam" not in text else []
-        out.append(f'    <li class="{kind}"><a href="#{tid}"><span class="n">{e(text)}' + "".join(f' <span class="pill">{e(x)}</span>' for x in pills)
+        label = ' <span class="extra">not in the lecture notes</span>' if kind == "prob" and text.split()[0] in da.EXTRA else ""
+        out.append(f'    <li class="{kind}"><a href="#{tid}"><span class="n">{e(text)}{label}' + "".join(f' <span class="pill">{e(x)}</span>' for x in pills)
                    + f'</span><span class="p">{page}</span></a></li>\n')
     out.append("  </ul>\n")
     if num >= 7:
@@ -331,21 +350,21 @@ def reader_html(doc, toc, sizes, prev_doc, next_doc):
                    + f'</div><span class="no" aria-hidden="true">{i}</span></div>\n')
     out.append('</main>\n<nav class="pn" aria-label="Other topics">\n')
     if prev_doc:
-        out.append(f'  <a href="{prev_doc["slug"]}.html"><small>‹ Previous</small>{prev_doc["num"]} · {e(prev_doc["title"])}</a>\n')
+        out.append(f'  <a href="{prev_doc["slug"]}.html"><small>‹ Previous</small>{prev_doc["num"]} · {e(prev_doc["title"])}{" " + EXTRA_TAG if prev_doc["extra"] else ""}</a>\n')
     out.append('  <a href="../index.html"><small>Back to</small>All topics</a>\n')
     if next_doc:
-        out.append(f'  <a class="next" href="{next_doc["slug"]}.html"><small>Next ›</small>{next_doc["num"]} · {e(next_doc["title"])}</a>\n')
+        out.append(f'  <a class="next" href="{next_doc["slug"]}.html"><small>Next ›</small>{next_doc["num"]} · {e(next_doc["title"])}{" " + EXTRA_TAG if next_doc["extra"] else ""}</a>\n')
     out.append("</nav>\n</body>\n</html>\n")
     return "".join(out)
 
 
-def card(href, pic, number, title, line, n_pages, button="Read", attr="", kind=""):
+def card(href, pic, number, title, line, n_pages, button="Read", attr="", kind="", extra=False):
     name, w, h = pic
     num = f'<span class="num">{number}</span>' if number else ""
-    return (f'      <a class="card" href="{href}"{attr}>\n'
+    return (f'      <a class="card{" x" if extra else ""}" href="{href}"{attr}>\n'
             f'        <div class="pic{kind}"><img src="notes/img/cards/{name}" width="{w}" height="{h}" alt=""></div>\n'
             f'        <div class="text">\n'
-            f'          <div class="head">{num}<h3>{e(title)}</h3></div>\n'
+            f'          <div class="head">{num}<h3>{e(title)}</h3>{EXTRA_TAG if extra else ""}</div>\n'
             f'          <p>{e(line)}</p>\n'
             f'          <div class="foot"><span>{n_pages} pages</span><span class="read">{button}</span></div>\n'
             f'        </div>\n      </a>\n')
@@ -369,10 +388,20 @@ def exam_rows(known):
 
 
 def home_html(pages, pics, known):
-    cards = "".join(card(f"notes/{d['slug']}.html", pics[d["slug"]], d["num"], d["title"], d["line"], pages[d["slug"]]) for d in DOCS)
+    cards, extra_cards = ("".join(card(f"notes/{d['slug']}.html", pics[d["slug"]], d["num"], d["title"], d["line"], pages[d["slug"]], extra=x)
+                                  for d in DOCS if d["extra"] == x) for x in (False, True))
     n_all, w, h = pics["all"]
-    cards += card(url(ALL_PDF), ("all.webp", w, h), None, "All topics in one PDF", "With a contents list and the table of trial-exam questions.",
+    cards += card(url(ALL_PDF), ("all.webp", w, h), None, "All topics in one PDF", "With a contents list, the table of trial-exam questions and the extra topics.",
                   n_all, "Download", " download", " page")
+    extra_section = f"""
+  <section aria-labelledby="extra-topics">
+    <h2 id="extra-topics">Extra topics: not in the lecture notes</h2>
+    <p class="under">They are not in the slides, not in the class photos and not in the trial exams.
+       Check the exam announcement before you learn them.</p>
+    <div class="grid">
+{extra_cards}    </div>
+  </section>
+""" if extra_cards else ""
     return head("CMPE371 Analysis of Algorithms – study notes",
                 "Study notes for the final topics of CMPE371 Analysis of Algorithms: every method as a picture, step by step, "
                 "with solved class, slide and trial-exam questions. Read them in your browser.",
@@ -395,11 +424,11 @@ def home_html(pages, pics, known):
     <div class="grid">
 {cards}    </div>
   </section>
-
+{extra_section}
   <section class="two">
     <div class="box">
       <h2>What the colours mean</h2>
-      {legend(True, "        ").replace(chr(10) + "</ul>", chr(10) + "      </ul>")}
+      {legend(True, "        ").replace(chr(10) + "</ul>", chr(10) + "        <li>" + EXTRA_TAG + "not in the lecture notes</li>" + chr(10) + "      </ul>")}
     </div>
     <div class="box">
       <h2>Midterm topics</h2>
@@ -420,7 +449,8 @@ def home_html(pages, pics, known):
 <footer>
   <div class="wrap">
     <p>Unofficial study notes, written from the class boards, the notebook, the slides, the exercise decks and the trial exams.
-       Topics 16–18 come from the study book and textbook examples. Every number was computed again by a program.</p>
+       Everything with the label {EXTRA_TAG} is not in the lecture notes: it comes from the study book and textbook examples, or is an own example.
+       Every number was computed again by a program.</p>
   </div>
 </footer>
 

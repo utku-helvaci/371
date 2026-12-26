@@ -113,7 +113,9 @@ So count with the exponent $m$ instead of $n$. Write $S(m)$ for $T(2^m)$. At the
 
 \textbf{And the hidden one:} $T(n)=2\,T(n/2)+n/\lg n$ \src{Ex 12}
 \cfig{05_between}
-$n/\lg n$ is smaller than $n$, but bigger than $n^{0.9}$, $n^{0.99}$, $n^{0.999}$, \ldots\ There is no gap $\varepsilon$: \bad{not Case 1}. And it is not equal to $n$ (or $n$ times $\lg^k n$ with $k\ge0$): \bad{not Case 2}. \src{Adding up the levels gives $\Theta(n\lg\lg n)$.}
+$n/\lg n$ is smaller than $n$, but bigger than $n^{0.9}$, $n^{0.99}$, $n^{0.999}$, \ldots\ There is no gap $\varepsilon$: \bad{not Case 1}. And it is not equal to $n$ (or $n$ times $\lg^k n$ with $k\ge0$): \bad{not Case 2}.
+
+\extranote{Adding up the levels gives $\Theta(n\lg\lg n)$.}
 
 \problem[13cm]{From the tree to the answer}{Tutorial 5, exam question}
 Given is this tree. (a) Which recurrence is it? (b) How many levels? (c) Solve it \textbf{without} the master method.

@@ -3,6 +3,9 @@ import data as da
 
 OUT = {}
 
+# which topics and problems get the violet label "not in the lecture notes" (cmpe371.sty reads this file)
+OUT["00_extra"] = "".join(f"\\markextra{{{x}}}%\n" for x in da.EXTRA)
+
 # all topics, one after the other
 OUT["00_inputs"] = "".join(f"\\clearpage\\input{{{name}}}\n" for name, *_ in da.TOPICS)
 

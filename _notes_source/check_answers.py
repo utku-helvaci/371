@@ -2,10 +2,13 @@
 """Checks every example of the notes twice:
   1. against a different, slower method (trying every possibility, or networkx);
   2. against the answer on the board, slide or exam key, where there is one.
+It also checks that every problem that is not from class has the label "not in the lecture notes".
 Run:  python3 check_answers.py      (needs networkx; stops at the first difference)
 """
 import itertools
 import math
+import re
+from pathlib import Path
 
 import networkx as nx
 
@@ -451,3 +454,32 @@ ok(round(math.factorial(20) / 1e9 / 86400 / 365.25) == 77, "20! at 1e9 per secon
 ok(round(math.log2(4 / 3), 3) == 0.415, "log2(4/3)")
 
 print(f"all {done} checks passed")
+
+
+# ------------------------------------------------------------------ the label "not in the lecture notes" (list EXTRA in data.py)
+def problems(tex):
+    """(title, source) of every \\problem[room]{title}{source} in a topic file"""
+    for m in re.finditer(r"\\problem(?:\[[^\]]*\])?(?=\{)", tex):
+        parts, i = [], m.end()
+        for _ in range(2):
+            j, depth = i, 0
+            while True:
+                depth += {"{": 1, "}": -1}.get(tex[j], 0)
+                j += 1
+                if depth == 0:
+                    break
+            parts.append(tex[i + 1:j - 1])
+            i = j
+        yield tuple(parts)
+
+
+FROM_CLASS = re.compile(r"Lecture \d|slides? |board|notebook|[Ee]xercise deck|Exercises L5|[Tt]utorial|Trial Exam|Assignment")
+count = {"class": 0, "extra": 0}
+for name, *_ in da.TOPICS:
+    num = int(name[:2])
+    for i, (title, source) in enumerate(problems((Path(__file__).parent / f"{name}.tex").read_text(encoding="utf-8")), 1):
+        labelled = str(num) in da.EXTRA or f"{num}.{i}" in da.EXTRA
+        if not labelled and not FROM_CLASS.search(f"{title} {source}"):
+            raise SystemExit(f"Problem {num}.{i} ({source}) is not from class: put it into EXTRA in data.py")
+        count["extra" if labelled else "class"] += 1
+print(f"{count['class']} problems from class, {count['extra']} with the label \"not in the lecture notes\"")
