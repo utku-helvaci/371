@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>18 · Shortest paths – CMPE371 notes</title>
+<meta name="description" content="CMPE371 Analysis of Algorithms study notes. Shortest paths: Dijkstra, Bellman–Ford, the method for graphs without cycles, and Floyd–Warshall, every step drawn.">
+<meta property="og:title" content="18 · Shortest paths – CMPE371 notes">
+<meta property="og:description" content="CMPE371 Analysis of Algorithms study notes. Shortest paths: Dijkstra, Bellman–Ford, the method for graphs without cycles, and Floyd–Warshall, every step drawn.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314365d'/%3E%3Cg stroke='%23ffffff' stroke-width='4'%3E%3Cpath d='M32 17 17 45M32 17 47 45' stroke='%237ddc9a'/%3E%3C/g%3E%3Ccircle cx='32' cy='17' r='8' fill='%23f59a2f'/%3E%3Ccircle cx='17' cy='46' r='8' fill='white'/%3E%3Ccircle cx='47' cy='46' r='8' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="back" href="../index.html">‹ All topics</a>
+  <span class="title">18 · Shortest paths</span>
+  <a class="btn" href="#contents">Contents</a>
+  <a class="btn" href="../18_Shortest_Paths/18_Shortest_Paths_Lecture_Notes.pdf" download>PDF</a>
+</div></header>
+<div class="intro">
+  <h1>18 · Shortest paths</h1>
+  <p>21 pages. On a phone, turn it sideways or pinch to zoom.</p>
+</div>
+<nav class="toc" id="contents" aria-label="Contents">
+  <h2>Contents</h2>
+  <ul>
+    <li class="sec"><a href="#part-1"><span class="n">The idea</span><span class="p">1</span></a></li>
+    <li class="sec"><a href="#part-2"><span class="n">Words and symbols</span><span class="p">1</span></a></li>
+    <li class="sec"><a href="#part-3"><span class="n">Which method do I need?</span><span class="p">2</span></a></li>
+    <li class="sec"><a href="#part-4"><span class="n">Dijkstra: always finish the nearest vertex</span><span class="p">2</span></a></li>
+    <li class="prob"><a href="#problem-18-1"><span class="n">18.1 Five vertices with arrows, every step</span><span class="p">3</span></a></li>
+    <li class="prob"><a href="#problem-18-2"><span class="n">18.2 Nine vertices, no arrows</span><span class="p">4</span></a></li>
+    <li class="prob"><a href="#problem-18-3"><span class="n">18.3 The same graph, start at i</span><span class="p">6</span></a></li>
+    <li class="prob"><a href="#problem-18-4"><span class="n">18.4 Dijkstra is wrong with a negative weight</span><span class="p">7</span></a></li>
+    <li class="sec"><a href="#part-5"><span class="n">Bellman–Ford: all edges, again and again</span><span class="p">7</span></a></li>
+    <li class="prob"><a href="#problem-18-5"><span class="n">18.5 Five vertices, every edge</span><span class="p">8</span></a></li>
+    <li class="prob"><a href="#problem-18-6"><span class="n">18.6 The edges of s come last</span><span class="p">10</span></a></li>
+    <li class="prob"><a href="#problem-18-7"><span class="n">18.7 A negative cycle</span><span class="p">12</span></a></li>
+    <li class="sec"><a href="#part-6"><span class="n">No cycle? Then one pass is enough</span><span class="p">13</span></a></li>
+    <li class="prob"><a href="#problem-18-8"><span class="n">18.8 Six vertices in a line</span><span class="p">13</span></a></li>
+    <li class="prob"><a href="#problem-18-9"><span class="n">18.9 Nine vertices with arrows</span><span class="p">15</span></a></li>
+    <li class="sec"><a href="#part-7"><span class="n">All pairs: Floyd–Warshall</span><span class="p">16</span></a></li>
+    <li class="prob"><a href="#problem-18-10"><span class="n">18.10 Four vertices, every round</span><span class="p">17</span></a></li>
+    <li class="prob"><a href="#problem-18-11"><span class="n">18.11 Five vertices</span><span class="p">18</span></a></li>
+    <li class="prob"><a href="#problem-18-12"><span class="n">18.12 Who can reach whom? (Warshall)</span><span class="p">20</span></a></li>
+    <li class="sec"><a href="#part-8"><span class="n">All methods together</span><span class="p">20</span></a></li>
+  </ul>
+  <ul class="legend">
+    <li><span class="sw now"></span>now</li>
+    <li><span class="sw old"></span>older value we read</li>
+    <li><span class="sw good"></span>taken, answer</li>
+    <li><span class="sw bad"></span>rejected</li>
+  </ul>
+</nav>
+<main class="pages">
+  <div class="pg" id="p1"><div class="im"><img src="img/18-shortest-paths/p01.webp" width="1401" height="1548" alt="Page 1 of 21: The idea; Words and symbols" decoding="async"><span class="t" id="part-1" style="top:19.88%"></span><span class="t" id="part-2" style="top:47.24%"></span></div><span class="no" aria-hidden="true">1</span></div>
+  <div class="pg" id="p2"><div class="im"><img src="img/18-shortest-paths/p02.webp" width="1401" height="1309" alt="Page 2 of 21: Which method do I need?; Dijkstra: always finish the nearest vertex" loading="lazy" decoding="async"><span class="t" id="part-3" style="top:0.84%"></span><span class="t" id="part-4" style="top:34.03%"></span></div><span class="no" aria-hidden="true">2</span></div>
+  <div class="pg" id="p3"><div class="im"><img src="img/18-shortest-paths/p03.webp" width="1401" height="1727" alt="Page 3 of 21: 18.1 Five vertices with arrows, every step" loading="lazy" decoding="async"><span class="t" id="problem-18-1" style="top:0.64%"></span></div><span class="no" aria-hidden="true">3</span></div>
+  <div class="pg" id="p4"><div class="im"><img src="img/18-shortest-paths/p04.webp" width="1401" height="1630" alt="Page 4 of 21: 18.2 Nine vertices, no arrows" loading="lazy" decoding="async"><span class="t" id="problem-18-2" style="top:26.82%"></span></div><span class="no" aria-hidden="true">4</span></div>
+  <div class="pg" id="p5"><div class="im"><img src="img/18-shortest-paths/p05.webp" width="1401" height="1338" alt="Page 5 of 21" loading="lazy" decoding="async"></div><span class="no" aria-hidden="true">5</span></div>
+  <div class="pg" id="p6"><div class="im"><img src="img/18-shortest-paths/p06.webp" width="1401" height="1857" alt="Page 6 of 21: 18.3 The same graph, start at i" loading="lazy" decoding="async"><span class="t" id="problem-18-3" style="top:0.59%"></span></div><span class="no" aria-hidden="true">6</span></div>
+  <div class="pg" id="p7"><div class="im"><img src="img/18-shortest-paths/p07.webp" width="1401" height="1485" alt="Page 7 of 21: 18.4 Dijkstra is wrong with a negative weight; Bellman–Ford: all edges, again and again" loading="lazy" decoding="async"><span class="t" id="problem-18-4" style="top:0.74%"></span><span class="t" id="part-5" style="top:42.25%"></span></div><span class="no" aria-hidden="true">7</span></div>
+  <div class="pg" id="p8"><div class="im"><img src="img/18-shortest-paths/p08.webp" width="1401" height="1710" alt="Page 8 of 21: 18.5 Five vertices, every edge" loading="lazy" decoding="async"><span class="t" id="problem-18-5" style="top:0.64%"></span></div><span class="no" aria-hidden="true">8</span></div>
+  <div class="pg" id="p9"><div class="im"><img src="img/18-shortest-paths/p09.webp" width="1401" height="1713" alt="Page 9 of 21" loading="lazy" decoding="async"></div><span class="no" aria-hidden="true">9</span></div>
+  <div class="pg" id="p10"><div class="im"><img src="img/18-shortest-paths/p10.webp" width="1401" height="1803" alt="Page 10 of 21: 18.6 The edges of s come last" loading="lazy" decoding="async"><span class="t" id="problem-18-6" style="top:24.49%"></span></div><span class="no" aria-hidden="true">10</span></div>
+  <div class="pg" id="p11"><div class="im"><img src="img/18-shortest-paths/p11.webp" width="1401" height="1409" alt="Page 11 of 21" loading="lazy" decoding="async"></div><span class="no" aria-hidden="true">11</span></div>
+  <div class="pg" id="p12"><div class="im"><img src="img/18-shortest-paths/p12.webp" width="1401" height="1827" alt="Page 12 of 21: 18.7 A negative cycle" loading="lazy" decoding="async"><span class="t" id="problem-18-7" style="top:0.60%"></span></div><span class="no" aria-hidden="true">12</span></div>
+  <div class="pg" id="p13"><div class="im"><img src="img/18-shortest-paths/p13.webp" width="1401" height="1585" alt="Page 13 of 21: No cycle? Then one pass is enough; 18.8 Six vertices in a line" loading="lazy" decoding="async"><span class="t" id="part-6" style="top:0.69%"></span><span class="t" id="problem-18-8" style="top:23.94%"></span></div><span class="no" aria-hidden="true">13</span></div>
+  <div class="pg" id="p14"><div class="im"><img src="img/18-shortest-paths/p14.webp" width="1401" height="1140" alt="Page 14 of 21" loading="lazy" decoding="async"></div><span class="no" aria-hidden="true">14</span></div>
+  <div class="pg" id="p15"><div class="im"><img src="img/18-shortest-paths/p15.webp" width="1401" height="1599" alt="Page 15 of 21: 18.9 Nine vertices with arrows" loading="lazy" decoding="async"><span class="t" id="problem-18-9" style="top:0.69%"></span></div><span class="no" aria-hidden="true">15</span></div>
+  <div class="pg" id="p16"><div class="im"><img src="img/18-shortest-paths/p16.webp" width="1401" height="1718" alt="Page 16 of 21: All pairs: Floyd–Warshall" loading="lazy" decoding="async"><span class="t" id="part-7" style="top:51.22%"></span></div><span class="no" aria-hidden="true">16</span></div>
+  <div class="pg" id="p17"><div class="im"><img src="img/18-shortest-paths/p17.webp" width="1401" height="1651" alt="Page 17 of 21: 18.10 Four vertices, every round" loading="lazy" decoding="async"><span class="t" id="problem-18-10" style="top:21.86%"></span></div><span class="no" aria-hidden="true">17</span></div>
+  <div class="pg" id="p18"><div class="im"><img src="img/18-shortest-paths/p18.webp" width="1401" height="1835" alt="Page 18 of 21: 18.11 Five vertices" loading="lazy" decoding="async"><span class="t" id="problem-18-11" style="top:45.15%"></span></div><span class="no" aria-hidden="true">18</span></div>
+  <div class="pg" id="p19"><div class="im"><img src="img/18-shortest-paths/p19.webp" width="1401" height="1659" alt="Page 19 of 21" loading="lazy" decoding="async"></div><span class="no" aria-hidden="true">19</span></div>
+  <div class="pg" id="p20"><div class="im"><img src="img/18-shortest-paths/p20.webp" width="1401" height="1553" alt="Page 20 of 21: 18.12 Who can reach whom? (Warshall); All methods together" loading="lazy" decoding="async"><span class="t" id="problem-18-12" style="top:0.71%"></span><span class="t" id="part-8" style="top:72.16%"></span></div><span class="no" aria-hidden="true">20</span></div>
+  <div class="pg" id="p21"><div class="im"><img src="img/18-shortest-paths/p21.webp" width="1401" height="709" alt="Page 21 of 21" loading="lazy" decoding="async"></div><span class="no" aria-hidden="true">21</span></div>
+</main>
+<nav class="pn" aria-label="Other topics">
+  <a href="17-topological-sort.html"><small>‹ Previous</small>17 · Topological sort</a>
+  <a href="../index.html"><small>Back to</small>All topics</a>
+</nav>
+</body>
+</html>

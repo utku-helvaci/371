@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>16 · Huffman codes – CMPE371 notes</title>
+<meta name="description" content="CMPE371 Analysis of Algorithms study notes. Huffman codes: Short codes for frequent letters: join the two smallest, step by step. Then read a coded text.">
+<meta property="og:title" content="16 · Huffman codes – CMPE371 notes">
+<meta property="og:description" content="CMPE371 Analysis of Algorithms study notes. Huffman codes: Short codes for frequent letters: join the two smallest, step by step. Then read a coded text.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314365d'/%3E%3Cg stroke='%23ffffff' stroke-width='4'%3E%3Cpath d='M32 17 17 45M32 17 47 45' stroke='%237ddc9a'/%3E%3C/g%3E%3Ccircle cx='32' cy='17' r='8' fill='%23f59a2f'/%3E%3Ccircle cx='17' cy='46' r='8' fill='white'/%3E%3Ccircle cx='47' cy='46' r='8' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="back" href="../index.html">‹ All topics</a>
+  <span class="title">16 · Huffman codes</span>
+  <a class="btn" href="#contents">Contents</a>
+  <a class="btn" href="../16_Huffman_Codes/16_Huffman_Codes_Lecture_Notes.pdf" download>PDF</a>
+</div></header>
+<div class="intro">
+  <h1>16 · Huffman codes</h1>
+  <p>10 pages. On a phone, turn it sideways or pinch to zoom.</p>
+</div>
+<nav class="toc" id="contents" aria-label="Contents">
+  <h2>Contents</h2>
+  <ul>
+    <li class="sec"><a href="#part-1"><span class="n">The idea</span><span class="p">1</span></a></li>
+    <li class="sec"><a href="#part-2"><span class="n">Words</span><span class="p">1</span></a></li>
+    <li class="sec"><a href="#part-3"><span class="n">The method</span><span class="p">2</span></a></li>
+    <li class="prob"><a href="#problem-16-1"><span class="n">16.1 Five letters, every step</span><span class="p">3</span></a></li>
+    <li class="prob"><a href="#problem-16-2"><span class="n">16.2 Read a coded text, bit by bit</span><span class="p">4</span></a></li>
+    <li class="prob"><a href="#problem-16-3"><span class="n">16.3 Six letters</span><span class="p">6</span></a></li>
+    <li class="prob"><a href="#problem-16-4"><span class="n">16.4 Six letters, to practise</span><span class="p">7</span></a></li>
+    <li class="prob"><a href="#problem-16-5"><span class="n">16.5 Start with a word: MISSISSIPPI</span><span class="p">9</span></a></li>
+    <li class="prob"><a href="#problem-16-6"><span class="n">16.6 Is it a prefix code?</span><span class="p">10</span></a></li>
+    <li class="sec"><a href="#part-4"><span class="n">Why is the greedy choice right?</span><span class="p">10</span></a></li>
+  </ul>
+  <ul class="legend">
+    <li><span class="sw now"></span>now</li>
+    <li><span class="sw old"></span>older value we read</li>
+    <li><span class="sw good"></span>taken, answer</li>
+    <li><span class="sw bad"></span>rejected</li>
+  </ul>
+</nav>
+<main class="pages">
+  <div class="pg" id="p1"><div class="im"><img src="img/16-huffman/p01.webp" width="1401" height="1586" alt="Page 1 of 10: The idea; Words" decoding="async"><span class="t" id="part-1" style="top:19.40%"></span><span class="t" id="part-2" style="top:41.21%"></span></div><span class="no" aria-hidden="true">1</span></div>
+  <div class="pg" id="p2"><div class="im"><img src="img/16-huffman/p02.webp" width="1401" height="1328" alt="Page 2 of 10: The method" loading="lazy" decoding="async"><span class="t" id="part-3" style="top:0.83%"></span></div><span class="no" aria-hidden="true">2</span></div>
+  <div class="pg" id="p3"><div class="im"><img src="img/16-huffman/p03.webp" width="1401" height="1086" alt="Page 3 of 10: 16.1 Five letters, every step" loading="lazy" decoding="async"><span class="t" id="problem-16-1" style="top:1.01%"></span></div><span class="no" aria-hidden="true">3</span></div>
+  <div class="pg" id="p4"><div class="im"><img src="img/16-huffman/p04.webp" width="1401" height="1608" alt="Page 4 of 10: 16.2 Read a coded text, bit by bit" loading="lazy" decoding="async"><span class="t" id="problem-16-2" style="top:56.05%"></span></div><span class="no" aria-hidden="true">4</span></div>
+  <div class="pg" id="p5"><div class="im"><img src="img/16-huffman/p05.webp" width="1401" height="1186" alt="Page 5 of 10" loading="lazy" decoding="async"></div><span class="no" aria-hidden="true">5</span></div>
+  <div class="pg" id="p6"><div class="im"><img src="img/16-huffman/p06.webp" width="1401" height="1480" alt="Page 6 of 10: 16.3 Six letters" loading="lazy" decoding="async"><span class="t" id="problem-16-3" style="top:0.74%"></span></div><span class="no" aria-hidden="true">6</span></div>
+  <div class="pg" id="p7"><div class="im"><img src="img/16-huffman/p07.webp" width="1401" height="1819" alt="Page 7 of 10: 16.4 Six letters, to practise" loading="lazy" decoding="async"><span class="t" id="problem-16-4" style="top:43.42%"></span></div><span class="no" aria-hidden="true">7</span></div>
+  <div class="pg" id="p8"><div class="im"><img src="img/16-huffman/p08.webp" width="1401" height="1374" alt="Page 8 of 10" loading="lazy" decoding="async"></div><span class="no" aria-hidden="true">8</span></div>
+  <div class="pg" id="p9"><div class="im"><img src="img/16-huffman/p09.webp" width="1401" height="1873" alt="Page 9 of 10: 16.5 Start with a word: MISSISSIPPI" loading="lazy" decoding="async"><span class="t" id="problem-16-5" style="top:0.59%"></span></div><span class="no" aria-hidden="true">9</span></div>
+  <div class="pg" id="p10"><div class="im"><img src="img/16-huffman/p10.webp" width="1401" height="1702" alt="Page 10 of 10: 16.6 Is it a prefix code?; Why is the greedy choice right?" loading="lazy" decoding="async"><span class="t" id="problem-16-6" style="top:0.64%"></span><span class="t" id="part-4" style="top:29.35%"></span></div><span class="no" aria-hidden="true">10</span></div>
+</main>
+<nav class="pn" aria-label="Other topics">
+  <a href="15-minimum-spanning-trees.html"><small>‹ Previous</small>15 · Minimum spanning trees</a>
+  <a href="../index.html"><small>Back to</small>All topics</a>
+  <a class="next" href="17-topological-sort.html"><small>Next ›</small>17 · Topological sort</a>
+</nav>
+</body>
+</html>
