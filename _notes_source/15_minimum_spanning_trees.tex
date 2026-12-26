@@ -108,8 +108,9 @@ Blue = the cut. Orange = the cheapest edge of the cut. Green = already in the tr
 What grows? & many small trees, they join later & one tree\\
 Which edge next? & the cheapest edge of the \textbf{whole graph} & the cheapest edge of the \textbf{cut}\\
 Cycle check? & \textbf{yes}, every time & not needed\\
-Time & $\Theta(|V|+|E|\lg|E|)$: mostly the sorting & $O(|V|^2)$, or $O(|E|\lg|V|)$ with a heap (study book)\\\bottomrule
+Time & $\Theta(|V|+|E|\lg|E|)$: mostly the sorting & $O(|V|^2)$, or $O(|E|\lg|V|)$ with a heap\\\bottomrule
 \end{tabular}
+\par\vspace{1mm}\extranote{the time of Prim. It is from the study book.}
 \end{keybox}
 
 Both are \textbf{greedy}: they always take the best edge now. For the MST this is proven to be optimal.

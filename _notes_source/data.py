@@ -249,6 +249,11 @@ TOPICS = [
      "Dijkstra, Bellman–Ford, the method for graphs without cycles, and Floyd–Warshall, every step drawn.", "18_card"),
 ]
 
+# ------------------------------------------------------------ extra = not in the lecture notes: topics ("16") and single problems ("6.6")
+# They get the violet label in the PDFs and on the website. Is one of them shown in class later? Take it out here, name the
+# class source in the .tex file and build again. (Short remarks that are not from class: \extranote in the .tex file.)
+EXTRA = ["16", "17", "18", "6.6", "7.5"]
+
 # ------------------------------------------------------------ where is a trial-exam question solved?  (exam, question, what, formula, problem)
 EXAMS = [
     (1, "Q4", "Master method", "T(n)=4\\,T(n/2)+n^{1.5}", "5.2"),

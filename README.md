@@ -9,6 +9,8 @@ The notes cover the final exam topics: the master method and everything after it
 - Tables (coin row, matrix chain, LCS, knapsack, rod cutting): filled step by step in every problem. Then the finished table and how to read the answer from it.
 - Greedy, BFS, DFS, Kruskal, Prim, Huffman, topological sort, shortest paths: the picture is drawn again at every step. In the longer Bellman–Ford examples the important steps are pictures, and a table shows all of them.
 
+> **Extra = not in the lecture notes.** Topics 16, 17 and 18 and Problems 6.6 and 7.5 are not in the slides, not in the class photos and not in the trial exams. They have a violet label in the PDFs and on the website, and so do three short remarks (topics 5, 11 and 15). All other problems come from the course files or the class photos. Check the exam announcement before you learn the extra topics.
+
 ## Folders
 
 | Folder | Topic | Pages | Solved problems | Class photos |
@@ -27,13 +29,18 @@ The notes cover the final exam topics: the master method and everything after it
 | `11_Rod_Cutting` | Where to cut a rod; when dynamic programming works | 7 | 4 | 12 (7 Dec, notebook) |
 | `12_Greedy` | Activity selection, fractional knapsack | 14 | 7 | 18 (7 and 8 Dec, notebook) |
 | `13_Graphs_and_BFS` | Graph words, how to store a graph, breadth-first search | 11 | 6 | 6 (15 Dec, notebook) |
-| `14_DFS` | Depth-first search, start and finish times, edge types | 15 | 6 | 8 (15 Dec, notebook) |
+| `14_DFS` | Depth-first search, start and finish times, the DFS forest | 15 | 6 | 8 (15 Dec, notebook) |
 | `15_Minimum_Spanning_Trees` | Kruskal and Prim | 11 | 6 | 12 (21 Dec, notebook) |
-| `16_Huffman_Codes` | Short codes for frequent letters; reading a coded text | 10 | 6 | none |
-| `17_Topological_Sort` | Tasks in the right order: with DFS, or by counting arrows | 11 | 6 | none |
-| `18_Shortest_Paths` | Dijkstra, Bellman–Ford, graphs without cycles, Floyd–Warshall | 21 | 12 | none |
 
-Topics 16, 17 and 18 are not in this year's slides or photos. Their notes come from the study book and the examples of the textbook (CLRS), so their folders have only the PDF. Check the exam announcement.
+**Extra topics: not in the lecture notes**
+
+| Folder | Topic | Pages | Solved problems |
+|---|---|---|---|
+| `16_Huffman_Codes` | Short codes for frequent letters; reading a coded text | 10 | 6 |
+| `17_Topological_Sort` | Tasks in the right order: with DFS, or by counting arrows | 11 | 6 |
+| `18_Shortest_Paths` | Dijkstra, Bellman–Ford, graphs without cycles, Floyd–Warshall | 21 | 12 |
+
+The notes of the extra topics come from the study book and the examples of the textbook (CLRS), so these folders have only the PDF.
 
 Inside a topic folder:
 
@@ -49,6 +56,7 @@ Inside a topic folder:
 | Blue | an older value we read |
 | Green | taken, tree edge, answer |
 | Red | not possible, rejected |
+| Violet | extra: not in the lecture notes |
 
 In a graph, a white vertex is not found yet, a gray one is found but still open, a black one is finished. Topic 5 has its own colours: the first box of Problem 5.1 explains them. Topic 18 explains its pictures in section 3.
 
@@ -112,7 +120,7 @@ The whole file is in the first topic. The other topics have a small PDF with the
 
 Four photos show more than one topic, so they are in each of those folders: board `1.jpg` (5 and 6), board `IMG_20261208_114204.jpg` (7, 10 and 12), notebook `IMG_20261208_114246.jpg` (10 and 12), notebook `WhatsApp Image 2026-12-14 at 11.21.49-2.jpeg` (10 and 12).
 
-## Not in the notes
+## What these notes leave out
 
 - The other extra topics of the study book (backtracking, branch and bound, maximum flow and more): they are not in this year's slides or photos.
 - The directed graph A–L on notebook page `15_Minimum_Spanning_Trees/Class_Photos/Notebook/IMG_20261226_034826.jpg`: there is no question with it.
@@ -123,8 +131,8 @@ Four photos show more than one topic, so they are in each of those folders: boar
 Everything is in `_notes_source/`:
 
 - `NN_topic.tex`: the text of one topic. `cmpe371.sty`: the look.
-- `data.py`: the numbers and graphs of every problem. `algos.py` runs the algorithms, and the `gen_*.py` files draw each step from the result.
-- `check_answers.py`: checks the answers with a second method (try everything, or the networkx library) and against the answer on the board, on the slide or in the study book, where there is one (356 checks).
+- `data.py`: the numbers and graphs of every problem. Its list `EXTRA` says which topics and problems get the violet label. `algos.py` runs the algorithms, and the `gen_*.py` files draw each step from the result.
+- `check_answers.py`: checks the answers with a second method (try everything, or the networkx library) and against the answer on the board, on the slide or in the study book, where there is one (356 checks). It also stops if a problem that is not from class has no violet label.
 - `make_site.py`: makes `index.html` and `notes/` from the PDFs.
 
-`./build.sh` does all of it (about 6 minutes); `./build.sh 14_dfs` rebuilds one topic, the all-topics PDF and the website. It needs TeX Live, poppler (`pdfinfo`) and Python with networkx, PyMuPDF and Pillow. After a rebuild, commit `index.html` and `notes/` together with the PDFs.
+`./build.sh` does all of it (6 to 8 minutes); `./build.sh 14_dfs` rebuilds one topic, the all-topics PDF and the website. It needs TeX Live, poppler (`pdfinfo`) and Python with networkx, PyMuPDF and Pillow. After a rebuild, commit `index.html` and `notes/` together with the PDFs.

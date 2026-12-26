@@ -2,6 +2,7 @@
   --bg: #f5f7fa; --card: #ffffff; --ink: #1b2430; --muted: #556270; --line: #dbe2ea;
   --navy: #14365d; --link: #1f5fa8; --btn: #14365d; --soft: #eef3f9;
   --now: #b45f00; --read: #1d62b5; --good: #15803d; --bad: #c62828;
+  --extra: #6b3fa0; --extra-bg: #6b3fa0; --extra-soft: #f3eefa;
   --paper: 0 1px 3px rgba(20,40,70,.14), 0 6px 16px rgba(20,40,70,.08);
 }
 @media (prefers-color-scheme: dark) {
@@ -9,6 +10,7 @@
     --bg: #0e151d; --card: #16202b; --ink: #e6edf3; --muted: #a3b3c2; --line: #2a3747;
     --navy: #0b2440; --link: #8cc4ff; --btn: #2f6db3; --soft: #1b2733;
     --now: #ffb45e; --read: #8cc4ff; --good: #6fd693; --bad: #ff9a94;
+    --extra: #cbb0f5; --extra-bg: #7b4fb5; --extra-soft: #221c33;
     --paper: 0 0 0 1px #2a3747;
   }
 }
@@ -48,6 +50,12 @@ h2 { font-size: 1.35rem; margin: 0 0 14px; }
               font-size: .9rem; color: var(--muted); }
 .card .read { margin-left: auto; background: var(--btn); color: #fff; font-weight: 600;
               padding: 6px 14px; border-radius: 8px; }
+.extra { flex: none; display: inline-block; background: var(--extra-bg); color: #fff; font-size: .74rem; font-weight: 700;
+         line-height: 1.5; padding: 0 8px; border-radius: 6px; white-space: nowrap; }
+.card.x { border-color: var(--extra); } .card.x .num { background: var(--extra-soft); color: var(--extra); }
+.card .head .extra { margin-left: auto; }
+#extra-topics { color: var(--extra); margin-bottom: 4px; }
+.under { margin: 0 0 14px; }
 .box { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 20px; }
 .box h2 { margin-bottom: 8px; }
 .box p { margin: 6px 0; }
@@ -96,6 +104,11 @@ footer p { margin: 6px 0; }
 .toc .prob a { padding-left: 14px; font-size: .95rem; }
 .pill { display: inline-block; font-size: .72rem; font-weight: 700; color: var(--now); border: 1px solid currentColor;
         border-radius: 999px; padding: 0 7px; margin-left: 6px; white-space: nowrap; }
+.intro .xbox { margin: 10px 0; padding: 9px 14px; color: var(--ink); font-size: 1rem;
+               background: var(--extra-soft); border: 2px dashed var(--extra); border-radius: 8px; }
+.xbox strong { color: var(--extra); }
+.bar .extra { box-shadow: 0 0 0 1px rgba(255,255,255,.6); }
+.toc .extra { margin-left: 6px; }
 .toc .legend { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); columns: auto; }
 .pages { max-width: 980px; margin: 0 auto; padding: 12px 12px 8px; display: flex; flex-direction: column; gap: 12px; }
 .pg { background: #fff; box-shadow: var(--paper); border-radius: 3px; scroll-margin-top: 60px; }

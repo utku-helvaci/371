@@ -5,7 +5,9 @@
 \hypersetup{pdftitle={CMPE371 - all final exam topics}}
 \makeatletter
 \renewcommand{\theHsection}{\topicnumber.\arabic{section}}
-\renewcommand{\topichook}{\setcounter{section}{0}\phantomsection\addcontentsline{toc}{part}{\topicnumber\texorpdfstring{\enspace}{ }\topicname}}
+\renewcommand{\topichook}{\setcounter{section}{0}\phantomsection\ifextratopic
+  \addcontentsline{toc}{part}{\topicnumber\texorpdfstring{\enspace}{ }\topicname\texorpdfstring{\enspace\extralabel{not in the lecture notes}}{ (extra: not in the lecture notes)}}\else
+  \addcontentsline{toc}{part}{\topicnumber\texorpdfstring{\enspace}{ }\topicname}\fi}
 \newcommand{\tocline}[3]{\par{\noindent#1\parbox[t]{\dimexpr\linewidth-8mm}{\raggedright\hangindent=1.5em #2\strut}\hfill #3\par}}
 \renewcommand*\l@part[2]{\par\vspace{2.4mm}\tocline{\small\bfseries}{#1}{#2}\nopagebreak\vspace{.4mm}}      % a heading stays with its first problem
 \renewcommand*\l@section[2]{}
@@ -14,7 +16,7 @@
 \begin{document}
 \pagestyle{plain}\vspace*{-14mm}
 \begin{tcolorbox}[enhanced,colback=c-head,colframe=c-head,coltext=white,arc=2mm,boxrule=0pt,left=5mm,right=5mm,top=3.5mm,bottom=3.5mm,after skip=2mm]
-  {\footnotesize CMPE371 Analysis of Algorithms \,\textperiodcentered\, 2026--27 Fall}\par\vspace{1mm}
+  {\footnotesize CMPE371 Analysis of Algorithms \,\textperiodcentered\, 2026--27 Fall\hfill\extralabel[colframe=white,boxrule=.5pt]{extra}\enspace not in the lecture notes}\par\vspace{1mm}
   {\LARGE\bfseries Final exam topics, all in one}\par\vspace{1mm}{\normalsize Every method as a picture, step by step, with solved problems.}
 \end{tcolorbox}
 \setlength{\columnsep}{9mm}
@@ -38,7 +40,8 @@
 \tikz[baseline=(v.base)]\node[gG](v){A}; & gray: found, still open\\[1.5mm]
 \tikz[baseline=.5mm]\draw[draw=c-good,fill=c-goodbg,line width=1pt](0,0)rectangle(.6,.32); & \good{green}: taken, tree edge, answer &
 \tikz[baseline=(v.base)]\node[gB](v){A}; & black: finished\\[1.5mm]
-\tikz[baseline=.5mm]\draw[draw=c-bad,fill=c-badbg,line width=1pt](0,0)rectangle(.6,.32); & \bad{red}: not possible, rejected & &\\
+\tikz[baseline=.5mm]\draw[draw=c-bad,fill=c-badbg,line width=1pt](0,0)rectangle(.6,.32); & \bad{red}: not possible, rejected &
+\extralabel{extra} & \textcolor{c-extra}{\textbf{violet}}: not in the lecture notes\\
 \end{tabular}
 
 \clearpage\pagestyle{fancy}
