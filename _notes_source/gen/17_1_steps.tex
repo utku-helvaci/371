@@ -1,0 +1,460 @@
+\begin{steps}{3}
+\step{Time 1: A starts}{\begin{tikzpicture}[]
+\node[gG](nA) at (0.000,1.411){A};
+\node[gW](nB) at (0.000,0.000){B};
+\node[gW](nC) at (1.577,1.411){C};
+\node[gW](nD) at (1.577,0.000){D};
+\node[gW](nE) at (3.154,1.411){E};
+\node[gW](nF) at (3.154,0.000){F};
+\node[gW](nG) at (4.565,0.705){G};
+\path (-0.33,-0.68) (4.89,2.09);
+\node[ring] at (nA){};
+\draw[gd] (nA) --  (nC);
+\draw[gd] (nB) --  (nC);
+\draw[gd] (nB) --  (nD);
+\draw[gd] (nC) --  (nE);
+\draw[gd] (nD) --  (nE);
+\draw[gd] (nD) --  (nF);
+\draw[gd] (nE) --  (nG);
+\draw[gd] (nF) --  (nG);
+\node[gl,above=1.15mm of nA]{1/};
+\end{tikzpicture}\par\vspace{.6mm}\begin{tikzpicture}[baseline=-0.6mm]
+\node[anchor=east,font=\footnotesize\bfseries,text=c-mute] at (-0.08,0){Stack};
+\node[draw=c-now,line width=1.1pt,fill=c-nowbg,font=\bfseries\footnotesize,minimum size=4mm,inner sep=0pt] at (0.22,0){A};
+\end{tikzpicture}\par\vspace{.8mm}\begin{tikzpicture}[baseline=-0.6mm]
+\node[anchor=east,font=\footnotesize\bfseries,text=c-mute] at (-0.08,0){List};
+\node[anchor=west,font=\footnotesize\itshape,text=c-mute,inner sep=1pt] at (0.00,0){empty};
+\end{tikzpicture}\capt{Start at A.}}
+\step{Time 2: C starts}{\begin{tikzpicture}[]
+\node[gG](nA) at (0.000,1.411){A};
+\node[gW](nB) at (0.000,0.000){B};
+\node[gG](nC) at (1.577,1.411){C};
+\node[gW](nD) at (1.577,0.000){D};
+\node[gW](nE) at (3.154,1.411){E};
+\node[gW](nF) at (3.154,0.000){F};
+\node[gW](nG) at (4.565,0.705){G};
+\path (-0.33,-0.68) (4.89,2.09);
+\node[ring] at (nC){};
+\draw[gdnow] (nA) --  (nC);
+\draw[gd] (nB) --  (nC);
+\draw[gd] (nB) --  (nD);
+\draw[gd] (nC) --  (nE);
+\draw[gd] (nD) --  (nE);
+\draw[gd] (nD) --  (nF);
+\draw[gd] (nE) --  (nG);
+\draw[gd] (nF) --  (nG);
+\node[gl,above=1.15mm of nA]{1/};
+\node[gl,above=1.15mm of nC]{2/};
+\end{tikzpicture}\par\vspace{.6mm}\begin{tikzpicture}[baseline=-0.6mm]
+\node[anchor=east,font=\footnotesize\bfseries,text=c-mute] at (-0.08,0){Stack};
+\node[draw=c-mute,fill=c-gray!55,font=\bfseries\footnotesize,minimum size=4mm,inner sep=0pt] at (0.22,0){A};
+\node[draw=c-now,line width=1.1pt,fill=c-nowbg,font=\bfseries\footnotesize,minimum size=4mm,inner sep=0pt] at (0.66,0){C};
+\end{tikzpicture}\par\vspace{.8mm}\begin{tikzpicture}[baseline=-0.6mm]
+\node[anchor=east,font=\footnotesize\bfseries,text=c-mute] at (-0.08,0){List};
+\node[anchor=west,font=\footnotesize\itshape,text=c-mute,inner sep=1pt] at (0.00,0){empty};
+\end{tikzpicture}\capt{A $\rightarrow$ C: C is white, go in.}}
+\step{Time 3: E starts}{\begin{tikzpicture}[]
+\node[gG](nA) at (0.000,1.411){A};
+\node[gW](nB) at (0.000,0.000){B};
+\node[gG](nC) at (1.577,1.411){C};
+\node[gW](nD) at (1.577,0.000){D};
+\node[gG](nE) at (3.154,1.411){E};
+\node[gW](nF) at (3.154,0.000){F};
+\node[gW](nG) at (4.565,0.705){G};
+\path (-0.33,-0.68) (4.89,2.09);
+\node[ring] at (nE){};
+\draw[gdtree] (nA) --  (nC);
+\draw[gd] (nB) --  (nC);
+\draw[gd] (nB) --  (nD);
+\draw[gdnow] (nC) --  (nE);
+\draw[gd] (nD) --  (nE);
+\draw[gd] (nD) --  (nF);
+\draw[gd] (nE) --  (nG);
+\draw[gd] (nF) --  (nG);
+\node[gl,above=1.15mm of nA]{1/};
+\node[gl,above=1.15mm of nC]{2/};
+\node[gl,above=1.15mm of nE]{3/};
+\end{tikzpicture}\par\vspace{.6mm}\begin{tikzpicture}[baseline=-0.6mm]
+\node[anchor=east,font=\footnotesize\bfseries,text=c-mute] at (-0.08,0){Stack};
+\node[draw=c-mute,fill=c-gray!55,font=\bfseries\footnotesize,minimum size=4mm,inner sep=0pt] at (0.22,0){A};
+\node[draw=c-mute,fill=c-gray!55,font=\bfseries\footnotesize,minimum size=4mm,inner sep=0pt] at (0.66,0){C};
+\node[draw=c-now,line width=1.1pt,fill=c-nowbg,font=\bfseries\footnotesize,minimum size=4mm,inner sep=0pt] at (1.10,0){E};
+\end{tikzpicture}\par\vspace{.8mm}\begin{tikzpicture}[baseline=-0.6mm]
+\node[anchor=east,font=\footnotesize\bfseries,text=c-mute] at (-0.08,0){List};
+\node[anchor=west,font=\footnotesize\itshape,text=c-mute,inner sep=1pt] at (0.00,0){empty};
+\end{tikzpicture}\capt{C $\rightarrow$ E: E is white, go in.}}
+\step{Time 4: G starts}{\begin{tikzpicture}[]
+\node[gG](nA) at (0.000,1.411){A};
+\node[gW](nB) at (0.000,0.000){B};
+\node[gG](nC) at (1.577,1.411){C};
+\node[gW](nD) at (1.577,0.000){D};
+\node[gG](nE) at (3.154,1.411){E};
+\node[gW](nF) at (3.154,0.000){F};
+\node[gG](nG) at (4.565,0.705){G};
+\path (-0.33,-0.68) (4.89,2.09);
+\node[ring] at (nG){};
+\draw[gdtree] (nA) --  (nC);
+\draw[gd] (nB) --  (nC);
+\draw[gd] (nB) --  (nD);
+\draw[gdtree] (nC) --  (nE);
+\draw[gd] (nD) --  (nE);
+\draw[gd] (nD) --  (nF);
+\draw[gdnow] (nE) --  (nG);
+\draw[gd] (nF) --  (nG);
+\node[gl,above=1.15mm of nA]{1/};
+\node[gl,above=1.15mm of nC]{2/};
+\node[gl,above=1.15mm of nE]{3/};
+\node[gl,below=1.15mm of nG]{4/};
+\end{tikzpicture}\par\vspace{.6mm}\begin{tikzpicture}[baseline=-0.6mm]
+\node[anchor=east,font=\footnotesize\bfseries,text=c-mute] at (-0.08,0){Stack};
+\node[draw=c-mute,fill=c-gray!55,font=\bfseries\footnotesize,minimum size=4mm,inner sep=0pt] at (0.22,0){A};
+\node[draw=c-mute,fill=c-gray!55,font=\bfseries\footnotesize,minimum size=4mm,inner sep=0pt] at (0.66,0){C};
+\node[draw=c-mute,fill=c-gray!55,font=\bfseries\footnotesize,minimum size=4mm,inner sep=0pt] at (1.10,0){E};
+\node[draw=c-now,line width=1.1pt,fill=c-nowbg,font=\bfseries\footnotesize,minimum size=4mm,inner sep=0pt] at (1.54,0){G};
+\end{tikzpicture}\par\vspace{.8mm}\begin{tikzpicture}[baseline=-0.6mm]
+\node[anchor=east,font=\footnotesize\bfseries,text=c-mute] at (-0.08,0){List};
+\node[anchor=west,font=\footnotesize\itshape,text=c-mute,inner sep=1pt] at (0.00,0){empty};
+\end{tikzpicture}\capt{E $\rightarrow$ G: G is white, go in.}}
+\step{Time 5: G ends}{\begin{tikzpicture}[]
+\node[gG](nA) at (0.000,1.411){A};
+\node[gW](nB) at (0.000,0.000){B};
+\node[gG](nC) at (1.577,1.411){C};
+\node[gW](nD) at (1.577,0.000){D};
+\node[gG](nE) at (3.154,1.411){E};
+\node[gW](nF) at (3.154,0.000){F};
+\node[gB](nG) at (4.565,0.705){G};
+\path (-0.33,-0.68) (4.89,2.09);
+\node[ring] at (nG){};
+\draw[gdtree] (nA) --  (nC);
+\draw[gd] (nB) --  (nC);
+\draw[gd] (nB) --  (nD);
+\draw[gdtree] (nC) --  (nE);
+\draw[gd] (nD) --  (nE);
+\draw[gd] (nD) --  (nF);
+\draw[gdtree] (nE) --  (nG);
+\draw[gd] (nF) --  (nG);
+\node[gl,above=1.15mm of nA]{1/};
+\node[gl,above=1.15mm of nC]{2/};
+\node[gl,above=1.15mm of nE]{3/};
+\node[gl,below=1.15mm of nG]{4/5};
+\end{tikzpicture}\par\vspace{.6mm}\begin{tikzpicture}[baseline=-0.6mm]
+\node[anchor=east,font=\footnotesize\bfseries,text=c-mute] at (-0.08,0){Stack};
+\node[draw=c-mute,fill=c-gray!55,font=\bfseries\footnotesize,minimum size=4mm,inner sep=0pt] at (0.22,0){A};
+\node[draw=c-mute,fill=c-gray!55,font=\bfseries\footnotesize,minimum size=4mm,inner sep=0pt] at (0.66,0){C};
+\node[draw=c-now,line width=1.1pt,fill=c-nowbg,font=\bfseries\footnotesize,minimum size=4mm,inner sep=0pt] at (1.10,0){E};
+\end{tikzpicture}\par\vspace{.8mm}\begin{tikzpicture}[baseline=-0.6mm]
+\node[anchor=east,font=\footnotesize\bfseries,text=c-mute] at (-0.08,0){List};
+\node[draw=c-now,line width=1.1pt,fill=c-nowbg,font=\bfseries\footnotesize,minimum size=4mm,inner sep=0pt] at (0.22,0){G};
+\end{tikzpicture}\capt{No white neighbour: \now{G} goes to the front of the list.}}
+\step{Time 6: E ends}{\begin{tikzpicture}[]
+\node[gG](nA) at (0.000,1.411){A};
+\node[gW](nB) at (0.000,0.000){B};
+\node[gG](nC) at (1.577,1.411){C};
+\node[gW](nD) at (1.577,0.000){D};
+\node[gB](nE) at (3.154,1.411){E};
+\node[gW](nF) at (3.154,0.000){F};
+\node[gB](nG) at (4.565,0.705){G};
+\path (-0.33,-0.68) (4.89,2.09);
+\node[ring] at (nE){};
+\draw[gdtree] (nA) --  (nC);
+\draw[gd] (nB) --  (nC);
+\draw[gd] (nB) --  (nD);
+\draw[gdtree] (nC) --  (nE);
+\draw[gd] (nD) --  (nE);
+\draw[gd] (nD) --  (nF);
+\draw[gdtree] (nE) --  (nG);
+\draw[gd] (nF) --  (nG);
+\node[gl,above=1.15mm of nA]{1/};
+\node[gl,above=1.15mm of nC]{2/};
+\node[gl,above=1.15mm of nE]{3/6};
+\node[gl,below=1.15mm of nG]{4/5};
+\end{tikzpicture}\par\vspace{.6mm}\begin{tikzpicture}[baseline=-0.6mm]
+\node[anchor=east,font=\footnotesize\bfseries,text=c-mute] at (-0.08,0){Stack};
+\node[draw=c-mute,fill=c-gray!55,font=\bfseries\footnotesize,minimum size=4mm,inner sep=0pt] at (0.22,0){A};
+\node[draw=c-now,line width=1.1pt,fill=c-nowbg,font=\bfseries\footnotesize,minimum size=4mm,inner sep=0pt] at (0.66,0){C};
+\end{tikzpicture}\par\vspace{.8mm}\begin{tikzpicture}[baseline=-0.6mm]
+\node[anchor=east,font=\footnotesize\bfseries,text=c-mute] at (-0.08,0){List};
+\node[draw=c-now,line width=1.1pt,fill=c-nowbg,font=\bfseries\footnotesize,minimum size=4mm,inner sep=0pt] at (0.22,0){E};
+\node[draw=c-mute,fill=c-gray!55,font=\bfseries\footnotesize,minimum size=4mm,inner sep=0pt] at (0.66,0){G};
+\end{tikzpicture}\capt{No white neighbour: \now{E} goes to the front of the list.}}
+\step{Time 7: C ends}{\begin{tikzpicture}[]
+\node[gG](nA) at (0.000,1.411){A};
+\node[gW](nB) at (0.000,0.000){B};
+\node[gB](nC) at (1.577,1.411){C};
+\node[gW](nD) at (1.577,0.000){D};
+\node[gB](nE) at (3.154,1.411){E};
+\node[gW](nF) at (3.154,0.000){F};
+\node[gB](nG) at (4.565,0.705){G};
+\path (-0.33,-0.68) (4.89,2.09);
+\node[ring] at (nC){};
+\draw[gdtree] (nA) --  (nC);
+\draw[gd] (nB) --  (nC);
+\draw[gd] (nB) --  (nD);
+\draw[gdtree] (nC) --  (nE);
+\draw[gd] (nD) --  (nE);
+\draw[gd] (nD) --  (nF);
+\draw[gdtree] (nE) --  (nG);
+\draw[gd] (nF) --  (nG);
+\node[gl,above=1.15mm of nA]{1/};
+\node[gl,above=1.15mm of nC]{2/7};
+\node[gl,above=1.15mm of nE]{3/6};
+\node[gl,below=1.15mm of nG]{4/5};
+\end{tikzpicture}\par\vspace{.6mm}\begin{tikzpicture}[baseline=-0.6mm]
+\node[anchor=east,font=\footnotesize\bfseries,text=c-mute] at (-0.08,0){Stack};
+\node[draw=c-now,line width=1.1pt,fill=c-nowbg,font=\bfseries\footnotesize,minimum size=4mm,inner sep=0pt] at (0.22,0){A};
+\end{tikzpicture}\par\vspace{.8mm}\begin{tikzpicture}[baseline=-0.6mm]
+\node[anchor=east,font=\footnotesize\bfseries,text=c-mute] at (-0.08,0){List};
+\node[draw=c-now,line width=1.1pt,fill=c-nowbg,font=\bfseries\footnotesize,minimum size=4mm,inner sep=0pt] at (0.22,0){C};
+\node[draw=c-mute,fill=c-gray!55,font=\bfseries\footnotesize,minimum size=4mm,inner sep=0pt] at (0.66,0){E};
+\node[draw=c-mute,fill=c-gray!55,font=\bfseries\footnotesize,minimum size=4mm,inner sep=0pt] at (1.10,0){G};
+\end{tikzpicture}\capt{No white neighbour: \now{C} goes to the front of the list.}}
+\step{Time 8: A ends}{\begin{tikzpicture}[]
+\node[gB](nA) at (0.000,1.411){A};
+\node[gW](nB) at (0.000,0.000){B};
+\node[gB](nC) at (1.577,1.411){C};
+\node[gW](nD) at (1.577,0.000){D};
+\node[gB](nE) at (3.154,1.411){E};
+\node[gW](nF) at (3.154,0.000){F};
+\node[gB](nG) at (4.565,0.705){G};
+\path (-0.33,-0.68) (4.89,2.09);
+\node[ring] at (nA){};
+\draw[gdtree] (nA) --  (nC);
+\draw[gd] (nB) --  (nC);
+\draw[gd] (nB) --  (nD);
+\draw[gdtree] (nC) --  (nE);
+\draw[gd] (nD) --  (nE);
+\draw[gd] (nD) --  (nF);
+\draw[gdtree] (nE) --  (nG);
+\draw[gd] (nF) --  (nG);
+\node[gl,above=1.15mm of nA]{1/8};
+\node[gl,above=1.15mm of nC]{2/7};
+\node[gl,above=1.15mm of nE]{3/6};
+\node[gl,below=1.15mm of nG]{4/5};
+\end{tikzpicture}\par\vspace{.6mm}\begin{tikzpicture}[baseline=-0.6mm]
+\node[anchor=east,font=\footnotesize\bfseries,text=c-mute] at (-0.08,0){Stack};
+\node[anchor=west,font=\footnotesize\itshape,text=c-mute,inner sep=1pt] at (0.00,0){empty};
+\end{tikzpicture}\par\vspace{.8mm}\begin{tikzpicture}[baseline=-0.6mm]
+\node[anchor=east,font=\footnotesize\bfseries,text=c-mute] at (-0.08,0){List};
+\node[draw=c-now,line width=1.1pt,fill=c-nowbg,font=\bfseries\footnotesize,minimum size=4mm,inner sep=0pt] at (0.22,0){A};
+\node[draw=c-mute,fill=c-gray!55,font=\bfseries\footnotesize,minimum size=4mm,inner sep=0pt] at (0.66,0){C};
+\node[draw=c-mute,fill=c-gray!55,font=\bfseries\footnotesize,minimum size=4mm,inner sep=0pt] at (1.10,0){E};
+\node[draw=c-mute,fill=c-gray!55,font=\bfseries\footnotesize,minimum size=4mm,inner sep=0pt] at (1.54,0){G};
+\end{tikzpicture}\capt{No white neighbour: \now{A} goes to the front of the list.}}
+\step{Time 9: B starts}{\begin{tikzpicture}[]
+\node[gB](nA) at (0.000,1.411){A};
+\node[gG](nB) at (0.000,0.000){B};
+\node[gB](nC) at (1.577,1.411){C};
+\node[gW](nD) at (1.577,0.000){D};
+\node[gB](nE) at (3.154,1.411){E};
+\node[gW](nF) at (3.154,0.000){F};
+\node[gB](nG) at (4.565,0.705){G};
+\path (-0.33,-0.68) (4.89,2.09);
+\node[ring] at (nB){};
+\draw[gdtree] (nA) --  (nC);
+\draw[gd] (nB) --  (nC);
+\draw[gd] (nB) --  (nD);
+\draw[gdtree] (nC) --  (nE);
+\draw[gd] (nD) --  (nE);
+\draw[gd] (nD) --  (nF);
+\draw[gdtree] (nE) --  (nG);
+\draw[gd] (nF) --  (nG);
+\node[gl,above=1.15mm of nA]{1/8};
+\node[gl,below=1.15mm of nB]{9/};
+\node[gl,above=1.15mm of nC]{2/7};
+\node[gl,above=1.15mm of nE]{3/6};
+\node[gl,below=1.15mm of nG]{4/5};
+\end{tikzpicture}\par\vspace{.6mm}\begin{tikzpicture}[baseline=-0.6mm]
+\node[anchor=east,font=\footnotesize\bfseries,text=c-mute] at (-0.08,0){Stack};
+\node[draw=c-now,line width=1.1pt,fill=c-nowbg,font=\bfseries\footnotesize,minimum size=4mm,inner sep=0pt] at (0.22,0){B};
+\end{tikzpicture}\par\vspace{.8mm}\begin{tikzpicture}[baseline=-0.6mm]
+\node[anchor=east,font=\footnotesize\bfseries,text=c-mute] at (-0.08,0){List};
+\node[draw=c-mute,fill=c-gray!55,font=\bfseries\footnotesize,minimum size=4mm,inner sep=0pt] at (0.22,0){A};
+\node[draw=c-mute,fill=c-gray!55,font=\bfseries\footnotesize,minimum size=4mm,inner sep=0pt] at (0.66,0){C};
+\node[draw=c-mute,fill=c-gray!55,font=\bfseries\footnotesize,minimum size=4mm,inner sep=0pt] at (1.10,0){E};
+\node[draw=c-mute,fill=c-gray!55,font=\bfseries\footnotesize,minimum size=4mm,inner sep=0pt] at (1.54,0){G};
+\end{tikzpicture}\capt{B is still white: new tree.}}
+\step{Time 10: D starts}{\begin{tikzpicture}[]
+\node[gB](nA) at (0.000,1.411){A};
+\node[gG](nB) at (0.000,0.000){B};
+\node[gB](nC) at (1.577,1.411){C};
+\node[gG](nD) at (1.577,0.000){D};
+\node[gB](nE) at (3.154,1.411){E};
+\node[gW](nF) at (3.154,0.000){F};
+\node[gB](nG) at (4.565,0.705){G};
+\path (-0.33,-0.68) (4.89,2.09);
+\node[ring] at (nD){};
+\draw[gdtree] (nA) --  (nC);
+\draw[gd] (nB) --  (nC);
+\draw[gdnow] (nB) --  (nD);
+\draw[gdtree] (nC) --  (nE);
+\draw[gd] (nD) --  (nE);
+\draw[gd] (nD) --  (nF);
+\draw[gdtree] (nE) --  (nG);
+\draw[gd] (nF) --  (nG);
+\node[gl,above=1.15mm of nA]{1/8};
+\node[gl,below=1.15mm of nB]{9/};
+\node[gl,above=1.15mm of nC]{2/7};
+\node[gl,below=1.15mm of nD]{10/};
+\node[gl,above=1.15mm of nE]{3/6};
+\node[gl,below=1.15mm of nG]{4/5};
+\end{tikzpicture}\par\vspace{.6mm}\begin{tikzpicture}[baseline=-0.6mm]
+\node[anchor=east,font=\footnotesize\bfseries,text=c-mute] at (-0.08,0){Stack};
+\node[draw=c-mute,fill=c-gray!55,font=\bfseries\footnotesize,minimum size=4mm,inner sep=0pt] at (0.22,0){B};
+\node[draw=c-now,line width=1.1pt,fill=c-nowbg,font=\bfseries\footnotesize,minimum size=4mm,inner sep=0pt] at (0.66,0){D};
+\end{tikzpicture}\par\vspace{.8mm}\begin{tikzpicture}[baseline=-0.6mm]
+\node[anchor=east,font=\footnotesize\bfseries,text=c-mute] at (-0.08,0){List};
+\node[draw=c-mute,fill=c-gray!55,font=\bfseries\footnotesize,minimum size=4mm,inner sep=0pt] at (0.22,0){A};
+\node[draw=c-mute,fill=c-gray!55,font=\bfseries\footnotesize,minimum size=4mm,inner sep=0pt] at (0.66,0){C};
+\node[draw=c-mute,fill=c-gray!55,font=\bfseries\footnotesize,minimum size=4mm,inner sep=0pt] at (1.10,0){E};
+\node[draw=c-mute,fill=c-gray!55,font=\bfseries\footnotesize,minimum size=4mm,inner sep=0pt] at (1.54,0){G};
+\end{tikzpicture}\capt{B $\rightarrow$ D: D is white, go in.}}
+\step{Time 11: F starts}{\begin{tikzpicture}[]
+\node[gB](nA) at (0.000,1.411){A};
+\node[gG](nB) at (0.000,0.000){B};
+\node[gB](nC) at (1.577,1.411){C};
+\node[gG](nD) at (1.577,0.000){D};
+\node[gB](nE) at (3.154,1.411){E};
+\node[gG](nF) at (3.154,0.000){F};
+\node[gB](nG) at (4.565,0.705){G};
+\path (-0.33,-0.68) (4.89,2.09);
+\node[ring] at (nF){};
+\draw[gdtree] (nA) --  (nC);
+\draw[gd] (nB) --  (nC);
+\draw[gdtree] (nB) --  (nD);
+\draw[gdtree] (nC) --  (nE);
+\draw[gd] (nD) --  (nE);
+\draw[gdnow] (nD) --  (nF);
+\draw[gdtree] (nE) --  (nG);
+\draw[gd] (nF) --  (nG);
+\node[gl,above=1.15mm of nA]{1/8};
+\node[gl,below=1.15mm of nB]{9/};
+\node[gl,above=1.15mm of nC]{2/7};
+\node[gl,below=1.15mm of nD]{10/};
+\node[gl,above=1.15mm of nE]{3/6};
+\node[gl,below=1.15mm of nF]{11/};
+\node[gl,below=1.15mm of nG]{4/5};
+\end{tikzpicture}\par\vspace{.6mm}\begin{tikzpicture}[baseline=-0.6mm]
+\node[anchor=east,font=\footnotesize\bfseries,text=c-mute] at (-0.08,0){Stack};
+\node[draw=c-mute,fill=c-gray!55,font=\bfseries\footnotesize,minimum size=4mm,inner sep=0pt] at (0.22,0){B};
+\node[draw=c-mute,fill=c-gray!55,font=\bfseries\footnotesize,minimum size=4mm,inner sep=0pt] at (0.66,0){D};
+\node[draw=c-now,line width=1.1pt,fill=c-nowbg,font=\bfseries\footnotesize,minimum size=4mm,inner sep=0pt] at (1.10,0){F};
+\end{tikzpicture}\par\vspace{.8mm}\begin{tikzpicture}[baseline=-0.6mm]
+\node[anchor=east,font=\footnotesize\bfseries,text=c-mute] at (-0.08,0){List};
+\node[draw=c-mute,fill=c-gray!55,font=\bfseries\footnotesize,minimum size=4mm,inner sep=0pt] at (0.22,0){A};
+\node[draw=c-mute,fill=c-gray!55,font=\bfseries\footnotesize,minimum size=4mm,inner sep=0pt] at (0.66,0){C};
+\node[draw=c-mute,fill=c-gray!55,font=\bfseries\footnotesize,minimum size=4mm,inner sep=0pt] at (1.10,0){E};
+\node[draw=c-mute,fill=c-gray!55,font=\bfseries\footnotesize,minimum size=4mm,inner sep=0pt] at (1.54,0){G};
+\end{tikzpicture}\capt{D $\rightarrow$ F: F is white, go in.}}
+\step{Time 12: F ends}{\begin{tikzpicture}[]
+\node[gB](nA) at (0.000,1.411){A};
+\node[gG](nB) at (0.000,0.000){B};
+\node[gB](nC) at (1.577,1.411){C};
+\node[gG](nD) at (1.577,0.000){D};
+\node[gB](nE) at (3.154,1.411){E};
+\node[gB](nF) at (3.154,0.000){F};
+\node[gB](nG) at (4.565,0.705){G};
+\path (-0.33,-0.68) (4.89,2.09);
+\node[ring] at (nF){};
+\draw[gdtree] (nA) --  (nC);
+\draw[gd] (nB) --  (nC);
+\draw[gdtree] (nB) --  (nD);
+\draw[gdtree] (nC) --  (nE);
+\draw[gd] (nD) --  (nE);
+\draw[gdtree] (nD) --  (nF);
+\draw[gdtree] (nE) --  (nG);
+\draw[gd] (nF) --  (nG);
+\node[gl,above=1.15mm of nA]{1/8};
+\node[gl,below=1.15mm of nB]{9/};
+\node[gl,above=1.15mm of nC]{2/7};
+\node[gl,below=1.15mm of nD]{10/};
+\node[gl,above=1.15mm of nE]{3/6};
+\node[gl,below=1.15mm of nF]{11/12};
+\node[gl,below=1.15mm of nG]{4/5};
+\end{tikzpicture}\par\vspace{.6mm}\begin{tikzpicture}[baseline=-0.6mm]
+\node[anchor=east,font=\footnotesize\bfseries,text=c-mute] at (-0.08,0){Stack};
+\node[draw=c-mute,fill=c-gray!55,font=\bfseries\footnotesize,minimum size=4mm,inner sep=0pt] at (0.22,0){B};
+\node[draw=c-now,line width=1.1pt,fill=c-nowbg,font=\bfseries\footnotesize,minimum size=4mm,inner sep=0pt] at (0.66,0){D};
+\end{tikzpicture}\par\vspace{.8mm}\begin{tikzpicture}[baseline=-0.6mm]
+\node[anchor=east,font=\footnotesize\bfseries,text=c-mute] at (-0.08,0){List};
+\node[draw=c-now,line width=1.1pt,fill=c-nowbg,font=\bfseries\footnotesize,minimum size=4mm,inner sep=0pt] at (0.22,0){F};
+\node[draw=c-mute,fill=c-gray!55,font=\bfseries\footnotesize,minimum size=4mm,inner sep=0pt] at (0.66,0){A};
+\node[draw=c-mute,fill=c-gray!55,font=\bfseries\footnotesize,minimum size=4mm,inner sep=0pt] at (1.10,0){C};
+\node[draw=c-mute,fill=c-gray!55,font=\bfseries\footnotesize,minimum size=4mm,inner sep=0pt] at (1.54,0){E};
+\node[draw=c-mute,fill=c-gray!55,font=\bfseries\footnotesize,minimum size=4mm,inner sep=0pt] at (1.98,0){G};
+\end{tikzpicture}\capt{No white neighbour: \now{F} goes to the front of the list.}}
+\step{Time 13: D ends}{\begin{tikzpicture}[]
+\node[gB](nA) at (0.000,1.411){A};
+\node[gG](nB) at (0.000,0.000){B};
+\node[gB](nC) at (1.577,1.411){C};
+\node[gB](nD) at (1.577,0.000){D};
+\node[gB](nE) at (3.154,1.411){E};
+\node[gB](nF) at (3.154,0.000){F};
+\node[gB](nG) at (4.565,0.705){G};
+\path (-0.33,-0.68) (4.89,2.09);
+\node[ring] at (nD){};
+\draw[gdtree] (nA) --  (nC);
+\draw[gd] (nB) --  (nC);
+\draw[gdtree] (nB) --  (nD);
+\draw[gdtree] (nC) --  (nE);
+\draw[gd] (nD) --  (nE);
+\draw[gdtree] (nD) --  (nF);
+\draw[gdtree] (nE) --  (nG);
+\draw[gd] (nF) --  (nG);
+\node[gl,above=1.15mm of nA]{1/8};
+\node[gl,below=1.15mm of nB]{9/};
+\node[gl,above=1.15mm of nC]{2/7};
+\node[gl,below=1.15mm of nD]{10/13};
+\node[gl,above=1.15mm of nE]{3/6};
+\node[gl,below=1.15mm of nF]{11/12};
+\node[gl,below=1.15mm of nG]{4/5};
+\end{tikzpicture}\par\vspace{.6mm}\begin{tikzpicture}[baseline=-0.6mm]
+\node[anchor=east,font=\footnotesize\bfseries,text=c-mute] at (-0.08,0){Stack};
+\node[draw=c-now,line width=1.1pt,fill=c-nowbg,font=\bfseries\footnotesize,minimum size=4mm,inner sep=0pt] at (0.22,0){B};
+\end{tikzpicture}\par\vspace{.8mm}\begin{tikzpicture}[baseline=-0.6mm]
+\node[anchor=east,font=\footnotesize\bfseries,text=c-mute] at (-0.08,0){List};
+\node[draw=c-now,line width=1.1pt,fill=c-nowbg,font=\bfseries\footnotesize,minimum size=4mm,inner sep=0pt] at (0.22,0){D};
+\node[draw=c-mute,fill=c-gray!55,font=\bfseries\footnotesize,minimum size=4mm,inner sep=0pt] at (0.66,0){F};
+\node[draw=c-mute,fill=c-gray!55,font=\bfseries\footnotesize,minimum size=4mm,inner sep=0pt] at (1.10,0){A};
+\node[draw=c-mute,fill=c-gray!55,font=\bfseries\footnotesize,minimum size=4mm,inner sep=0pt] at (1.54,0){C};
+\node[draw=c-mute,fill=c-gray!55,font=\bfseries\footnotesize,minimum size=4mm,inner sep=0pt] at (1.98,0){E};
+\node[draw=c-mute,fill=c-gray!55,font=\bfseries\footnotesize,minimum size=4mm,inner sep=0pt] at (2.42,0){G};
+\end{tikzpicture}\capt{No white neighbour: \now{D} goes to the front of the list.}}
+\step{Time 14: B ends}{\begin{tikzpicture}[]
+\node[gB](nA) at (0.000,1.411){A};
+\node[gB](nB) at (0.000,0.000){B};
+\node[gB](nC) at (1.577,1.411){C};
+\node[gB](nD) at (1.577,0.000){D};
+\node[gB](nE) at (3.154,1.411){E};
+\node[gB](nF) at (3.154,0.000){F};
+\node[gB](nG) at (4.565,0.705){G};
+\path (-0.33,-0.68) (4.89,2.09);
+\node[ring] at (nB){};
+\draw[gdtree] (nA) --  (nC);
+\draw[gd] (nB) --  (nC);
+\draw[gdtree] (nB) --  (nD);
+\draw[gdtree] (nC) --  (nE);
+\draw[gd] (nD) --  (nE);
+\draw[gdtree] (nD) --  (nF);
+\draw[gdtree] (nE) --  (nG);
+\draw[gd] (nF) --  (nG);
+\node[gl,above=1.15mm of nA]{1/8};
+\node[gl,below=1.15mm of nB]{9/14};
+\node[gl,above=1.15mm of nC]{2/7};
+\node[gl,below=1.15mm of nD]{10/13};
+\node[gl,above=1.15mm of nE]{3/6};
+\node[gl,below=1.15mm of nF]{11/12};
+\node[gl,below=1.15mm of nG]{4/5};
+\end{tikzpicture}\par\vspace{.6mm}\begin{tikzpicture}[baseline=-0.6mm]
+\node[anchor=east,font=\footnotesize\bfseries,text=c-mute] at (-0.08,0){Stack};
+\node[anchor=west,font=\footnotesize\itshape,text=c-mute,inner sep=1pt] at (0.00,0){empty};
+\end{tikzpicture}\par\vspace{.8mm}\begin{tikzpicture}[baseline=-0.6mm]
+\node[anchor=east,font=\footnotesize\bfseries,text=c-mute] at (-0.08,0){List};
+\node[draw=c-now,line width=1.1pt,fill=c-nowbg,font=\bfseries\footnotesize,minimum size=4mm,inner sep=0pt] at (0.22,0){B};
+\node[draw=c-mute,fill=c-gray!55,font=\bfseries\footnotesize,minimum size=4mm,inner sep=0pt] at (0.66,0){D};
+\node[draw=c-mute,fill=c-gray!55,font=\bfseries\footnotesize,minimum size=4mm,inner sep=0pt] at (1.10,0){F};
+\node[draw=c-mute,fill=c-gray!55,font=\bfseries\footnotesize,minimum size=4mm,inner sep=0pt] at (1.54,0){A};
+\node[draw=c-mute,fill=c-gray!55,font=\bfseries\footnotesize,minimum size=4mm,inner sep=0pt] at (1.98,0){C};
+\node[draw=c-mute,fill=c-gray!55,font=\bfseries\footnotesize,minimum size=4mm,inner sep=0pt] at (2.42,0){E};
+\node[draw=c-mute,fill=c-gray!55,font=\bfseries\footnotesize,minimum size=4mm,inner sep=0pt] at (2.86,0){G};
+\end{tikzpicture}\capt{No white neighbour: \now{B} goes to the front of the list.}}
+\end{steps}%

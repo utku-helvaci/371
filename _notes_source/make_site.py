@@ -319,7 +319,7 @@ def reader_html(doc, toc, sizes, prev_doc, next_doc):
                    + f'</span><span class="p">{page}</span></a></li>\n')
     out.append("  </ul>\n")
     if num >= 7:
-        out.append("  " + legend(num in (13, 14), "    ").replace("\n</ul>", "\n  </ul>") + "\n")
+        out.append("  " + legend(num in (13, 14, 17), "    ").replace("\n</ul>", "\n  </ul>") + "\n")
     out.append('</nav>\n<main class="pages">\n')
     for i in range(1, n_pages + 1):
         lazy = "" if i < 2 else ' loading="lazy"'
@@ -420,7 +420,7 @@ def home_html(pages, pics, known):
 <footer>
   <div class="wrap">
     <p>Unofficial study notes, written from the class boards, the notebook, the slides, the exercise decks and the trial exams.
-       Every number was computed again by a program.</p>
+       Topics 16–18 come from the study book and textbook examples. Every number was computed again by a program.</p>
   </div>
 </footer>
 

@@ -1,0 +1,15 @@
+\begin{tikzpicture}[]
+\node[draw=c-good,fill=c-goodbg,line width=1pt,circle,minimum size=6.4mm,inner sep=0pt,font=\bfseries\scriptsize](r0) at (1.294,0.000){11};
+\node[draw=c-good,fill=c-goodbg,line width=1pt,rounded corners=.7mm,minimum width=6.2mm,minimum height=7.4mm,inner sep=0pt,align=center,font=\footnotesize](r1) at (0.000,-0.980){\textbf{S}\\[-.7mm]{\scriptsize 4}};
+\node[draw=c-ink,fill=white,line width=.7pt,circle,minimum size=6.4mm,inner sep=0pt,font=\bfseries\scriptsize](r2) at (2.587,-0.980){7};
+\node[draw=c-ink,fill=white,line width=.7pt,circle,minimum size=6.4mm,inner sep=0pt,font=\bfseries\scriptsize](r3) at (1.725,-1.960){3};
+\node[draw=c-good,fill=c-goodbg,line width=1pt,rounded corners=.7mm,minimum width=6.2mm,minimum height=7.4mm,inner sep=0pt,align=center,font=\footnotesize](r4) at (1.150,-2.940){\textbf{M}\\[-.7mm]{\scriptsize 1}};
+\node[draw=c-good,fill=c-goodbg,line width=1pt,rounded corners=.7mm,minimum width=6.2mm,minimum height=7.4mm,inner sep=0pt,align=center,font=\footnotesize](r5) at (2.300,-2.940){\textbf{P}\\[-.7mm]{\scriptsize 2}};
+\node[draw=c-good,fill=c-goodbg,line width=1pt,rounded corners=.7mm,minimum width=6.2mm,minimum height=7.4mm,inner sep=0pt,align=center,font=\footnotesize](r6) at (3.450,-1.960){\textbf{I}\\[-.7mm]{\scriptsize 4}};
+\draw[gtree] (r0) -- node[pos=.5,anchor=south east,inner sep=.7pt,font=\bfseries\footnotesize,text=c-ink]{0} (r1);
+\draw[gtree] (r0) -- node[pos=.5,anchor=south west,inner sep=.7pt,font=\bfseries\footnotesize,text=c-ink]{1} (r2);
+\draw[gtree] (r2) -- node[pos=.5,anchor=south east,inner sep=.7pt,font=\bfseries\footnotesize,text=c-ink]{0} (r3);
+\draw[gtree] (r2) -- node[pos=.5,anchor=south west,inner sep=.7pt,font=\bfseries\footnotesize,text=c-ink]{1} (r6);
+\draw[gtree] (r3) -- node[pos=.5,anchor=south east,inner sep=.7pt,font=\bfseries\footnotesize,text=c-ink]{0} (r4);
+\draw[gtree] (r3) -- node[pos=.5,anchor=south west,inner sep=.7pt,font=\bfseries\footnotesize,text=c-ink]{1} (r5);
+\end{tikzpicture}%

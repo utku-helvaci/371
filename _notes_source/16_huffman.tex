@@ -1,0 +1,147 @@
+\documentclass[11pt]{article}
+\usepackage{cmpe371}
+\begin{document}
+\maketopic{16}{Huffman Codes}{Short codes for the frequent letters. Then the whole text is short.}
+  {the study book (chapter 24) and the well-known example of the textbook \emph{Introduction to Algorithms} (CLRS). No slide and no class photo shows this topic.}
+
+\section{The idea}
+A computer stores letters as bits (0 and 1). Here is the word BANANA with two codes:
+
+\noindent\side{.49}{Every letter has 2 bits}{\fig{16_idea_fixed}}\hfill
+\side{.49}{\good{Huffman:} A comes often, so A gets a short code}{\fig{16_idea_huff}}
+
+\section{Words}
+\cfig{16_words}
+
+\textbf{Prefix code} (prefix = beginning): no code is the beginning of another code. Then we always see where a letter ends.
+
+\noindent\side{.49}{\good{A prefix code:} A = 0, B = 10, C = 11}{\fig{16_pre_good}\par\vspace{1mm}\fig{16_read_good}\par\vspace{.5mm}{\footnotesize 0110 can be read in one way only.}}\hfill
+\side{.49}{\bad{Not a prefix code:} A = 0, B = 01, C = 10}{\fig{16_pre_bad}\par\vspace{1mm}\fig{16_read_bad}\par\vspace{.5mm}{\footnotesize 010: is it A C or B A? Nobody knows.}}
+
+\vspace{2mm}
+\textbf{In a good tree all letters stand at the leaves.} On the right, A stands on the way to B.
+
+\section{The method}
+\begin{methodbox}[Huffman in four lines]
+\begin{enumerate}[label=\textcolor{c-good}{\textbf{\arabic*.}}]
+\item Write each letter with its number (how often it comes). Sort: smallest first. Every letter is a small tree.
+\item Take the \now{two smallest} trees. Join them under a new node. Its number is the \textbf{sum}.
+\item Put the new tree back into the sorted list. Repeat 2 until \textbf{one} tree is left.
+\item Write 0 on every left edge and 1 on every right edge. Read each code from the root down to the letter.
+\end{enumerate}
+$n$ letters need $n-1$ steps.
+\end{methodbox}
+
+\begin{formulabox}[How long is the text?]
+\vspace{1mm}
+{\centering\large $\squig[.45cm][-12mm][3.6cm]{B(T)}{number of bits of the whole text with the tree $T$}\;=\;\squig[1.1cm][0mm][3cm]{\sum_{c}}{add this for every letter $c$}\;\squig[.45cm][3mm][2.6cm]{f(c)}{how often $c$ comes}\cdot\squig[.45cm][16mm][3.6cm]{d(c)}{depth of $c$ in the tree = bits of its code}$\par}
+\vspace{3mm}
+\textbf{Quick check:} add the numbers of all \textbf{new} nodes. The sum must be the same.
+\end{formulabox}
+
+\begin{code}
+\cl{0}{\kw{HUFFMAN}$(C)$}{$C$ = $n$ letters with their numbers $f$}
+\cl{1}{$Q=C$}{min-priority queue: gives the smallest first}
+\cl{1}{\kw{for} $i=1$ \kw{to} $n-1$:}{}
+\cl{2}{$x$ = \kw{EXTRACT\_MIN}$(Q)$;\enspace $y$ = \kw{EXTRACT\_MIN}$(Q)$}{the two smallest trees}
+\cl{2}{new node $z$:\enspace left$(z)=x$;\enspace right$(z)=y$;\enspace $f(z)=f(x)+f(y)$}{join them}
+\cl{2}{\kw{INSERT}$(Q,z)$}{back into the list}
+\cl{1}{\kw{return} \kw{EXTRACT\_MIN}$(Q)$}{the root of the finished tree}
+\end{code}
+\begin{keybox}
+\textbf{Time} $O(n\lg n)$: $n-1$ steps, and each step needs $O(\lg n)$ with a heap.\\
+\textbf{Rule in these notes:} the smaller number goes to the left. Two equal numbers: the one that is in the list longer goes first. Another choice gives other codes, but the \textbf{same number of bits}.
+\end{keybox}
+
+\problem[11cm]{Five letters, every step}{study book, Example 24.1}
+A text has 100 letters: a 40, b 7, c 12, d 15, e 26. \now{Orange} = the two smallest, and their new tree.
+
+\fig{16_1_steps}
+
+\Needspace{12cm}
+\textbf{Now write 0 (left) and 1 (right), and read the codes from the top:}
+\result{\fig{16_1_tree}\par\vspace{2mm}\fig{16_1_table}}{\fig{16_1_codes};\quad \textbf{213 bits}}
+\checked{\fig{16_1_sum}}
+
+\begin{keybox}
+\textbf{With the same length for every letter:} 2 bits give only 4 codes, so 5 letters need \textbf{3 bits}. That is $3\cdot100=300$ bits. Huffman saves 87 bits.
+\end{keybox}
+
+\problem[9cm]{Read a coded text, bit by bit}{study book, Example 24.1}
+Use the tree of Problem 16.1. What does \textbf{111101110} mean? Start at the root. 0 = left, 1 = right. At a leaf: write the letter and go back to the root.
+
+\fig{16_1_decode}
+
+{\centering\answer{cab}\par}
+
+\vspace{1mm}
+\textbf{The other way} is easy. Look into the table: c a b = \good{1111}\,\good{0}\,\good{1110}.
+
+\problem[11cm]{Six letters}{textbook example (CLRS)}
+a 45, b 13, c 12, d 16, e 9, f 5. In step 3 the new tree 14 is already one of the two smallest.
+
+\fig{16_2_steps}
+
+\result{\fig{16_2_tree}\par\vspace{2mm}\fig{16_2_table}}{\fig{16_2_codes};\quad \textbf{224 bits}}
+\checked{\fig{16_2_sum}}
+
+With the same length for every letter: 6 letters need 3 bits, so $3\cdot100=300$ bits.
+
+\problem[11cm]{Six letters, to practise}{study book, Exercise 24.1}
+a 4, b 6, c 9, d 11, e 15, f 30.
+
+\fig{16_3_steps}
+
+\result{\fig{16_3_tree}\par\vspace{2mm}\fig{16_3_table}}{\fig{16_3_codes};\quad \textbf{175 bits}}
+\checked{\fig{16_3_sum}}
+
+With the same length for every letter: $3\cdot75=225$ bits.
+
+\problem[11cm]{Start with a word: MISSISSIPPI}{own example}
+\textbf{First count the letters.} M 1, I 4, S 4, P 2. Together 11.
+\cfig{16_4_text}
+\textbf{A tie:} I and S both come 4 times. Take any of them. The codes change, the 21 bits do not.
+
+\fig{16_4_steps}
+
+\result{\fig{16_4_tree}\par\vspace{2mm}\fig{16_4_table}}{\fig{16_4_codes};\quad \textbf{21 bits}}
+\checked{\fig{16_4_sum}}
+
+With the same length for every letter: 4 letters need 2 bits, so $2\cdot11=22$ bits.
+
+\problem[7cm]{Is it a prefix code?}{study book, Exercise 24.2}
+Draw the tree of the codes. Do all codes end at a leaf?
+
+\noindent\side{.49}{\good{Yes:} 0, 10, 110, 111}{\fig{16_x_good}\par\vspace{1mm}{\footnotesize All four codes end at leaves.}}\hfill
+\side{.49}{\bad{No:} 0, 01, 11}{\fig{16_x_bad}\par\vspace{1mm}{\footnotesize 0 is the beginning of 01. After a 0 we do not know:\\is the letter finished, or does a 1 follow?}}
+
+\section{Why is the greedy choice right?}
+Two letters: x comes 5 times, y comes 40 times. Who may stand high in the tree?
+
+\noindent\side{.49}{\boldmath\bad{Rare letter high:} $5\cdot1+40\cdot3=125$ bits}{\fig{16_swap_bad}}\hfill
+\side{.49}{\boldmath\good{Frequent letter high:} $40\cdot1+5\cdot3=55$ bits}{\fig{16_swap_good}}
+
+\vspace{2mm}
+So the two \textbf{rarest} letters can always stand at the very bottom, next to each other. Huffman joins exactly these two first. Then it is the same problem again, with one letter less.
+
+\Needspace{9.6cm}
+\begin{trapbox}[Typical mistakes in the exam]
+\begin{itemize}
+\item After every step put the \textbf{sum} back into the list and \textbf{sort again}.
+\item Take the two smallest \textbf{trees}, not the two smallest letters. A new tree can be one of the smallest.
+\item Read a code from the \textbf{root down} to the letter, not from the letter up.
+\item Number of bits: every letter counts as often as it comes. Do not only add the lengths of the codes.
+\end{itemize}
+\end{trapbox}
+
+\begin{sumbox}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\textbf{Idea} & frequent letter: short code.\quad Rare letter: long code\\
+\textbf{Step} & join the two smallest, put the sum back, sort. $n-1$ times\\
+\textbf{Code} & from the root to the leaf: left 0, right 1\\
+\textbf{Number of bits} & $\sum f(c)\cdot d(c)$ = the numbers of all new nodes together\\
+\textbf{Same length for all} & 2 bits: up to 4 letters.\quad 3 bits: up to 8.\quad 4 bits: up to 16\\
+\textbf{Kind, time} & greedy and optimal,\quad $O(n\lg n)$\\
+\end{tabularx}
+\end{sumbox}
+\end{document}

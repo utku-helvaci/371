@@ -1,0 +1,17 @@
+\begin{tikzpicture}[]
+\node[gN](ns) at (0.000,1.375){s};
+\node[gW](nt) at (2.375,2.750){t};
+\node[gW](nx) at (5.375,2.750){x};
+\node[gW](ny) at (2.375,0.000){y};
+\node[gW](nz) at (5.375,0.000){z};
+\draw[gd] (ns) -- node[gw,pos=0.5]{10} (nt);
+\draw[gd] (ns) -- node[gw,pos=0.42]{5} (ny);
+\draw[gd] (nt) -- node[gw,pos=0.5]{1} (nx);
+\draw[gd] (nt) to[bend left=14] node[gw,pos=0.5]{2} (ny);
+\draw[gd] (ny) to[bend left=14] node[gw,pos=0.5]{3} (nt);
+\draw[gd] (ny) -- node[gw,pos=0.62]{9} (nx);
+\draw[gd] (ny) -- node[gw,pos=0.5]{2} (nz);
+\draw[gd] (nx) to[bend left=14] node[gw,pos=0.5]{4} (nz);
+\draw[gd] (nz) to[bend left=14] node[gw,pos=0.5]{6} (nx);
+\draw[gd] (nz) -- node[gw,pos=0.66]{7} (ns);
+\end{tikzpicture}%

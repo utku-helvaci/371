@@ -1,0 +1,15 @@
+\begin{tikzpicture}[]
+\node[gW](ns) at (0.000,1.430){s};
+\node[gv,fill=c-badbg,draw=c-bad](nu) at (2.470,2.860){u};
+\node[gv,fill=c-badbg,draw=c-bad](nv) at (2.470,0.000){v};
+\node[gv,fill=c-badbg,draw=c-bad](nw) at (5.590,2.860){w};
+\node[gv,fill=c-badbg,draw=c-bad](nx) at (5.590,0.000){x};
+\draw[gdfade] (ns) -- node[gw,pos=0.5]{4} (nu);
+\draw[gdfade] (ns) -- node[gw,pos=0.5]{5} (nv);
+\draw[gtree,draw=c-bad,-{Stealth[length=2.3mm,width=2.1mm]}] (nu) -- node[gw,pos=0.5]{\textminus{}2} (nw);
+\draw[gtree,draw=c-bad,-{Stealth[length=2.3mm,width=2.1mm]}] (nv) -- node[gw,pos=0.5]{\textminus{}3} (nu);
+\draw[gtree,draw=c-bad,-{Stealth[length=2.3mm,width=2.1mm]}] (nw) to[bend left=14] node[gw,pos=0.5]{3} (nx);
+\draw[gdfade] (nv) to[bend left=12] node[gw,pos=0.5]{6} (nx);
+\draw[gdfade] (nx) to[bend left=14] node[gw,pos=0.5]{1} (nw);
+\draw[gtree,draw=c-bad,-{Stealth[length=2.3mm,width=2.1mm]}] (nx) to[bend left=12] node[gw,pos=0.5]{\textminus{}8} (nv);
+\end{tikzpicture}%

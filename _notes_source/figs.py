@@ -17,9 +17,8 @@ def num(x):
         return ""
     if x == float("inf"):
         return r"$\infty$"
-    if isinstance(x, float):
-        return f"{x:g}"
-    return str(x)
+    s = f"{x:g}" if isinstance(x, float) else str(x)
+    return "\\textminus{}" + s[1:] if s.startswith("-") else s
 
 
 def pic(body, opts=""):
@@ -37,8 +36,8 @@ def places(g):
 
 
 def graph(g, scale=0.85, v=None, e=None, lab=None, weights=False, vdef="gW", edef=None, hide_edges=(), ring=(),
-          under="", over="", size=None, wsty=None, only=None):
-    """v = {vertex: style}, e = {(a,b): style}, lab = {vertex: small text next to it}."""
+          under="", over="", size=None, wsty=None, only=None, ring_gap=1.15):
+    """v = {vertex: style}, e = {(a,b): style}, lab = {vertex: small text next to it}, ring_gap = its distance (mm) at a vertex with a ring."""
     keep = lab is not None                 # keep room for labels, so the graph stands at the same place in every panel
     v, e, lab, wsty = v or {}, e or {}, lab or {}, wsty or {}
     edef = edef or ("gd" if g["directed"] else "ge")
@@ -64,7 +63,8 @@ def graph(g, scale=0.85, v=None, e=None, lab=None, weights=False, vdef="gW", ede
         lbl = ""
         if weights and w is not None:
             pos = g.get("wpos", {}).get((a, b), 0.5)
-            lbl = f"node[gw,pos={pos}{',' + wsty[(a, b)] if (a, b) in wsty else ''}]{{{num(w)}}}"
+            side = g.get("wside", {}).get((a, b)) or g.get("wside", {}).get((b, a))      # number beside a short edge, so its colour stays visible
+            lbl = f"node[gw,pos={pos}{',anchor=' + side if side else ''}{',' + wsty[(a, b)] if (a, b) in wsty else ''}]{{{num(w)}}}"
         bend = g["bends"].get((a, b))
         if a == b:
             path = f"(n{a}) to[out=40,in=-40,looseness=6] {lbl} (n{b})"
@@ -79,7 +79,7 @@ def graph(g, scale=0.85, v=None, e=None, lab=None, weights=False, vdef="gW", ede
         if t in ("", None) or (only and a not in only):
             continue
         p = place[a]
-        out.append(f"\\node[gl,{p}=1.15mm of n{a}]{{{t}}};\n")
+        out.append(f"\\node[gl,{p}={ring_gap if a in ring else 1.15}mm of n{a}]{{{t}}};\n")
     out.append(over)
     return pic("".join(out))
 
@@ -181,5 +181,5 @@ def tri(mc, upto=None, now=None, pairs=False, which="M", cw=0.86, ch=0.5, path=(
 
 
 def steps(cols, items):
-    """items = [(title, body)]"""
-    return f"\\begin{{steps}}{{{cols}}}\n" + "".join(f"\\step{{{t}}}{{{b}}}\n" for t, b in items) + "\\end{steps}\n"
+    """items = [(title, body)] or [(title, body, options)]; the option "raster multicolumn=2" makes a panel two columns wide"""
+    return f"\\begin{{steps}}{{{cols}}}\n" + "".join(f"\\step{'[' + o[0] + ']' if o else ''}{{{t}}}{{{b}}}\n" for t, b, *o in items) + "\\end{steps}\n"

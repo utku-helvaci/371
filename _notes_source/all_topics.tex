@@ -7,7 +7,7 @@
 \renewcommand{\theHsection}{\topicnumber.\arabic{section}}
 \renewcommand{\topichook}{\setcounter{section}{0}\phantomsection\addcontentsline{toc}{part}{\topicnumber\texorpdfstring{\enspace}{ }\topicname}}
 \newcommand{\tocline}[3]{\par{\noindent#1\parbox[t]{\dimexpr\linewidth-8mm}{\raggedright\hangindent=1.5em #2\strut}\hfill #3\par}}
-\renewcommand*\l@part[2]{\par\Needspace{3\baselineskip}\vspace{2.4mm}\tocline{\small\bfseries}{#1}{#2}\vspace{.4mm}}
+\renewcommand*\l@part[2]{\par\vspace{2.4mm}\tocline{\small\bfseries}{#1}{#2}\nopagebreak\vspace{.4mm}}      % a heading stays with its first problem
 \renewcommand*\l@section[2]{}
 \renewcommand*\l@subsection[2]{\tocline{\footnotesize}{#1}{#2}}
 \makeatother
@@ -23,7 +23,7 @@
 \makeatletter\@starttoc{toc}\makeatother
 \end{multicols}
 
-\clearpage
+\vspace{9mm}\Needspace{16cm}
 \phantomsection\pdfbookmark[0]{Trial exam questions: where are they solved?}{exams}
 {\Large\bfseries\color{c-head}Trial exam questions: where are they solved?\par}\vspace{3mm}
 {\small\fig{00_exams}\par}\vspace{2mm}

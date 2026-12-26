@@ -1,0 +1,53 @@
+\begin{steps}{2}
+\step{Step 1: $1+2=3$}{\begin{tikzpicture}[baseline=-0.6mm]
+\node[anchor=east,font=\footnotesize\bfseries,text=c-mute] at (-.1,0){List};
+\node[draw=c-now,fill=c-nowbg,line width=1.2pt,rounded corners=.5mm,minimum width=6.4mm,minimum height=4.6mm,inner sep=0pt,font=\footnotesize] at (0.345,0.000){M\,\textbf{1}};
+\node[draw=c-now,fill=c-nowbg,line width=1.2pt,rounded corners=.5mm,minimum width=6.4mm,minimum height=4.6mm,inner sep=0pt,font=\footnotesize] at (1.085,0.000){P\,\textbf{2}};
+\node[draw=c-mute,fill=c-soft,line width=.6pt,rounded corners=.5mm,minimum width=6.4mm,minimum height=4.6mm,inner sep=0pt,font=\footnotesize] at (1.825,0.000){I\,\textbf{4}};
+\node[draw=c-mute,fill=c-soft,line width=.6pt,rounded corners=.5mm,minimum width=6.4mm,minimum height=4.6mm,inner sep=0pt,font=\footnotesize] at (2.565,0.000){S\,\textbf{4}};
+\end{tikzpicture}\par\vspace{2mm}\begin{tikzpicture}[]
+\node[draw=c-now,fill=c-nowbg,line width=1.2pt,circle,minimum size=6.4mm,inner sep=0pt,font=\bfseries\scriptsize](t0n0) at (0.550,0.000){3};
+\node[draw=c-mute,fill=c-soft,line width=.6pt,rounded corners=.7mm,minimum width=6.2mm,minimum height=7.4mm,inner sep=0pt,align=center,font=\footnotesize](t0n1) at (0.000,-0.950){\textbf{M}\\[-.7mm]{\scriptsize 1}};
+\node[draw=c-mute,fill=c-soft,line width=.6pt,rounded corners=.7mm,minimum width=6.2mm,minimum height=7.4mm,inner sep=0pt,align=center,font=\footnotesize](t0n2) at (1.100,-0.950){\textbf{P}\\[-.7mm]{\scriptsize 2}};
+\draw[gnow] (t0n0) --  (t0n1);
+\draw[gnow] (t0n0) --  (t0n2);
+\node[draw=c-mute,fill=c-soft,line width=.6pt,rounded corners=.7mm,minimum width=6.2mm,minimum height=7.4mm,inner sep=0pt,align=center,font=\footnotesize](t1n0) at (2.332,0.000){\textbf{I}\\[-.7mm]{\scriptsize 4}};
+\node[draw=c-mute,fill=c-soft,line width=.6pt,rounded corners=.7mm,minimum width=6.2mm,minimum height=7.4mm,inner sep=0pt,align=center,font=\footnotesize](t2n0) at (3.564,0.000){\textbf{S}\\[-.7mm]{\scriptsize 4}};
+\end{tikzpicture}\capt{3 trees are left.}}
+\step{Step 2: $3+4=7$}{\begin{tikzpicture}[baseline=-0.6mm]
+\node[anchor=east,font=\footnotesize\bfseries,text=c-mute] at (-.1,0){List};
+\node[draw=c-now,fill=c-nowbg,line width=1.2pt,rounded corners=.5mm,minimum width=8.1mm,minimum height=4.6mm,inner sep=0pt,font=\footnotesize] at (0.430,0.000){MP\,\textbf{3}};
+\node[draw=c-now,fill=c-nowbg,line width=1.2pt,rounded corners=.5mm,minimum width=6.4mm,minimum height=4.6mm,inner sep=0pt,font=\footnotesize] at (1.255,0.000){I\,\textbf{4}};
+\node[draw=c-mute,fill=c-soft,line width=.6pt,rounded corners=.5mm,minimum width=6.4mm,minimum height=4.6mm,inner sep=0pt,font=\footnotesize] at (1.995,0.000){S\,\textbf{4}};
+\end{tikzpicture}\par\vspace{2mm}\begin{tikzpicture}[]
+\node[draw=c-mute,fill=c-soft,line width=.6pt,rounded corners=.7mm,minimum width=6.2mm,minimum height=7.4mm,inner sep=0pt,align=center,font=\footnotesize](t0n0) at (0.000,0.000){\textbf{S}\\[-.7mm]{\scriptsize 4}};
+\node[draw=c-now,fill=c-nowbg,line width=1.2pt,circle,minimum size=6.4mm,inner sep=0pt,font=\bfseries\scriptsize](t1n0) at (2.607,0.000){7};
+\node[draw=c-ink,fill=white,line width=.7pt,circle,minimum size=6.4mm,inner sep=0pt,font=\bfseries\scriptsize](t1n1) at (1.782,-0.950){3};
+\node[draw=c-mute,fill=c-soft,line width=.6pt,rounded corners=.7mm,minimum width=6.2mm,minimum height=7.4mm,inner sep=0pt,align=center,font=\footnotesize](t1n2) at (1.232,-1.900){\textbf{M}\\[-.7mm]{\scriptsize 1}};
+\node[draw=c-mute,fill=c-soft,line width=.6pt,rounded corners=.7mm,minimum width=6.2mm,minimum height=7.4mm,inner sep=0pt,align=center,font=\footnotesize](t1n3) at (2.332,-1.900){\textbf{P}\\[-.7mm]{\scriptsize 2}};
+\node[draw=c-mute,fill=c-soft,line width=.6pt,rounded corners=.7mm,minimum width=6.2mm,minimum height=7.4mm,inner sep=0pt,align=center,font=\footnotesize](t1n4) at (3.432,-0.950){\textbf{I}\\[-.7mm]{\scriptsize 4}};
+\draw[gnow] (t1n0) --  (t1n1);
+\draw[gnow] (t1n0) --  (t1n4);
+\draw[ge] (t1n1) --  (t1n2);
+\draw[ge] (t1n1) --  (t1n3);
+\end{tikzpicture}\capt{2 trees are left.}}
+\step{Step 3: $4+7=11$}{\begin{tikzpicture}[baseline=-0.6mm]
+\node[anchor=east,font=\footnotesize\bfseries,text=c-mute] at (-.1,0){List};
+\node[draw=c-now,fill=c-nowbg,line width=1.2pt,rounded corners=.5mm,minimum width=6.4mm,minimum height=4.6mm,inner sep=0pt,font=\footnotesize] at (0.345,0.000){S\,\textbf{4}};
+\node[draw=c-now,fill=c-nowbg,line width=1.2pt,rounded corners=.5mm,minimum width=9.8mm,minimum height=4.6mm,inner sep=0pt,font=\footnotesize] at (1.255,0.000){MPI\,\textbf{7}};
+\end{tikzpicture}\par\vspace{2mm}\begin{tikzpicture}[]
+\node[draw=c-now,fill=c-nowbg,line width=1.2pt,circle,minimum size=6.4mm,inner sep=0pt,font=\bfseries\scriptsize](t0n0) at (1.238,0.000){11};
+\node[draw=c-mute,fill=c-soft,line width=.6pt,rounded corners=.7mm,minimum width=6.2mm,minimum height=7.4mm,inner sep=0pt,align=center,font=\footnotesize](t0n1) at (0.000,-0.950){\textbf{S}\\[-.7mm]{\scriptsize 4}};
+\node[draw=c-ink,fill=white,line width=.7pt,circle,minimum size=6.4mm,inner sep=0pt,font=\bfseries\scriptsize](t0n2) at (2.475,-0.950){7};
+\node[draw=c-ink,fill=white,line width=.7pt,circle,minimum size=6.4mm,inner sep=0pt,font=\bfseries\scriptsize](t0n3) at (1.650,-1.900){3};
+\node[draw=c-mute,fill=c-soft,line width=.6pt,rounded corners=.7mm,minimum width=6.2mm,minimum height=7.4mm,inner sep=0pt,align=center,font=\footnotesize](t0n4) at (1.100,-2.850){\textbf{M}\\[-.7mm]{\scriptsize 1}};
+\node[draw=c-mute,fill=c-soft,line width=.6pt,rounded corners=.7mm,minimum width=6.2mm,minimum height=7.4mm,inner sep=0pt,align=center,font=\footnotesize](t0n5) at (2.200,-2.850){\textbf{P}\\[-.7mm]{\scriptsize 2}};
+\node[draw=c-mute,fill=c-soft,line width=.6pt,rounded corners=.7mm,minimum width=6.2mm,minimum height=7.4mm,inner sep=0pt,align=center,font=\footnotesize](t0n6) at (3.300,-1.900){\textbf{I}\\[-.7mm]{\scriptsize 4}};
+\draw[gnow] (t0n0) --  (t0n1);
+\draw[gnow] (t0n0) --  (t0n2);
+\draw[ge] (t0n2) --  (t0n3);
+\draw[ge] (t0n2) --  (t0n6);
+\draw[ge] (t0n3) --  (t0n4);
+\draw[ge] (t0n3) --  (t0n5);
+\end{tikzpicture}\capt{One tree is left: finished.}}
+\end{steps}%

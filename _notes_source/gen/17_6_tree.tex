@@ -1,0 +1,39 @@
+\begin{tikzpicture}[]
+\tikzset{w/.style={font=\footnotesize,align=center,inner sep=1pt}}
+\node[w,draw=c-mute,fill=c-soft,rounded corners=.6mm,inner sep=1.2mm](me) at (0.00,-1.16){start};
+\node[gT](mAe) at (1.35,-0.31){A};
+\node[gT](mBe) at (1.35,-2.01){B};
+\node[gT](mABe) at (2.70,-0.31){B};
+\node[gT](mBAe) at (2.70,-1.55){A};
+\node[gT](mBDe) at (2.70,-2.48){D};
+\node[gT](mABCe) at (4.05,0.00){C};
+\node[gT](mABDe) at (4.05,-0.62){D};
+\node[gT](mBACe) at (4.05,-1.24){C};
+\node[gT](mBADe) at (4.05,-1.86){D};
+\node[gT](mBDAe) at (4.05,-2.48){A};
+\node[gT](mABCDe) at (5.40,0.00){D};
+\node[w,anchor=west] at (5.87,0.00){A, B, C, D};
+\node[gT](mABDCe) at (5.40,-0.62){C};
+\node[w,anchor=west] at (5.87,-0.62){A, B, D, C};
+\node[gT](mBACDe) at (5.40,-1.24){D};
+\node[w,anchor=west] at (5.87,-1.24){B, A, C, D};
+\node[gT](mBADCe) at (5.40,-1.86){C};
+\node[w,anchor=west] at (5.87,-1.86){B, A, D, C};
+\node[gT](mBDACe) at (5.40,-2.48){C};
+\node[w,anchor=west] at (5.87,-2.48){B, D, A, C};
+\draw[gdtree,line width=1.2pt] (me) -- (mAe);
+\draw[gdtree,line width=1.2pt] (me) -- (mBe);
+\draw[gdtree,line width=1.2pt] (mAe) -- (mABe);
+\draw[gdtree,line width=1.2pt] (mBe) -- (mBAe);
+\draw[gdtree,line width=1.2pt] (mBe) -- (mBDe);
+\draw[gdtree,line width=1.2pt] (mABe) -- (mABCe);
+\draw[gdtree,line width=1.2pt] (mABe) -- (mABDe);
+\draw[gdtree,line width=1.2pt] (mBAe) -- (mBACe);
+\draw[gdtree,line width=1.2pt] (mBAe) -- (mBADe);
+\draw[gdtree,line width=1.2pt] (mBDe) -- (mBDAe);
+\draw[gdtree,line width=1.2pt] (mABCe) -- (mABCDe);
+\draw[gdtree,line width=1.2pt] (mABDe) -- (mABDCe);
+\draw[gdtree,line width=1.2pt] (mBACe) -- (mBACDe);
+\draw[gdtree,line width=1.2pt] (mBADe) -- (mBADCe);
+\draw[gdtree,line width=1.2pt] (mBDAe) -- (mBDACe);
+\end{tikzpicture}%

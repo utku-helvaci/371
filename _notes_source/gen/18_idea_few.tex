@@ -1,0 +1,10 @@
+\begin{tikzpicture}[]
+\node[gv,fill=c-badbg,draw=c-bad](ns) at (0.000,0.000){s};
+\node[gW](na) at (1.235,1.140){a};
+\node[gW](nb) at (3.040,1.140){b};
+\node[gv,fill=c-badbg,draw=c-bad](ng) at (4.275,0.000){g};
+\draw[gtree,draw=c-bad,-{Stealth[length=2.3mm,width=2.1mm]}] (ns) -- node[gw,pos=0.5]{10} (ng);
+\draw[gdfade] (ns) -- node[gw,pos=0.5]{3} (na);
+\draw[gdfade] (na) -- node[gw,pos=0.5]{2} (nb);
+\draw[gdfade] (nb) -- node[gw,pos=0.5]{3} (ng);
+\end{tikzpicture}%

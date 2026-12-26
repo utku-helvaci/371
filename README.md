@@ -2,12 +2,12 @@
 
 **Website:** https://utku-helvaci.github.io/371/: read the notes in the browser, on a phone too. No GitHub account is needed, so this is the link to share with classmates.
 
-**All topics in one PDF (140 pages):** [CMPE371_All_Topics_Lecture_Notes.pdf](00_Course_Info/CMPE371_All_Topics_Lecture_Notes.pdf)
+**All topics in one PDF (182 pages):** [CMPE371_All_Topics_Lecture_Notes.pdf](00_Course_Info/CMPE371_All_Topics_Lecture_Notes.pdf)
 
-The notes cover the final exam topics: the master method and everything after it. Few words, many pictures, 70 solved problems.
+The notes cover the final exam topics: the master method and everything after it. Few words, many pictures, 94 solved problems.
 
 - Tables (coin row, matrix chain, LCS, knapsack, rod cutting): filled step by step in every problem. Then the finished table and how to read the answer from it.
-- Greedy, BFS, DFS, Kruskal, Prim: the picture is drawn again at every step, in every problem.
+- Greedy, BFS, DFS, Kruskal, Prim, Huffman, topological sort, shortest paths: the picture is drawn again at every step. In the longer Bellman–Ford examples the important steps are pictures, and a table shows all of them.
 
 ## Folders
 
@@ -29,6 +29,11 @@ The notes cover the final exam topics: the master method and everything after it
 | `13_Graphs_and_BFS` | Graph words, how to store a graph, breadth-first search | 11 | 6 | 6 (15 Dec, notebook) |
 | `14_DFS` | Depth-first search, start and finish times, edge types | 15 | 6 | 8 (15 Dec, notebook) |
 | `15_Minimum_Spanning_Trees` | Kruskal and Prim | 11 | 6 | 12 (21 Dec, notebook) |
+| `16_Huffman_Codes` | Short codes for frequent letters; reading a coded text | 10 | 6 | none |
+| `17_Topological_Sort` | Tasks in the right order: with DFS, or by counting arrows | 11 | 6 | none |
+| `18_Shortest_Paths` | Dijkstra, Bellman–Ford, graphs without cycles, Floyd–Warshall | 21 | 12 | none |
+
+Topics 16, 17 and 18 are not in this year's slides or photos. Their notes come from the study book and the examples of the textbook (CLRS), so their folders have only the PDF. Check the exam announcement.
 
 Inside a topic folder:
 
@@ -45,7 +50,7 @@ Inside a topic folder:
 | Green | taken, tree edge, answer |
 | Red | not possible, rejected |
 
-In a graph, a white vertex is not found yet, a gray one is found but still open, a black one is finished. Topic 5 has its own colours: the first box of Problem 5.1 explains them.
+In a graph, a white vertex is not found yet, a gray one is found but still open, a black one is finished. Topic 5 has its own colours: the first box of Problem 5.1 explains them. Topic 18 explains its pictures in section 3.
 
 ## Trial exam questions: where are they solved?
 
@@ -109,7 +114,7 @@ Four photos show more than one topic, so they are in each of those folders: boar
 
 ## Not in the notes
 
-- Huffman codes, shortest paths, topological sort and the other extra topics of the study book: they are not in this year's slides or photos. Check the exam announcement.
+- The other extra topics of the study book (backtracking, branch and bound, maximum flow and more): they are not in this year's slides or photos.
 - The directed graph A–L on notebook page `15_Minimum_Spanning_Trees/Class_Photos/Notebook/IMG_20261226_034826.jpg`: there is no question with it.
 - `00_Course_Info/Another_Course/`: one notebook page about the Feistel cipher. It is from another course.
 
@@ -119,7 +124,7 @@ Everything is in `_notes_source/`:
 
 - `NN_topic.tex`: the text of one topic. `cmpe371.sty`: the look.
 - `data.py`: the numbers and graphs of every problem. `algos.py` runs the algorithms, and the `gen_*.py` files draw each step from the result.
-- `check_answers.py`: checks the answers with a second method (try everything, or the networkx library) and against the answer on the board or slide, where there is one (251 checks).
+- `check_answers.py`: checks the answers with a second method (try everything, or the networkx library) and against the answer on the board, on the slide or in the study book, where there is one (356 checks).
 - `make_site.py`: makes `index.html` and `notes/` from the PDFs.
 
-`./build.sh` does all of it (about 8 minutes); `./build.sh 14_dfs` rebuilds one topic, the all-topics PDF and the website. It needs TeX Live, poppler (`pdfinfo`) and Python with networkx, PyMuPDF and Pillow. After a rebuild, commit `index.html` and `notes/` together with the PDFs.
+`./build.sh` does all of it (about 6 minutes); `./build.sh 14_dfs` rebuilds one topic, the all-topics PDF and the website. It needs TeX Live, poppler (`pdfinfo`) and Python with networkx, PyMuPDF and Pillow. After a rebuild, commit `index.html` and `notes/` together with the PDFs.

@@ -1,0 +1,26 @@
+\begin{tikzpicture}[]
+\node[gW](nr) at (0.000,0.000){r};
+\node[gT](ns) at (1.875,0.000){s};
+\node[gT](nt) at (3.750,0.000){t};
+\node[gT](nx) at (5.625,0.000){x};
+\node[gT](ny) at (7.500,0.000){y};
+\node[gT](nz) at (9.375,0.000){z};
+\path (-0.33,-0.68) (9.71,0.68);
+\path (-0.31,-2.03) rectangle (9.69,1.00);
+\draw[gdfade] (nr) -- node[gw,pos=0.5]{5} (ns);
+\draw[gdfade] (nr) to[bend left=48] node[gw,pos=0.5]{3} (nt);
+\draw[gtree,-{Stealth[length=2.3mm,width=2.1mm]}] (ns) -- node[gw,pos=0.5]{2} (nt);
+\draw[gtree,-{Stealth[length=2.3mm,width=2.1mm]}] (ns) to[bend left=48] node[gw,pos=0.5]{6} (nx);
+\draw[gdfade] (nt) -- node[gw,pos=0.5]{7} (nx);
+\draw[gdfade,overlay] (nt) to[bend right=55,looseness=1.35] node[gw,pos=0.5]{4} (ny);
+\draw[gdfade,overlay] (nt) to[bend right=65,looseness=1.2] node[gw,pos=0.5]{2} (nz);
+\draw[gtree,-{Stealth[length=2.3mm,width=2.1mm]}] (nx) -- node[gw,pos=0.5]{\textminus{}1} (ny);
+\draw[gdfade] (nx) to[bend left=48] node[gw,pos=0.5]{1} (nz);
+\draw[gtree,-{Stealth[length=2.3mm,width=2.1mm]}] (ny) -- node[gw,pos=0.5]{\textminus{}2} (nz);
+\node[gl,below=1.15mm of nr]{\muted{$\infty$}};
+\node[gl,below=1.15mm of ns]{0};
+\node[gl,below=1.15mm of nt]{2};
+\node[gl,below=1.15mm of nx]{6};
+\node[gl,below=1.15mm of ny]{5};
+\node[gl,below=1.15mm of nz]{3};
+\end{tikzpicture}%

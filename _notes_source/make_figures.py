@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-MODULES = ["gen_front", "gen_master", "gen_brute", "gen_dp", "gen_greedy", "gen_graphs"]
+MODULES = ["gen_front", "gen_master", "gen_brute", "gen_dp", "gen_greedy", "gen_graphs", "gen_huffman", "gen_topo", "gen_paths"]
 
 
 def main():

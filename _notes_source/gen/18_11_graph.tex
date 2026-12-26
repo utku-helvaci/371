@@ -1,0 +1,16 @@
+\begin{tikzpicture}[]
+\node[gW](n1) at (0.000,1.500){1};
+\node[gW](n2) at (2.200,2.600){2};
+\node[gW](n3) at (4.400,1.500){3};
+\node[gW](n4) at (3.500,0.000){4};
+\node[gW](n5) at (0.900,0.000){5};
+\draw[gd] (n1) -- node[gw,pos=0.5]{3} (n2);
+\draw[gd] (n1) -- node[gw,pos=0.72]{8} (n3);
+\draw[gd] (n1) -- node[gw,pos=0.5]{\textminus{}4} (n5);
+\draw[gd] (n2) -- node[gw,pos=0.68]{1} (n4);
+\draw[gd] (n2) -- node[gw,pos=0.3]{7} (n5);
+\draw[gd] (n3) -- node[gw,pos=0.5]{4} (n2);
+\draw[gd] (n4) -- node[gw,pos=0.7]{2} (n1);
+\draw[gd] (n4) -- node[gw,pos=0.5]{\textminus{}5} (n3);
+\draw[gd] (n5) -- node[gw,pos=0.5]{6} (n4);
+\end{tikzpicture}%

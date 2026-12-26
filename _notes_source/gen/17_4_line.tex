@@ -1,0 +1,29 @@
+\begin{tikzpicture}[]
+\node[gT,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center](nsocks) at (0.000,0){socks};
+\node[gl,below=1.6mm of nsocks]{17/18};
+\node[gT,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center](nunderwear) at (1.930,0){underwear};
+\node[gl,below=1.6mm of nunderwear]{11/16};
+\node[gT,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center](npants) at (3.860,0){pants};
+\node[gl,below=1.6mm of npants]{12/15};
+\node[gT,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center](nshoes) at (5.790,0){shoes};
+\node[gl,below=1.6mm of nshoes]{13/14};
+\node[gT,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center](nwatch) at (7.720,0){watch};
+\node[gl,below=1.6mm of nwatch]{9/10};
+\node[gT,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center](nshirt) at (9.650,0){shirt};
+\node[gl,below=1.6mm of nshirt]{1/8};
+\node[gT,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center](nbelt) at (11.580,0){belt};
+\node[gl,below=1.6mm of nbelt]{6/7};
+\node[gT,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center](ntie) at (13.510,0){tie};
+\node[gl,below=1.6mm of ntie]{2/5};
+\node[gT,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center](njacket) at (15.440,0){jacket};
+\node[gl,below=1.6mm of njacket]{3/4};
+\draw[gdtree] (nunderwear) -- (npants);
+\draw[gdtree,line width=1.2pt] (nunderwear.north) to[out=44,in=136,looseness=1.05] (nshoes.north);
+\draw[gdtree,line width=1.2pt] (nsocks.north) to[out=44,in=136,looseness=1.05] (nshoes.north);
+\draw[gdtree] (npants) -- (nshoes);
+\draw[gdtree,line width=1.2pt] (npants.north) to[out=44,in=136,looseness=0.95] (nbelt.north);
+\draw[gdtree] (nshirt) -- (nbelt);
+\draw[gdtree,line width=1.2pt] (nshirt.north) to[out=44,in=136,looseness=1.05] (ntie.north);
+\draw[gdtree,line width=1.2pt] (nbelt.north) to[out=44,in=136,looseness=1.05] (njacket.north);
+\draw[gdtree] (ntie) -- (njacket);
+\end{tikzpicture}%

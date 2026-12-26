@@ -1,0 +1,10 @@
+\begin{tikzpicture}[]
+\tikzset{w/.style={font=\footnotesize,align=center,inner sep=1pt}}
+\tikzset{q/.style={draw=c-head,fill=c-soft,rounded corners=1mm,font=\bfseries\footnotesize,align=center,minimum width=24mm,minimum height=9.5mm,inner sep=2pt},a/.style={draw=c-good,fill=c-goodbg,line width=1pt,rounded corners=1mm,font=\bfseries\footnotesize,align=center,minimum width=28mm,minimum height=9.5mm,inner sep=2pt},l/.style={-{Stealth[length=2mm]},c-mute,line width=1pt},t/.style={font=\footnotesize\bfseries,inner sep=1.5pt,text=c-ink}}
+\node[q](q0) at (0.0,0){All pairs?};\node[a](a0) at (0.0,-1.75){Floyd--Warshall};\draw[l](q0)--node[t,right]{yes}(a0);
+\node[q](q1) at (3.55,0){No weights?};\node[a](a1) at (3.55,-1.75){BFS (topic 13)};\draw[l](q1)--node[t,right]{yes}(a1);
+\node[q](q2) at (7.1,0){Arrows, but\\no cycle?};\node[a](a2) at (7.1,-1.75){topological order,\\one pass};\draw[l](q2)--node[t,right]{yes}(a2);
+\node[q](q3) at (10.649999999999999,0){A negative\\weight?};\node[a](a3) at (10.649999999999999,-1.75){Bellman--Ford};\draw[l](q3)--node[t,right]{yes}(a3);
+\node[a,minimum width=18mm](a4) at (13.599999999999998,0){Dijkstra};
+\draw[l](q0)--node[t,above]{no}(q1);\draw[l](q1)--node[t,above]{no}(q2);\draw[l](q2)--node[t,above]{no}(q3);\draw[l](q3)--node[t,above]{no}(a4);
+\end{tikzpicture}%

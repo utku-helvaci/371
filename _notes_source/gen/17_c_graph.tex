@@ -1,0 +1,20 @@
+\begin{tikzpicture}[]
+\node[gW,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center](nunderwear) at (0.000,3.000){underwear};
+\node[gW,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center](nsocks) at (2.633,3.000){socks};
+\node[gW,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center](nwatch) at (5.130,3.000){watch};
+\node[gW,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center](npants) at (0.000,2.000){pants};
+\node[gW,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center](nshoes) at (2.633,2.000){shoes};
+\node[gW,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center](nshirt) at (5.130,2.000){shirt};
+\node[gW,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center](nbelt) at (1.485,1.000){belt};
+\node[gW,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center](ntie) at (5.130,1.000){tie};
+\node[gW,rectangle,rounded corners=.8mm,minimum width=6mm,minimum height=4.8mm,inner xsep=.9mm,inner ysep=0pt,font=\bfseries\scriptsize,align=center](njacket) at (3.308,0.000){jacket};
+\draw[gd] (nunderwear) -- (npants);
+\draw[gd] (nunderwear) -- (nshoes);
+\draw[gd] (nsocks) -- (nshoes);
+\draw[gd] (npants) -- (nshoes);
+\draw[gd] (npants) -- (nbelt);
+\draw[gd] (nshirt) -- (nbelt);
+\draw[gd] (nshirt) -- (ntie);
+\draw[gd] (nbelt) -- (njacket);
+\draw[gd] (ntie) -- (njacket);
+\end{tikzpicture}%

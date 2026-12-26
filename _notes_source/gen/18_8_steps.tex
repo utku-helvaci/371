@@ -1,0 +1,158 @@
+\begin{steps}{2}
+\step{Step 1: look at r}{\begin{tikzpicture}[]
+\node[gN](nr) at (0.000,0.000){r};
+\node[gW](ns) at (1.470,0.000){s};
+\node[gW](nt) at (2.940,0.000){t};
+\node[gW](nx) at (4.410,0.000){x};
+\node[gW](ny) at (5.880,0.000){y};
+\node[gW](nz) at (7.350,0.000){z};
+\path (-0.33,-0.68) (7.68,0.68);
+\path (-0.24,-1.59) rectangle (7.59,0.78);
+\draw[gcut,-{Stealth[length=2.3mm,width=2.1mm]}] (nr) -- node[gw,pos=0.5]{5} (ns);
+\draw[gcut,-{Stealth[length=2.3mm,width=2.1mm]}] (nr) to[bend left=48] node[gw,pos=0.5]{3} (nt);
+\draw[gdfade] (ns) -- node[gw,pos=0.5]{2} (nt);
+\draw[gdfade] (ns) to[bend left=48] node[gw,pos=0.5]{6} (nx);
+\draw[gdfade] (nt) -- node[gw,pos=0.5]{7} (nx);
+\draw[gdfade,overlay] (nt) to[bend right=55,looseness=1.35] node[gw,pos=0.5]{4} (ny);
+\draw[gdfade,overlay] (nt) to[bend right=65,looseness=1.2] node[gw,pos=0.5]{2} (nz);
+\draw[gdfade] (nx) -- node[gw,pos=0.5]{\textminus{}1} (ny);
+\draw[gdfade] (nx) to[bend left=48] node[gw,pos=0.5]{1} (nz);
+\draw[gdfade] (ny) -- node[gw,pos=0.5]{\textminus{}2} (nz);
+\node[gl,below=1.15mm of nr]{\muted{$\infty$}};
+\node[gl,below=1.15mm of ns]{0};
+\node[gl,below=1.15mm of nt]{\muted{$\infty$}};
+\node[gl,below=1.15mm of nx]{\muted{$\infty$}};
+\node[gl,below=1.15mm of ny]{\muted{$\infty$}};
+\node[gl,below=1.15mm of nz]{\muted{$\infty$}};
+\end{tikzpicture}\capt{r is not reached: nothing to do.}}
+\step{Step 2: look at s}{\begin{tikzpicture}[]
+\node[gW](nr) at (0.000,0.000){r};
+\node[gN](ns) at (1.470,0.000){s};
+\node[gW](nt) at (2.940,0.000){t};
+\node[gW](nx) at (4.410,0.000){x};
+\node[gW](ny) at (5.880,0.000){y};
+\node[gW](nz) at (7.350,0.000){z};
+\path (-0.33,-0.68) (7.68,0.68);
+\path (-0.24,-1.59) rectangle (7.59,0.78);
+\draw[gdfade] (nr) -- node[gw,pos=0.5]{5} (ns);
+\draw[gdfade] (nr) to[bend left=48] node[gw,pos=0.5]{3} (nt);
+\draw[gnow,-{Stealth[length=2.3mm,width=2.1mm]}] (ns) -- node[gw,pos=0.5]{2} (nt);
+\draw[gnow,-{Stealth[length=2.3mm,width=2.1mm]}] (ns) to[bend left=48] node[gw,pos=0.5]{6} (nx);
+\draw[gdfade] (nt) -- node[gw,pos=0.5]{7} (nx);
+\draw[gdfade,overlay] (nt) to[bend right=55,looseness=1.35] node[gw,pos=0.5]{4} (ny);
+\draw[gdfade,overlay] (nt) to[bend right=65,looseness=1.2] node[gw,pos=0.5]{2} (nz);
+\draw[gdfade] (nx) -- node[gw,pos=0.5]{\textminus{}1} (ny);
+\draw[gdfade] (nx) to[bend left=48] node[gw,pos=0.5]{1} (nz);
+\draw[gdfade] (ny) -- node[gw,pos=0.5]{\textminus{}2} (nz);
+\node[gl,below=1.15mm of nr]{\muted{$\infty$}};
+\node[gl,below=1.15mm of ns]{0};
+\node[gl,below=1.15mm of nt]{\now{2}};
+\node[gl,below=1.15mm of nx]{\now{6}};
+\node[gl,below=1.15mm of ny]{\muted{$\infty$}};
+\node[gl,below=1.15mm of nz]{\muted{$\infty$}};
+\end{tikzpicture}\capt{t: 0\,+\,2 = \now{2} $<$ $\infty$ \good{\checkmark}\\x: 0\,+\,6 = \now{6} $<$ $\infty$ \good{\checkmark}}}
+\step{Step 3: look at t}{\begin{tikzpicture}[]
+\node[gW](nr) at (0.000,0.000){r};
+\node[gT](ns) at (1.470,0.000){s};
+\node[gN](nt) at (2.940,0.000){t};
+\node[gW](nx) at (4.410,0.000){x};
+\node[gW](ny) at (5.880,0.000){y};
+\node[gW](nz) at (7.350,0.000){z};
+\path (-0.33,-0.68) (7.68,0.68);
+\path (-0.24,-1.59) rectangle (7.59,0.78);
+\draw[gdfade] (nr) -- node[gw,pos=0.5]{5} (ns);
+\draw[gdfade] (nr) to[bend left=48] node[gw,pos=0.5]{3} (nt);
+\draw[gtree,-{Stealth[length=2.3mm,width=2.1mm]}] (ns) -- node[gw,pos=0.5]{2} (nt);
+\draw[gtree,line width=1.2pt,densely dashed,-{Stealth[length=2.3mm,width=2.1mm]}] (ns) to[bend left=48] node[gw,pos=0.5]{6} (nx);
+\draw[gcut,-{Stealth[length=2.3mm,width=2.1mm]}] (nt) -- node[gw,pos=0.5]{7} (nx);
+\draw[gnow,-{Stealth[length=2.3mm,width=2.1mm]},overlay] (nt) to[bend right=55,looseness=1.35] node[gw,pos=0.5]{4} (ny);
+\draw[gnow,-{Stealth[length=2.3mm,width=2.1mm]},overlay] (nt) to[bend right=65,looseness=1.2] node[gw,pos=0.5]{2} (nz);
+\draw[gdfade] (nx) -- node[gw,pos=0.5]{\textminus{}1} (ny);
+\draw[gdfade] (nx) to[bend left=48] node[gw,pos=0.5]{1} (nz);
+\draw[gdfade] (ny) -- node[gw,pos=0.5]{\textminus{}2} (nz);
+\node[gl,below=1.15mm of nr]{\muted{$\infty$}};
+\node[gl,below=1.15mm of ns]{0};
+\node[gl,below=1.15mm of nt]{2};
+\node[gl,below=1.15mm of nx]{6};
+\node[gl,below=1.15mm of ny]{\now{6}};
+\node[gl,below=1.15mm of nz]{\now{4}};
+\end{tikzpicture}\capt{x: 2\,+\,7 = 9 $>$ 6 \bad{no}\\y: 2\,+\,4 = \now{6} $<$ $\infty$ \good{\checkmark}\\z: 2\,+\,2 = \now{4} $<$ $\infty$ \good{\checkmark}}}
+\step{Step 4: look at x}{\begin{tikzpicture}[]
+\node[gW](nr) at (0.000,0.000){r};
+\node[gT](ns) at (1.470,0.000){s};
+\node[gT](nt) at (2.940,0.000){t};
+\node[gN](nx) at (4.410,0.000){x};
+\node[gW](ny) at (5.880,0.000){y};
+\node[gW](nz) at (7.350,0.000){z};
+\path (-0.33,-0.68) (7.68,0.68);
+\path (-0.24,-1.59) rectangle (7.59,0.78);
+\draw[gdfade] (nr) -- node[gw,pos=0.5]{5} (ns);
+\draw[gdfade] (nr) to[bend left=48] node[gw,pos=0.5]{3} (nt);
+\draw[gtree,-{Stealth[length=2.3mm,width=2.1mm]}] (ns) -- node[gw,pos=0.5]{2} (nt);
+\draw[gtree,-{Stealth[length=2.3mm,width=2.1mm]}] (ns) to[bend left=48] node[gw,pos=0.5]{6} (nx);
+\draw[gdfade] (nt) -- node[gw,pos=0.5]{7} (nx);
+\draw[gdfade,overlay] (nt) to[bend right=55,looseness=1.35] node[gw,pos=0.5]{4} (ny);
+\draw[gtree,line width=1.2pt,densely dashed,-{Stealth[length=2.3mm,width=2.1mm]},overlay] (nt) to[bend right=65,looseness=1.2] node[gw,pos=0.5]{2} (nz);
+\draw[gnow,-{Stealth[length=2.3mm,width=2.1mm]}] (nx) -- node[gw,pos=0.5]{\textminus{}1} (ny);
+\draw[gcut,-{Stealth[length=2.3mm,width=2.1mm]}] (nx) to[bend left=48] node[gw,pos=0.5]{1} (nz);
+\draw[gdfade] (ny) -- node[gw,pos=0.5]{\textminus{}2} (nz);
+\node[gl,below=1.15mm of nr]{\muted{$\infty$}};
+\node[gl,below=1.15mm of ns]{0};
+\node[gl,below=1.15mm of nt]{2};
+\node[gl,below=1.15mm of nx]{6};
+\node[gl,below=1.15mm of ny]{\now{5}};
+\node[gl,below=1.15mm of nz]{4};
+\end{tikzpicture}\capt{y: 6\,\textminus{}\,1 = \now{5} $<$ 6 \good{\checkmark}\\z: 6\,+\,1 = 7 $>$ 4 \bad{no}}}
+\step{Step 5: look at y}{\begin{tikzpicture}[]
+\node[gW](nr) at (0.000,0.000){r};
+\node[gT](ns) at (1.470,0.000){s};
+\node[gT](nt) at (2.940,0.000){t};
+\node[gT](nx) at (4.410,0.000){x};
+\node[gN](ny) at (5.880,0.000){y};
+\node[gW](nz) at (7.350,0.000){z};
+\path (-0.33,-0.68) (7.68,0.68);
+\path (-0.24,-1.59) rectangle (7.59,0.78);
+\draw[gdfade] (nr) -- node[gw,pos=0.5]{5} (ns);
+\draw[gdfade] (nr) to[bend left=48] node[gw,pos=0.5]{3} (nt);
+\draw[gtree,-{Stealth[length=2.3mm,width=2.1mm]}] (ns) -- node[gw,pos=0.5]{2} (nt);
+\draw[gtree,-{Stealth[length=2.3mm,width=2.1mm]}] (ns) to[bend left=48] node[gw,pos=0.5]{6} (nx);
+\draw[gdfade] (nt) -- node[gw,pos=0.5]{7} (nx);
+\draw[gdfade,overlay] (nt) to[bend right=55,looseness=1.35] node[gw,pos=0.5]{4} (ny);
+\draw[gdfade,overlay] (nt) to[bend right=65,looseness=1.2] node[gw,pos=0.5]{2} (nz);
+\draw[gtree,-{Stealth[length=2.3mm,width=2.1mm]}] (nx) -- node[gw,pos=0.5]{\textminus{}1} (ny);
+\draw[gdfade] (nx) to[bend left=48] node[gw,pos=0.5]{1} (nz);
+\draw[gnow,-{Stealth[length=2.3mm,width=2.1mm]}] (ny) -- node[gw,pos=0.5]{\textminus{}2} (nz);
+\node[gl,below=1.15mm of nr]{\muted{$\infty$}};
+\node[gl,below=1.15mm of ns]{0};
+\node[gl,below=1.15mm of nt]{2};
+\node[gl,below=1.15mm of nx]{6};
+\node[gl,below=1.15mm of ny]{5};
+\node[gl,below=1.15mm of nz]{\now{3}};
+\end{tikzpicture}\capt{z: 5\,\textminus{}\,2 = \now{3} $<$ 4 \good{\checkmark}}}
+\step{Step 6: look at z}{\begin{tikzpicture}[]
+\node[gW](nr) at (0.000,0.000){r};
+\node[gT](ns) at (1.470,0.000){s};
+\node[gT](nt) at (2.940,0.000){t};
+\node[gT](nx) at (4.410,0.000){x};
+\node[gT](ny) at (5.880,0.000){y};
+\node[gN](nz) at (7.350,0.000){z};
+\path (-0.33,-0.68) (7.68,0.68);
+\path (-0.24,-1.59) rectangle (7.59,0.78);
+\draw[gdfade] (nr) -- node[gw,pos=0.5]{5} (ns);
+\draw[gdfade] (nr) to[bend left=48] node[gw,pos=0.5]{3} (nt);
+\draw[gtree,-{Stealth[length=2.3mm,width=2.1mm]}] (ns) -- node[gw,pos=0.5]{2} (nt);
+\draw[gtree,-{Stealth[length=2.3mm,width=2.1mm]}] (ns) to[bend left=48] node[gw,pos=0.5]{6} (nx);
+\draw[gdfade] (nt) -- node[gw,pos=0.5]{7} (nx);
+\draw[gdfade,overlay] (nt) to[bend right=55,looseness=1.35] node[gw,pos=0.5]{4} (ny);
+\draw[gdfade,overlay] (nt) to[bend right=65,looseness=1.2] node[gw,pos=0.5]{2} (nz);
+\draw[gtree,-{Stealth[length=2.3mm,width=2.1mm]}] (nx) -- node[gw,pos=0.5]{\textminus{}1} (ny);
+\draw[gdfade] (nx) to[bend left=48] node[gw,pos=0.5]{1} (nz);
+\draw[gtree,-{Stealth[length=2.3mm,width=2.1mm]}] (ny) -- node[gw,pos=0.5]{\textminus{}2} (nz);
+\node[gl,below=1.15mm of nr]{\muted{$\infty$}};
+\node[gl,below=1.15mm of ns]{0};
+\node[gl,below=1.15mm of nt]{2};
+\node[gl,below=1.15mm of nx]{6};
+\node[gl,below=1.15mm of ny]{5};
+\node[gl,below=1.15mm of nz]{3};
+\end{tikzpicture}\capt{No arrow goes out.}}
+\end{steps}%
